@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Play Engineering Lab - Bridges, Circuits, Gears, Coasters, Rockets &amp; Catapults - TheFreeFix.com</title>
+<meta name="description" content="How to play Engineering Lab: build truss bridges, wire LED circuits, design gear trains, shape roller coasters, stage rockets and tune catapults. Rules, tips and the real physics behind each lab.">
+<link rel="canonical" href="https://thefreefix.com/engineering-lab-info.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a1a">
+<!-- Open Graph -->
+<meta property="og:title" content="How to Play Engineering Lab - TheFreeFix.com">
+<meta property="og:description" content="Rules, tips and the real physics behind the six Engineering Lab puzzles: bridges, circuits, gears, coasters, rockets and catapults.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thefreefix.com/engineering-lab-info.html">
+<meta property="og:site_name" content="TheFreeFix.com">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://thefreefix.com/og-image.png">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheFreeFix">
+<meta name="twitter:title" content="How to Play Engineering Lab - TheFreeFix.com">
+<meta name="twitter:image" content="https://thefreefix.com/og-image.png">
+<meta name="twitter:description" content="Rules, tips and the real physics behind the six Engineering Lab puzzles: bridges, circuits, gears, coasters, rockets and catapults.">
+<!-- Structured Data -->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "How to Play Engineering Lab",
+    "url": "https://thefreefix.com/engineering-lab-info.html",
+    "description": "How to play Engineering Lab: build truss bridges, wire LED circuits, design gear trains, shape roller coasters, stage rockets and tune catapults.",
+    "publisher": { "@type": "Organization", "name": "TheFreeFix.com", "url": "https://thefreefix.com/" },
+    "isPartOf": { "@type": "WebSite", "name": "TheFreeFix.com", "url": "https://thefreefix.com/" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to play Engineering Lab",
+    "step": [
+      { "@type": "HowToStep", "position": 1, "name": "Pick a lab", "text": "Choose Bridges, Circuits, Gears, Coasters, Rockets or Catapult from the tabs at the top." },
+      { "@type": "HowToStep", "position": 2, "name": "Read the objective", "text": "Each level states its goal, budget and constraints above the build area." },
+      { "@type": "HowToStep", "position": 3, "name": "Build your design", "text": "Place members, wires, gears, track points or rocket parts, or set the catapult sliders." },
+      { "@type": "HowToStep", "position": 4, "name": "Test it", "text": "Run the simulation. Fix whatever failed, then optimise for cost (or fewer shots) to earn up to three stars." },
+      { "@type": "HowToStep", "position": 5, "name": "Unlock the next level", "text": "Earning at least one star unlocks the next level in that lab." }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Engineering Lab work offline?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Everything runs inside the page, so once it has loaded you can keep playing all six labs without an internet connection." }
+      },
+      {
+        "@type": "Question",
+        "name": "How are stars awarded?",
+        "acceptedAnswer": { "@type": "Answer", "text": "In most labs you earn one star for a working design within budget, two stars at 85% of budget or less, and three stars at 70% or less. In the Catapult lab, stars depend on how many shots you need: one shot earns three stars, two or three shots earn two." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did my bridge collapse even though it looked strong?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Members fail in two ways: snapping when pulled past their tension strength, or buckling when pushed. Long members buckle at much lower forces, so keep compression members short and use triangles, which cannot fold." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does my LED say it is overdriven?",
+        "acceptedAnswer": { "@type": "Answer", "text": "An LED needs a resistor to limit its current. If the current is above 20 mA the resistance is too low; below 8 mA it is too high. Use Ohm's law: resistance = (battery voltage minus LED voltages) divided by the target current." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my progress saved?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Stars and your design for every level are saved automatically in your browser's local storage on this device." }
+      }
+    ]
+  }
+]
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://thefreefix.com/" },
+    { "@type": "ListItem", "position": 2, "name": "Games", "item": "https://thefreefix.com/games.html" },
+    { "@type": "ListItem", "position": 3, "name": "Engineering Lab", "item": "https://thefreefix.com/engineering-lab.html" },
+    { "@type": "ListItem", "position": 4, "name": "How to Play Engineering Lab", "item": "https://thefreefix.com/engineering-lab-info.html" }
+  ]
+}
+</script>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .game-page { padding-bottom: 32px; }
+  .game-header { max-width: 560px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="game-page">
+
+  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+
+  <!-- Ad Slot 1: Top Banner -->
+    <div class="ad-slot ad-content"></div>
+
+  <main>
+    <header class="game-header">
+      <div class="header-left">
+        <a href="engineering-lab.html" class="back-btn" title="Back to Engineering Lab" aria-label="Back to Engineering Lab">&#x2190;</a>
+        <h1 class="logo">Engineering Lab</h1>
+      </div>
+      <div class="header-btns">
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      </div>
+    </header>
+
+    <article class="info-content">
+      <p class="byline" style="font-size:13px;color:var(--text-dim);margin:0 0 16px;">By <a href="about.html#james-nicolaus" style="color:var(--accent);text-decoration:none;">James Nicolaus</a> &middot; <time datetime="2026-11-22">Updated November 22, 2026</time></p>
+
+      <h2>How to Play</h2>
+      <p>Engineering Lab is six engineering puzzle games on one page. Pick a lab from the tabs, choose a level and read its objective. Then build a design, test it, and refine it. Each lab has six levels. Earning at least one star unlocks the next level, and your designs are saved automatically.</p>
+
+      <h3>🌉 Bridges</h3>
+      <ul>
+        <li><strong>Build</strong> &mdash; Drag from one joint to another to place a member. On a touchscreen you can also tap two points in turn. Grey blocks are fixed anchors. Pinch with two fingers, or use the + and − buttons, to zoom in on big spans.</li>
+        <li><strong>Materials</strong> &mdash; Road (the truck drives on it), Wood (cheap, weaker), Steel (strong, expensive) and Cable (very strong, but only resists pulling).</li>
+        <li><strong>Test</strong> &mdash; A truck drives across. Members glow from green to red as force builds, and they snap in tension or buckle in compression when overloaded.</li>
+        <li><strong>Tip</strong> &mdash; Triangles are rigid; squares fold. Keep compression members short, because a member twice as long buckles at roughly a quarter of the force.</li>
+      </ul>
+
+      <h3>⚡ Circuits</h3>
+      <ul>
+        <li><strong>Place</strong> &mdash; Choose Wire or Resistor (pick a value) and tap or drag along the breadboard slots. Tapping the same part again removes it.</li>
+        <li><strong>Goal</strong> &mdash; Every LED must carry 8&ndash;20 mA and every bulb 120&ndash;250 mA. The circuit is solved live, with current flowing as moving dots.</li>
+        <li><strong>Watch out</strong> &mdash; A wire straight across a battery is a short circuit. Wires cannot cross, so plan your routes.</li>
+        <li><strong>Tip</strong> &mdash; Resistor = (battery volts &minus; LED volts) &divide; current. Red LEDs drop about 1.8 V, green 2.1 V and blue 3.0 V.</li>
+      </ul>
+
+      <h3>⚙️ Gears</h3>
+      <ul>
+        <li><strong>Place</strong> &mdash; Pick a gear size (8&ndash;32 teeth) and tap a peg. Gears mesh when their edges just touch, and each mesh reverses direction.</li>
+        <li><strong>Compound gears</strong> &mdash; Switch to the Back layer to stack a second gear on the same shaft. Gears on a shaft turn together, so their ratios multiply.</li>
+        <li><strong>Goal</strong> &mdash; Every output shaft needs a specific speed and direction (↻ clockwise, ↺ counter-clockwise).</li>
+        <li><strong>Tip</strong> &mdash; Idler gears change direction but never speed. If a loop of gears jams, it has an odd number of meshes.</li>
+      </ul>
+
+      <h3>🎢 Coasters</h3>
+      <ul>
+        <li><strong>Shape the track</strong> &mdash; Drag the white points. Tap empty sky to add a point, or use Delete to remove one. Pinch or use + and − to zoom in for fine shaping.</li>
+        <li><strong>Preview</strong> &mdash; Before you ride, the track is coloured by predicted g-force: orange is high, red breaks a limit, and purple means riders float.</li>
+        <li><strong>Limits</strong> &mdash; Riders must stay between &minus;1.5 g and 6.5 g, and the train must never stall. Some levels need rings, loops or clearance over terrain.</li>
+        <li><strong>Tip</strong> &mdash; Spread points around a curve for a wide radius. Friction steals energy, so each hill must be lower than the last.</li>
+      </ul>
+
+      <h3>🚀 Rockets</h3>
+      <ul>
+        <li><strong>Stack parts</strong> &mdash; Add tanks, engines and decouplers below the capsule. Tap a part to select it, then move or remove it with ▲ ▼ ✕.</li>
+        <li><strong>Read the flight plan</strong> &mdash; Each stage shows its Δv (how much speed it can add), its TWR (thrust-to-weight ratio) and its burn time.</li>
+        <li><strong>Launch</strong> &mdash; Liftoff TWR must be above 1. Fins keep the first stage stable in thick air, and a nose cone cuts drag.</li>
+        <li><strong>Tip</strong> &mdash; Decouplers split the rocket into stages so you drop empty weight. Flying straight up, slow burns waste fuel fighting gravity, so keep TWR healthy.</li>
+      </ul>
+
+      <h3>🏰 Catapult</h3>
+      <ul>
+        <li><strong>Tune</strong> &mdash; Set arm length, pivot ratio, counterweight, release angle and arm material, then press Fire.</li>
+        <li><strong>Arm stress</strong> &mdash; If the counterweight's moment exceeds the beam's limit, the arm snaps and the shot is wasted. Watch the gauge.</li>
+        <li><strong>Feedback</strong> &mdash; Earlier trajectories stay on screen, and each miss reports how far short or long it landed.</li>
+        <li><strong>Tip</strong> &mdash; Without air, 45° throws farthest. With drag, slightly lower angles often go further, and into a headwind lower still.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-section">
+        <details class="faq-item">
+          <summary>Does Engineering Lab work offline?</summary>
+          <p class="faq-answer">Yes. All six labs run entirely inside the page with no further downloads, so once it has loaded you can keep playing without an internet connection.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How are stars awarded?</summary>
+          <p class="faq-answer">For bridges, circuits, gears, coasters and rockets: one star for a working design within budget, two stars at 85% of budget or less, and three stars at 70% or less. For the catapult: three stars for a first-shot hit, two for two or three shots, and one after that.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why did my bridge collapse even though it looked strong?</summary>
+          <p class="faq-answer">Members fail by snapping in tension or buckling in compression. Long members buckle at much lower forces, so shorten your struts and add diagonals to make triangles.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why does my LED say it is overdriven?</summary>
+          <p class="faq-answer">Too much current is flowing. Use a larger resistor, or put LEDs in series so they share the voltage. Below 8 mA the LED is too dim, so use a smaller resistor.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why won't my rocket leave the pad?</summary>
+          <p class="faq-answer">Its thrust-to-weight ratio is below 1: the engines can't lift the rocket's weight. Add engines or swap to a more powerful one, or remove some tanks.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Is the physics realistic?</summary>
+          <p class="faq-answer">It is simplified but real. Bridges use a position-based truss solver that reports genuine member forces. Circuits use nodal analysis (Kirchhoff's laws). Gears use tooth-count ratios. Coasters use energy conservation with friction, drag and g-force. Rockets use the rocket equation with variable gravity, air density and engine efficiency. The catapult uses lever dynamics and drag-affected ballistics.</p>
+        </details>
+      </div>
+
+      <h2>About Engineering Lab</h2>
+      <p>Engineering Lab turns core engineering ideas into hands-on puzzles: structural analysis, electrical circuits, mechanical power transmission, energy and motion, rocket propulsion, and projectile ballistics. Every level can be solved several ways. The challenge is finding a design that works, then one that works cheaply.</p>
+      <p>Play for free: no downloads, no sign-ups. Works on phones, tablets and desktop browsers, in dark or light mode.</p>
+      <p><strong>From the build:</strong> the bridge lab gets real member forces by using compliant constraints (XPBD), where each member's stiffness comes from its axial rigidity. The force a constraint applies is a physical quantity, so "this beam is at 92% of its strength" is measured, not guessed. The circuit lab re-solves the whole breadboard with a 35-node matrix every time you place a part, iterating LED on/off states until they settle.</p>
+      <aside class="key-takeaways">
+        <h2>Key Takeaways</h2>
+        <ul>
+          <li>Six labs with six levels each: Bridges, Circuits, Gears, Coasters, Rockets and Catapult</li>
+          <li>Real simplified physics: truss forces and buckling, Ohm's and Kirchhoff's laws, gear ratios, g-forces, the rocket equation and drag</li>
+          <li>Up to three stars per level for cheap designs (or few catapult shots); a star unlocks the next level</li>
+          <li>Designs and progress save automatically, and the game works offline once loaded</li>
+        </ul>
+      </aside>
+    </article>
+  </main>
+
+  <!-- Ad Slot 2: Bottom Banner -->
+    <div class="ad-slot ad-bottom"></div>
+    </div>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer">
+      <a href="about.html">About</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="contact.html">Contact</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="terms.html">Terms</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="privacy.html">Privacy</a>
+      <span class="footer-sep">&middot;</span>
+      <a href="https://x.com/TheFreeFix" target="_blank" rel="noopener">X</a>
+    </nav>
+  </footer>
+</div>
+
+<script src="theme.js"></script>
+<script>GameTheme.init();</script>
+</body>
+</html>

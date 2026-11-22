@@ -37,7 +37,7 @@ TheFreeFix.com is a free online games and tools website. No accounts, no downloa
 
 ```
 thefreefix.com/                    ← Hub page (2 cards: Games, Tools)
-├── games.html                     ← Games listing (12 game cards)
+├── games.html                     ← Games listing (13 game cards)
 │   ├── sudoku.html                + sudoku-info.html
 │   ├── minesweeper.html           + minesweeper-info.html
 │   ├── 2048.html                  + 2048-info.html
@@ -49,7 +49,8 @@ thefreefix.com/                    ← Hub page (2 cards: Games, Tools)
 │   ├── nonograms.html             + nonograms-info.html
 │   ├── brick-smash.html           + brick-smash-info.html
 │   ├── bubble-shooter.html        + bubble-shooter-info.html
-│   └── pipe-dream.html            + pipe-dream-info.html
+│   ├── pipe-dream.html            + pipe-dream-info.html
+│   └── engineering-lab.html       + engineering-lab-info.html
 ├── tools.html                     ← Tools listing (16 tool cards)
 │   ├── qr-code-generator.html     + qr-code-generator-info.html
 │   ├── word-counter.html          + word-counter-info.html
@@ -107,7 +108,7 @@ thefreefix.com/                    ← Hub page (2 cards: Games, Tools)
 └── PROJECT.md                     ← This file
 ```
 
-**Total: ~86 files** (28 game/tool pages + 28 info pages + 20 template landing pages + core files)
+**Total: ~88 files** (29 game/tool pages + 29 info pages + 20 template landing pages + core files)
 
 ## Navigation Flow
 - **Homepage** → Games card → games.html → individual game → game-info.html
@@ -141,7 +142,7 @@ thefreefix.com/                    ← Hub page (2 cards: Games, Tools)
 - CSS classes: `.ad-slot` + `.ad-content` (top) or `.ad-bottom` (bottom), `.ad-slot--placeholder`
 - ads.txt in repo root
 
-## Current Games (12)
+## Current Games (13)
 1. **Sudoku** — 4 difficulty levels (easy/medium/hard/expert), notes mode, hints (3/game), undo, error checking, stats tracking, best times, keyboard support, landscape layout on wide screens
 2. **Minesweeper** — 3 difficulty levels (beginner 9x9, intermediate 16x16, expert 16x30), flagging, chord clicking, timer, stats, best times. Expert board uses horizontal scroll on mobile.
 3. **2048** — Slide and merge tiles. Arrow keys + swipe controls, score tracking, best score persistence, timer, stats, keep playing after win
@@ -154,6 +155,14 @@ thefreefix.com/                    ← Hub page (2 cards: Games, Tools)
 10. **Brick Smash** — Breakout-style arcade. Canvas-based, requestAnimationFrame loop. Mouse/touch/keyboard. 3 brick types, 3 power-ups, 10 handcrafted levels + procedural generation for 11+. Particle effects, ball glow trail.
 11. **Bubble Shooter** — Aim-and-match arcade puzzle. Canvas-based, hex grid. Match 3+ to pop. Disconnected clusters fall for bonus. Ceiling descends every N shots. 6 colors introduced progressively, combo scoring, glossy rendering. Mouse/touch/keyboard with trajectory preview.
 12. **Pipe Dream** — Classic retro pipe-connecting puzzle. Place pipe pieces from a queue onto a grid before water flows from the start tile. 11 pipe types (straight, curved, T, cross). 4 difficulty levels (easy 7x7 to expert 10x10). Countdown timer, animated water flow, skip/bomb tools, progressive levels, cross-pipe bonus scoring. Stats tracking with best score, streak, total pipes. Mobile-first canvas rendering.
+13. **Engineering Lab** — Six engineering puzzle labs in one page, each with 6 levels (36 total), tabbed and deep-linkable via URL hash (#bridges, #circuits, #gears, #coasters, #rockets, #catapult). Fully offline once loaded (no CDN, no network calls). Shared framework (`Lab` object) handles tabs, level select/unlock (1★ unlocks next), star grading (budget-based: ≤70% = 3★, ≤85% = 2★), per-level design autosave (`englab_<lab>_<level>`), progress (`englab_progress`), result modal and a single canvas render loop; each lab registers as a module with `init/loadLevel/update/draw/onPointer`.
+    - **Phone-first UI** — sticky bottom tool dock (SVG icon tiles + one primary action), collapsible mission card, canvas sized so canvas + dock fit one screen, pinch/`+`/`−` zoom (Bridges, Coasters), boards drawn rotated on tall screens (Circuits transposed, Gears rotated 90°), follow camera + minimap (Catapult), haptic feedback, fullscreen button where supported.
+    - **Bridges** — Drag-to-build truss members (road/wood/steel/cable) on a 1 m grid; XPBD solver gives real member forces, length-dependent buckling, cables are tension-only; truck load test with stress colouring and failure.
+    - **Circuits** — 7×5 breadboard, wires + resistors (10Ω–2.2kΩ); live modified nodal analysis with LED forward-voltage models, bulbs, short-circuit detection, animated current dots, voltage-tinted wires.
+    - **Gears** — Pegboard with front/back layers for compound trains; BFS speed propagation with tooth-phase alignment, jam detection, walls, multiple output shafts.
+    - **Coasters** — Centripetal Catmull-Rom track through draggable points; energy sim with friction/drag, rider g-force limits (−1.5 g to 6.5 g, averaged over train length), stall detection, rings/loops/terrain objectives, live g-force track colouring.
+    - **Rockets** — Stack tanks/engines/decouplers + nose/fins; per-stage Δv/TWR/burn time; 1-D vertical flight with altitude-dependent gravity, air density, Isp/thrust and drag, auto-staging, fin stability check, animated flight playback.
+    - **Catapult** — Counterweight trebuchet-style arm (length, pivot ratio, counterweight, release angle, beam material) with energy-based release speed, beam-stress limit, quadratic drag + wind ballistics, walls and hills; stars by shots used.
 
 ## Current Tools (15)
 1. **QR Code Generator & Reader** — Generate: auto-generation with debounce, custom FG/BG colors, 3 sizes (S/M/L), download as PNG/SVG, modes for Text/WiFi/vCard/Event. Self-contained QR encoder (byte mode, EC level M, versions 1-40, Reed-Solomon). Read: decode QR codes from uploaded images (drag-and-drop, JPEG/PNG/WebP/GIF) or scan live with device camera. Uses jsQR (CDN, lazy-loaded on Read tab). Copy result or open decoded URLs directly. All processing in-browser.
