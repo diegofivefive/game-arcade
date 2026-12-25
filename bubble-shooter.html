@@ -630,7 +630,7 @@ function popBubbles(matches) {
     const b = grid[row][col];
     if (!b) continue;
     cx += b.x; cy += b.y;
-    const popColor = isSpecial(b.color) ? '#fff' : b.color;
+    const popColor = isSpecial(b.color) ? '#ffffff' : b.color;
     popAnims.push({ x: b.x, y: b.y, color: popColor, r: BUBBLE_R, scale: 1, opacity: 1, time: 0 });
     spawnParticles(b.x, b.y, popColor, 8);
     grid[row][col] = null;

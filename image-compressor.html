@@ -807,7 +807,7 @@ function updateUI() {
     if (doneCount > 0) {
       var totalComp = images.reduce(function(s, img) { return s + (img.compSize || img.size); }, 0);
       var saved = calcSavings(totalOrig, totalComp);
-      txt += ' \u2022 ' + formatSize(totalOrig) + ' \u2192 ' + formatSize(totalComp) + ' (' + saved + '% saved)';
+      txt += ' \u2022 ' + formatSize(totalOrig) + ' \u2192 ' + formatSize(totalComp) + (saved > 0 ? ' (' + saved + '% saved)' : '');
     } else {
       txt += ' \u2022 ' + formatSize(totalOrig);
     }
@@ -858,7 +858,9 @@ function renderImageList() {
     var meta = document.createElement('div');
     meta.className = 'image-item-meta';
 
-    if (img.status === 'done') {
+    if (img.status === 'done' && img.keptOriginal) {
+      meta.textContent = formatSize(img.size) + ' \u2022 Already small, original kept';
+    } else if (img.status === 'done') {
       var savings = calcSavings(img.size, img.compSize);
       meta.innerHTML =
         '<span class="size-badge original">' + formatSize(img.size) + '</span>' +
@@ -972,6 +974,10 @@ async function compressAll() {
 
     try {
       var result = await compressImage(img.file, img.type, q, maxW, maxH);
+      // Re-encoding can make an already small file bigger. Keep the original then,
+      // unless the user asked for a smaller size or a different format.
+      img.keptOriginal = !result.resized && result.blob.type === img.type && result.blob.size >= img.size;
+      if (img.keptOriginal) result.blob = img.file;
       img.compBlob = result.blob;
       img.compSize = result.blob.size;
       img.width = result.origWidth;
@@ -995,7 +1001,13 @@ async function compressAll() {
     var totalOrig = images.reduce(function(s, img) { return s + img.size; }, 0);
     var totalComp = images.reduce(function(s, img) { return s + (img.compSize || img.size); }, 0);
     var saved = calcSavings(totalOrig, totalComp);
-    showStatus('Done! Saved ' + saved + '% (' + formatSize(totalOrig - totalComp) + ' reduced).', 'success');
+    if (totalComp < totalOrig) {
+      showStatus('Done! Saved ' + saved + '% (' + formatSize(totalOrig - totalComp) + ' reduced).', 'success');
+    } else if (totalComp === totalOrig) {
+      showStatus('Done. No smaller version was possible, so the originals were kept.', 'success');
+    } else {
+      showStatus('Done. The new files are ' + formatSize(totalComp - totalOrig) + ' larger in this format.', 'success');
+    }
   }
   updateUI();
 }
@@ -1033,7 +1045,7 @@ function compressImage(file, origType, q, maxW, maxH) {
 
         canvas.toBlob(function(blob) {
           if (!blob) { reject(new Error('Compression failed')); return; }
-          resolve({ blob: blob, origWidth: origW, origHeight: origH });
+          resolve({ blob: blob, origWidth: origW, origHeight: origH, resized: w !== origW || h !== origH });
         }, mime, useQuality);
       };
       imgEl.onerror = function() { reject(new Error('Failed to load image')); };
