@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Excuse Generator - TheFreeFix.com</title>
-<meta name="description" content="Generate hilarious excuses for any situation ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â from plausible to completely unhinged. Free, no sign-ups, just laughs.">
+<meta name="description" content="Generate hilarious excuses for any situation — from plausible to completely unhinged. Free, no sign-ups, just laughs.">
 <link rel="canonical" href="https://thefreefix.com/excuse-generator.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0a1a">
 <!-- Open Graph -->
 <meta property="og:title" content="Excuse Generator - Free Online Tool">
-<meta property="og:description" content="Generate hilarious excuses for any situation ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â from plausible to completely unhinged.">
+<meta property="og:description" content="Generate hilarious excuses for any situation — from plausible to completely unhinged.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thefreefix.com/excuse-generator.html">
 <meta property="og:site_name" content="TheFreeFix.com">
@@ -21,7 +21,7 @@
 <meta name="twitter:site" content="@TheFreeFix">
 <meta name="twitter:title" content="Excuse Generator - Free Online Tool">
 <meta name="twitter:image" content="https://thefreefix.com/og-image.png">
-<meta name="twitter:description" content="Generate hilarious excuses for any situation ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â from plausible to completely unhinged.">
+<meta name="twitter:description" content="Generate hilarious excuses for any situation — from plausible to completely unhinged.">
 <!-- Structured Data -->
 <script type="application/ld+json">
 {
@@ -29,7 +29,7 @@
   "@type": "WebApplication",
   "name": "Excuse Generator",
   "url": "https://thefreefix.com/excuse-generator.html",
-  "description": "Generate hilarious excuses for any situation ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â from plausible to completely unhinged.",
+  "description": "Generate hilarious excuses for any situation — from plausible to completely unhinged.",
   "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "Any",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -439,7 +439,7 @@
     <label class="ex-nsfw-row" id="nsfwRow">
       <input type="checkbox" id="nsfwToggle">
       <span class="ex-nsfw-check">&#x2713;</span>
-      <span class="ex-nsfw-label">NSFW Mode <span>ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â crude, rude &amp; unacceptable</span></span>
+      <span class="ex-nsfw-label">NSFW Mode <span>— crude, rude &amp; unacceptable</span></span>
     </label>
 
     <!-- Action buttons -->
@@ -520,23 +520,23 @@
 <script>
 (function() {
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Excuse Database ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Excuse Database ── */
 const EXCUSES = {
   work: [
-    // Level 1 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Plausible
+    // Level 1 — Plausible
     [
       "I woke up with a terrible migraine and can't look at screens.",
       "My car won't start and I'm waiting for a tow truck.",
       "I have a dentist appointment I forgot to mention.",
-      "I've got a stomach bug ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â better if I stay home today.",
+      "I've got a stomach bug — better if I stay home today.",
       "There's a water leak in my apartment and I need to wait for the plumber.",
       "I threw my back out picking up groceries.",
-      "My kid's school just called ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â they're sick and I need to pick them up.",
+      "My kid's school just called — they're sick and I need to pick them up.",
       "I'm locked out of my apartment and waiting for a locksmith.",
       "My internet went down and the technician is coming between 8 and 5.",
-      "I slept through my alarm ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â first time in years, I promise."
+      "I slept through my alarm — first time in years, I promise."
     ],
-    // Level 2 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Stretching it
+    // Level 2 — Stretching it
     [
       "My neighbor's tree fell on my car during the night.",
       "I accidentally took nighttime cold medicine this morning instead of daytime.",
@@ -549,10 +549,10 @@ const EXCUSES = {
       "My hot water heater exploded. My basement is a swimming pool.",
       "I accidentally locked my keys in the car. With my phone. And my wallet."
     ],
-    // Level 3 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Suspicious
+    // Level 3 — Suspicious
     [
       "A goose attacked me in the parking lot and I need to regroup.",
-      "I'm having an allergic reaction to a new soap ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â my face looks like a tomato.",
+      "I'm having an allergic reaction to a new soap — my face looks like a tomato.",
       "My roommate used my car for a road trip without asking. Just found out.",
       "I woke up and my entire apartment was flooded from the unit above me. The ceiling is dripping. I need to document everything.",
       "My identity got stolen and I'm on hold with the bank. It's been three hours.",
@@ -562,7 +562,7 @@ const EXCUSES = {
       "My smoke detector won't stop beeping and the fire department is on the way.",
       "I got on the wrong bus and I'm now two towns over."
     ],
-    // Level 4 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Absurd
+    // Level 4 — Absurd
     [
       "My Roomba went rogue and is holding my shoes hostage in the bathroom.",
       "A psychic told me that today is cosmically unfavorable for productivity.",
@@ -571,11 +571,11 @@ const EXCUSES = {
       "I was abducted by a very polite cult. I'm back now but emotionally I need a day.",
       "A wizard cursed my alarm clock. It now only shows times from the 1400s.",
       "I'm stuck in a time loop. Every time I leave for work, I end up back in bed.",
-      "My house ghost is acting up. Flickering lights, slamming doors ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â the whole deal.",
+      "My house ghost is acting up. Flickering lights, slamming doors — the whole deal.",
       "I accidentally astral projected to the wrong realm and need the day to re-center.",
       "A very convincing infomercial host talked me into an 8-hour cookware presentation."
     ],
-    // Level 5 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Unhinged
+    // Level 5 — Unhinged
     [
       "I was recruited by a secret society of office supply enthusiasts. The initiation takes all day.",
       "My reflection in the mirror started giving me career advice and honestly it made some good points. I need time to process.",
@@ -653,7 +653,7 @@ const EXCUSES = {
   ],
   social: [
     [
-      "I'm not feeling great ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â think I'm coming down with something.",
+      "I'm not feeling great — think I'm coming down with something.",
       "Something came up with my family, sorry!",
       "I completely forgot I have another commitment tonight.",
       "I'm absolutely exhausted from work this week.",
@@ -662,7 +662,7 @@ const EXCUSES = {
       "I'm waiting on a package that needs a signature.",
       "I'm on a tight deadline for a project.",
       "I already ate and I'm so full I might explode.",
-      "I'm saving money this month ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â rain check?"
+      "I'm saving money this month — rain check?"
     ],
     [
       "My pet is being extra clingy today and I can't leave them alone.",
@@ -718,7 +718,7 @@ const EXCUSES = {
       "I just got home from work and I'm genuinely too tired.",
       "I have a headache and just need to rest for a bit.",
       "I'll do it first thing tomorrow, I promise.",
-      "I didn't realize it needed to be done ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â my bad.",
+      "I didn't realize it needed to be done — my bad.",
       "I was about to but then got a phone call that took forever.",
       "I thought it was your turn this week?",
       "I cleaned the other thing instead. We should make a chart.",
@@ -780,7 +780,7 @@ const EXCUSES = {
       "I'm feeling a bit sore from yesterday, better to rest.",
       "I didn't sleep well and working out tired would just risk injury.",
       "I forgot my gym clothes at home.",
-      "I'll go tomorrow ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â rest day is important too.",
+      "I'll go tomorrow — rest day is important too.",
       "I ate too recently and I'd probably throw up.",
       "It's leg day and I'm choosing peace.",
       "I pulled something weird yesterday and I want to let it heal.",
@@ -840,10 +840,10 @@ const EXCUSES = {
   dating: [
     [
       "I'm so sorry, something came up with work and I can't get away.",
-      "I'm not feeling great today ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â can we reschedule?",
+      "I'm not feeling great today — can we reschedule?",
       "I forgot I promised my friend I'd help them move.",
       "My car is in the shop and I don't have a ride.",
-      "I double-booked myself ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â totally my fault.",
+      "I double-booked myself — totally my fault.",
       "Family dinner got sprung on me last minute.",
       "I'm coming down with something and don't want to get you sick.",
       "I had a really long day and wouldn't be great company tonight.",
@@ -888,7 +888,7 @@ const EXCUSES = {
     ],
     [
       "I can't make it because my future self called and said this date results in us adopting 17 cats. I love cats but that's logistically challenging.",
-      "I was getting ready but my mirror cracked ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â not from bad luck, it just couldn't handle this look.",
+      "I was getting ready but my mirror cracked — not from bad luck, it just couldn't handle this look.",
       "My emotional support blanket won't release me. It's stronger than it looks.",
       "I've been chosen as a tribute in my apartment complex's Hunger Games. May the odds be in my favor.",
       "A parallel universe version of me is already on the date. They're funnier. Let them handle it.",
@@ -901,7 +901,7 @@ const EXCUSES = {
   ]
 };
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ NSFW Excuse Database ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── NSFW Excuse Database ── */
 const NSFW_EXCUSES = {
   work: [
     [
@@ -1281,14 +1281,14 @@ const ABSURD_LABELS = ['Plausible', 'Stretching It', 'Suspicious', 'Absurd', 'Un
 const ABSURD_CLASSES = ['absurd-1', 'absurd-2', 'absurd-3', 'absurd-4', 'absurd-5'];
 const ALL_CATS = ['work', 'school', 'social', 'chores', 'gym', 'dating'];
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ State ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── State ── */
 let currentCat = 'any';
 let currentExcuse = '';
 let favorites = JSON.parse(localStorage.getItem('ex_favorites') || '[]');
 let stats = JSON.parse(localStorage.getItem('ex_stats') || '{"generated":0,"saved":0,"copied":0}');
 let lastExcuse = '';
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ DOM ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── DOM ── */
 const excuseText = document.getElementById('excuseText');
 const copyBtn = document.getElementById('copyBtn');
 const catContainer = document.getElementById('categories');
@@ -1304,7 +1304,7 @@ const statCopied = document.getElementById('statCopied');
 const nsfwToggle = document.getElementById('nsfwToggle');
 const outputBox = document.querySelector('.ex-output');
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Core ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Core ── */
 function pickRandom(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
@@ -1356,7 +1356,7 @@ function updateAbsurdLabel() {
   absurdLabel.className = 'ex-slider-value ' + ABSURD_CLASSES[v];
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Copy ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Copy ── */
 async function copyExcuse(text, btn) {
   try {
     await navigator.clipboard.writeText(text);
@@ -1391,7 +1391,7 @@ async function copyExcuse(text, btn) {
   }
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Favorites ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Favorites ── */
 function toggleFavorite() {
   if (!currentExcuse || currentExcuse === 'Click generate to get your first excuse...') return;
   const idx = favorites.indexOf(currentExcuse);
@@ -1438,7 +1438,7 @@ function renderFavorites() {
   ).join('');
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Stats ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Stats ── */
 function saveStats() {
   localStorage.setItem('ex_stats', JSON.stringify(stats));
 }
@@ -1454,7 +1454,7 @@ function escapeHtml(str) {
   return d.innerHTML;
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Events ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Events ── */
 generateBtn.addEventListener('click', generate);
 
 copyBtn.addEventListener('click', () => {
@@ -1496,7 +1496,7 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Init ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Init ── */
 updateAbsurdLabel();
 renderStats();
 renderFavorites();

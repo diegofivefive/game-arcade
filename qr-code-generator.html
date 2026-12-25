@@ -689,7 +689,7 @@
 
 <script src="theme.js"></script>
 <script>
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ QR Code Encoder (Byte mode, EC level M, versions 1-40) ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── QR Code Encoder (Byte mode, EC level M, versions 1-40) ──
 
 const QR = (() => {
   // EC codewords per block for EC level M, versions 1-40
@@ -706,7 +706,7 @@ const QR = (() => {
   ];
   // Alignment pattern positions per version
   const ALIGN_POS = [
-    null,[],[], [6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],
+    null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],
     [6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],
     [6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],
     [6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],
@@ -864,12 +864,9 @@ const QR = (() => {
   }
 
   function placeAlignmentPattern(m, r, c) {
-    for (let dr = -2; dr <= 2; dr++) {
-      for (let dc = -2; dc <= 2; dc++) {
-        const rr = r + dr, cc = c + dc;
-        if (m.reserved[rr][cc]) return;
-      }
-    }
+    // Skip only the three finder corners; patterns that cross the timing lines are still drawn
+    const last = m.size - 7;
+    if ((r === 6 && c === 6) || (r === 6 && c === last) || (r === last && c === 6)) return;
     for (let dr = -2; dr <= 2; dr++) {
       for (let dc = -2; dc <= 2; dc++) {
         const rr = r + dr, cc = c + dc;
@@ -998,11 +995,11 @@ const QR = (() => {
       m.matrix[5 - i][8] = (bits >> (5 - i)) & 1;
     }
     // Second copy
-    for (let i = 0; i <= 7; i++) {
+    for (let i = 0; i <= 6; i++) {
       m.matrix[s - 1 - i][8] = (bits >> (14 - i)) & 1;
     }
-    for (let i = 0; i <= 6; i++) {
-      m.matrix[8][s - 7 + i] = (bits >> (6 - i)) & 1;
+    for (let i = 0; i <= 7; i++) {
+      m.matrix[8][s - 8 + i] = (bits >> (7 - i)) & 1;
     }
   }
 
@@ -1123,7 +1120,7 @@ const QR = (() => {
 })();
 
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Canvas Renderer ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Canvas Renderer ──
 
 function renderQR(matrix, canvas, moduleSize, fgColor, bgColor) {
   const size = matrix.length;
@@ -1150,7 +1147,7 @@ function renderQR(matrix, canvas, moduleSize, fgColor, bgColor) {
 }
 
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ SVG Generator ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── SVG Generator ──
 
 function generateSVG(matrix, moduleSize, fgColor, bgColor) {
   const size = matrix.length;
@@ -1170,7 +1167,7 @@ function generateSVG(matrix, moduleSize, fgColor, bgColor) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" shape-rendering="crispEdges"><rect width="${px}" height="${px}" fill="${bgColor}"/><g fill="${fgColor}">${rects}</g></svg>`;
 }
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ UI Wiring ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── UI Wiring ──
 
 let currentMatrix = null;
 let debounceTimer = null;
@@ -1280,7 +1277,7 @@ shareBtn.addEventListener('click', async () => {
   }, 'image/png');
 });
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Quick-Action Mode Switching ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Quick-Action Mode Switching ──
 
 const formPanels = { wifi: 'wifiForm', vcard: 'vcardForm', event: 'eventForm', read: 'readPanel' };
 const inputGroup = document.querySelector('.input-group');
@@ -1291,7 +1288,7 @@ const readerBtn = document.getElementById('readerBtn');
 function switchMode(mode) {
   currentMode = mode;
   const isRead = mode === 'read';
-  // Update pill buttons ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â deactivate all generate pills when read is active
+  // Update pill buttons — deactivate all generate pills when read is active
   document.querySelectorAll('#qrModeSelector .pill-btn').forEach(btn => {
     btn.classList.toggle('active', !isRead && btn.dataset.mode === mode);
   });
@@ -1322,7 +1319,7 @@ document.getElementById('qrModeSelector').addEventListener('click', e => {
 
 readerBtn.addEventListener('click', () => switchMode('read'));
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Builder Functions ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Builder Functions ──
 
 function buildWifiString() {
   const ssid = document.getElementById('wifiSsid').value;
@@ -1390,7 +1387,7 @@ function updateFromForm() {
   generate(str); // pass raw string to preserve \r\n for vCard/iCal
 }
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Form Event Wiring ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Form Event Wiring ──
 
 // WiFi
 ['wifiSsid', 'wifiPass'].forEach(id => {
@@ -1433,7 +1430,7 @@ document.getElementById('wifiHidden').addEventListener('click', function() {
   document.getElementById('evEndTime').value = fmtT(end);
 })();
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ QR Reader ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── QR Reader ──
 
 let jsQRLoaded = false;
 let jsQRLoading = false;

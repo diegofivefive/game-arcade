@@ -448,7 +448,7 @@
 <script>
 (function() {
 
-  /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Unit Data ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+  /* ── Unit Data ── */
   const CATS = {
     Length: {
       base: 'm',
@@ -619,7 +619,7 @@
     { label: 'kcal \u2192 kJ',  cat: 'Energy',      from: 'kcal',to: 'kJ' }
   ];
 
-  /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ DOM ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+  /* ── DOM ── */
   const catWrap    = document.getElementById('catWrap');
   const catPills   = document.getElementById('catPills');
   const fromValue  = document.getElementById('fromValue');
@@ -632,7 +632,7 @@
 
   let activeCat = 'Length';
 
-  /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Render ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+  /* ── Render ── */
   function renderPills() {
     catPills.innerHTML = Object.keys(CATS).map(cat =>
       '<button class="uc-cat' + (cat === activeCat ? ' active' : '') + '" data-cat="' + cat + '">' + cat + '</button>'
@@ -656,7 +656,7 @@
     ).join('');
   }
 
-  /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Conversion ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+  /* ── Conversion ── */
   function convert() {
     const cat = CATS[activeCat];
     const val = parseFloat(fromValue.value);
@@ -700,7 +700,7 @@
     }
   }
 
-  /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Set Category ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+  /* ── Set Category ── */
   function setCategory(cat, fk, tk) {
     activeCat = cat;
     renderPills();
@@ -713,7 +713,7 @@
     if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
   }
 
-  /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Events ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+  /* ── Events ── */
   catPills.addEventListener('click', function(e) {
     const btn = e.target.closest('.uc-cat');
     if (!btn) return;
@@ -743,7 +743,7 @@
     setCategory(q.cat, q.from, q.to);
   });
 
-  /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Scroll arrows & fades ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+  /* ── Scroll arrows & fades ── */
   const arrowL = document.getElementById('arrowL');
   const arrowR = document.getElementById('arrowR');
   function checkScrollEnd() {
@@ -761,7 +761,7 @@
   });
   catPills.addEventListener('scroll', checkScrollEnd);
 
-  /* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Init ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+  /* ── Init ── */
   renderPills();
   renderUnits();
   renderQuick();

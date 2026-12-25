@@ -362,7 +362,7 @@
 GameTheme.init();
 Modal.bindOverlayClose();
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Word Lists ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Word Lists ──
 // Common 5-letter answer words (curated for fun gameplay)
 const ANSWERS = [
   'about','above','abuse','actor','adapt','admit','adopt','adult','after','again',
@@ -655,7 +655,7 @@ const VALID_GUESSES = new Set([
   'zones'
 ]);
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ State ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── State ──
 let answer = '';
 let currentRow = 0;
 let currentCol = 0;
@@ -673,7 +673,7 @@ function saveDist(row) {
   localStorage.setItem('wl-dist', JSON.stringify(d));
 }
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Build Board ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Build Board ──
 function buildBoard() {
   const boardEl = document.getElementById('board');
   boardEl.innerHTML = '';
@@ -694,11 +694,11 @@ function buildBoard() {
   }
 }
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Build Keyboard ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Build Keyboard ──
 const keyLayout = [
   ['Q','W','E','R','T','Y','U','I','O','P'],
   ['A','S','D','F','G','H','J','K','L'],
-  ['ENTER','Z','X','C','V','B','N','M','ÃƒÂ¢Ã…â€™Ã‚Â«']
+  ['ENTER','Z','X','C','V','B','N','M','⌫']
 ];
 const keyStates = {};
 
@@ -732,7 +732,7 @@ function updateKeyboard(letter, state) {
   }
 }
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Toast ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Toast ──
 function showToast(msg) {
   const container = document.getElementById('toastContainer');
   const toast = document.createElement('div');
@@ -742,11 +742,11 @@ function showToast(msg) {
   setTimeout(() => toast.remove(), 1600);
 }
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Game Logic ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Game Logic ──
 function handleKey(key) {
   if (gameOver) return;
 
-  if (key === 'ÃƒÂ¢Ã…â€™Ã‚Â«') {
+  if (key === '⌫') {
     if (currentCol > 0) {
       currentCol--;
       board[currentRow][currentCol].letter = '';
@@ -847,7 +847,7 @@ function revealRow(row, guess) {
   }, 5 * 200 + 300);
 }
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Stats Modal ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Stats Modal ──
 function showStats(winRow) {
   const grid = document.getElementById('statsGrid');
   grid.innerHTML = [
@@ -877,15 +877,15 @@ document.getElementById('newGameBtn').addEventListener('click', () => {
   startGame();
 });
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Keyboard Input ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Keyboard Input ──
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'Enter') handleKey('ENTER');
-  else if (e.key === 'Backspace') handleKey('ÃƒÂ¢Ã…â€™Ã‚Â«');
+  else if (e.key === 'Backspace') handleKey('⌫');
   else if (/^[a-zA-Z]$/.test(e.key)) handleKey(e.key.toUpperCase());
 });
 
-// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Start Game ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
+// ── Start Game ──
 function startGame() {
   answer = ANSWERS[Math.floor(Math.random() * ANSWERS.length)];
   currentRow = 0;

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Currency Converter - Free Online Exchange Rates - TheFreeFix.com</title>
-<meta name="description" content="Convert between 30+ world currencies with daily exchange rates. Free online currency converter ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â no sign-ups, no downloads.">
+<meta name="description" content="Convert between 30+ world currencies with daily exchange rates. Free online currency converter — no sign-ups, no downloads.">
 <link rel="canonical" href="https://thefreefix.com/currency-converter.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0a1a">
@@ -394,7 +394,7 @@
 <script>
 GameTheme.init();
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Currency data ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Currency data ── */
 const CURRENCIES = {
   AUD: 'Australian Dollar', BGN: 'Bulgarian Lev', BRL: 'Brazilian Real',
   CAD: 'Canadian Dollar', CHF: 'Swiss Franc', CNY: 'Chinese Yuan',
@@ -412,7 +412,7 @@ const CURRENCIES = {
 const POPULAR = ['USD', 'EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'CHF', 'INR'];
 const ZERO_DECIMAL = new Set(['JPY', 'KRW', 'HUF', 'ISK', 'IDR']);
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ DOM refs ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── DOM refs ── */
 const fromInput = document.getElementById('fromAmount');
 const toInput = document.getElementById('toAmount');
 const fromSel = document.getElementById('fromCurrency');
@@ -427,7 +427,7 @@ const statusDot = document.getElementById('statusDot');
 const errorMsg = document.getElementById('errorMsg');
 const quickChips = document.getElementById('quickChips');
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ State ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── State ── */
 let rates = null;
 let lastUpdated = null;
 let isCached = false;
@@ -435,7 +435,7 @@ let lastEdited = 'from';
 let fromCur = localStorage.getItem('cc_from') || 'USD';
 let toCur = localStorage.getItem('cc_to') || 'EUR';
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Populate selects ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Populate selects ── */
 function populateSelects() {
   const allCodes = Object.keys(CURRENCIES).sort();
   const rest = allCodes.filter(c => !POPULAR.includes(c));
@@ -461,7 +461,7 @@ function populateSelects() {
   toSel.value = toCur;
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Quick pick chips ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Quick pick chips ── */
 function buildQuickChips() {
   quickChips.innerHTML = '';
   POPULAR.forEach(code => {
@@ -492,7 +492,7 @@ function highlightChips() {
   });
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Conversion ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Conversion ── */
 function getDecimals(code) { return ZERO_DECIMAL.has(code) ? 0 : 2; }
 
 function convert(amount, from, to) {
@@ -507,7 +507,7 @@ function formatRate(r) {
   return r.toFixed(4);
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Update display ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Update display ── */
 function updateDisplay() {
   if (!rates) return;
 
@@ -549,7 +549,7 @@ function updateDisplay() {
   highlightChips();
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Fetch rates ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Fetch rates ── */
 async function fetchRates() {
   // Try cached rates first for instant display
   const cachedRates = localStorage.getItem('cc_rates');
@@ -591,7 +591,7 @@ async function fetchRates() {
   }
 }
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Event listeners ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Event listeners ── */
 fromInput.addEventListener('input', () => { lastEdited = 'from'; updateDisplay(); });
 toInput.addEventListener('input', () => { lastEdited = 'to'; updateDisplay(); });
 
@@ -633,7 +633,7 @@ swapBtn.addEventListener('click', () => {
   });
 });
 
-/* ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Init ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ */
+/* ── Init ── */
 populateSelects();
 buildQuickChips();
 fetchRates();
