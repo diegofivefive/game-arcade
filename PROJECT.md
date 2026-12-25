@@ -36,8 +36,8 @@ TheFreeFix.com is a free online games and tools website. No accounts, no downloa
 ## Site Structure
 
 ```
-thefreefix.com/                    ← Hub page (2 cards: Games, Tools)
-├── games.html                     ← Games listing (13 game cards)
+thefreefix.com/                    ← Home page (all games as picture tiles, all tools as rows)
+├── games.html                     ← Games listing (13 game tiles)
 │   ├── sudoku.html                + sudoku-info.html
 │   ├── minesweeper.html           + minesweeper-info.html
 │   ├── 2048.html                  + 2048-info.html
@@ -51,7 +51,7 @@ thefreefix.com/                    ← Hub page (2 cards: Games, Tools)
 │   ├── bubble-shooter.html        + bubble-shooter-info.html
 │   ├── pipe-dream.html            + pipe-dream-info.html
 │   └── engineering-lab.html       + engineering-lab-info.html
-├── tools.html                     ← Tools listing (16 tool cards)
+├── tools.html                     ← Tools listing (16 tools in 4 groups)
 │   ├── qr-code-generator.html     + qr-code-generator-info.html
 │   ├── word-counter.html          + word-counter-info.html
 │   ├── pdf-merge-split.html       + pdf-merge-split-info.html
@@ -93,6 +93,9 @@ thefreefix.com/                    ← Hub page (2 cards: Games, Tools)
 ├── _template-game.html            ← Scaffold for new games
 ├── _template-tool.html            ← Scaffold for new tools
 ├── _template-info.html            ← Scaffold for new info/how-to pages
+├── icons.svg                      ← SVG sprite: game pictures and icons
+├── fonts/                         ← Archivo (self-hosted) and its license
+├── apple-touch-icon.png           ← iPhone home screen icon
 ├── favicon.svg                    ← Site favicon
 ├── og-image.png                   ← Shared Open Graph image
 ├── 404.html                       ← Custom 404 page
@@ -111,18 +114,19 @@ thefreefix.com/                    ← Hub page (2 cards: Games, Tools)
 **Total: ~88 files** (29 game/tool pages + 29 info pages + 20 template landing pages + core files)
 
 ## Navigation Flow
-- **Homepage** → Games card → games.html → individual game → game-info.html
-- **Homepage** → Tools card → tools.html → individual tool → tool-info.html
-- Every page has "TheFreeFix.com" brand link at top → homepage
+- **Homepage** → any game directly, or games.html → individual game → game-info.html
+- **Homepage** → any tool directly, or tools.html → individual tool → tool-info.html
+- Every page has a top bar: brand link → homepage, plus Games and Tools
 - Game/tool pages have back arrow → their listing page (games.html or tools.html)
 - Info pages have back arrow → their parent game/tool page
 - Template landing pages have back arrow + CTA → document-templates.html?t=templateId
 
 ## Design System (theme.css)
-- **Dark mode** (default): Deep purple/navy (#0a0a1a bg, #7b6fff accent, #ff5e94 accent2, #00e6b8 accent3)
-- **Light mode** (`[data-theme="light"]`): Clean white/gray (#e4e8f4 bg) with darker accent variants
-- **Font**: System font stack (Segoe UI, system-ui, -apple-system, sans-serif)
-- **Radius**: sm 8px, md 12px, lg 16px, xl 20px
+- **Dark mode** (default): graphite (#1c1f22 bg) with pencil yellow (#f2bd3d accent), brick red (#f08069 accent2) and board blue (#8cc0e0 accent3)
+- **Light mode** (`[data-theme="light"]`): cool light gray (#eceef0 bg) with a deep blue accent (#1f5480)
+- **Font**: Archivo variable, self-hosted (`fonts/archivo.woff2`), system fallback
+- **Radius**: sm 6px, md 8px, lg 10px, xl 14px
+- **Artwork**: `icons.svg` sprite holds the game pictures, tool icons, interface icons (`i-*`) and Memory Match symbols (`m1`-`m16`)
 - **Components**: `.icon-btn`, `.pill-selector`/`.pill-btn`, `.stat-chip`, `.toggle-chip`, `.modal-overlay`/`.modal`, `.site-brand`, `.game-header`, `.site-footer`, `.ad-slot`
 - **Responsive breakpoints**: 400px (small phones), 768px (mobile/tablet), 800px+500px (landscape games)
 - **Animations**: fadeIn, slideUp, confettiFall, shake, pop

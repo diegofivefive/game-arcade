@@ -7,7 +7,8 @@
 <meta name="description" content="Play Minesweeper online for free. Three difficulty levels from beginner to expert. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/minesweeper.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Minesweeper - Play Free Online">
 <meta property="og:description" content="Play Minesweeper online for free. Three difficulty levels from beginner to expert.">
@@ -103,12 +104,15 @@
     margin: 0 auto;
   }
 
+  :root { --mine-cover: #4a525a; --mine-edge: #59626b; }
+  [data-theme="light"] { --mine-cover: #c3cbd1; --mine-edge: #aeb7be; }
+
   .cell {
     width: 32px;
     height: 32px;
     border-radius: 6px;
-    border: 1px solid var(--cell-border);
-    background: var(--cell-bg);
+    border: 1px solid var(--mine-edge);
+    background: var(--mine-cover);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -123,18 +127,18 @@
   }
 
   .cell:hover:not(.revealed):not(.exploded) {
-    background: var(--cell-hover);
+    background: var(--mine-edge);
     transform: scale(1.08);
   }
 
   .cell.revealed {
-    background: var(--bg2);
+    background: var(--cell-bg);
     border-color: transparent;
     cursor: default;
   }
 
   .cell.flagged {
-    background: var(--cell-bg);
+    background: var(--mine-cover);
     border-color: var(--accent2);
   }
 
@@ -156,26 +160,27 @@
   }
 
   /* Number colors */
-  .n1 { color: #6eb5ff; }
-  .n2 { color: #00e6b8; }
-  .n3 { color: #ff5e94; }
-  .n4 { color: #a78bfa; }
-  .n5 { color: #ff8c42; }
-  .n6 { color: #4ecdc4; }
-  .n7 { color: #ff6b6b; }
+  .n1 { color: #8cc0e0; }
+  .n2 { color: #f2bd3d; }
+  .n3 { color: #f08069; }
+  .n4 { color: #ffffff; }
+  .n5 { color: #e58f3c; }
+  .n6 { color: #5a9fcb; }
+  .n7 { color: #d98a7a; }
   .n8 { color: var(--text-dim); }
 
-  [data-theme="light"] .n1 { color: #1565c0; }
-  [data-theme="light"] .n2 { color: #00796b; }
-  [data-theme="light"] .n3 { color: #c62828; }
-  [data-theme="light"] .n4 { color: #6a1b9a; }
-  [data-theme="light"] .n5 { color: #bf360c; }
-  [data-theme="light"] .n6 { color: #00695c; }
-  [data-theme="light"] .n7 { color: #880e4f; }
+  [data-theme="light"] .n1 { color: #1f5480; }
+  [data-theme="light"] .n2 { color: #8a5a00; }
+  [data-theme="light"] .n3 { color: #b23a25; }
+  [data-theme="light"] .n4 { color: #1c1f22; }
+  [data-theme="light"] .n5 { color: #a34f0c; }
+  [data-theme="light"] .n6 { color: #2a6c9c; }
+  [data-theme="light"] .n7 { color: #7d2a1b; }
   [data-theme="light"] .n8 { color: #424242; }
 
-  /* Smiley face button */
+  /* New game button */
   .face-btn {
+    color: var(--text);
     font-size: 24px;
     width: 44px;
     height: 44px;
@@ -202,7 +207,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -215,7 +226,7 @@
     </div>
     <div class="header-btns">
       <a href="minesweeper-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Classic Minesweeper online &mdash; choose Easy, Medium, or Hard and clear the minefield without detonating. No downloads.</p>
@@ -232,7 +243,7 @@
         <div class="label">Mines</div>
         <div class="value" id="mineCount">10</div>
       </div>
-      <button class="face-btn" id="faceBtn" title="New game">&#x1f600;</button>
+      <button class="face-btn" id="faceBtn" title="New game"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button>
       <div class="stat-chip">
         <div class="label">Time</div>
         <div class="value timer-display" id="timer">00:00</div>
@@ -254,15 +265,15 @@
     <h2>More games like this</h2>
     <div class="related-grid">
       <a href="sudoku.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f9e9;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#sudoku"/></svg></span>
         <span class="r-name">Sudoku</span>
       </a>
       <a href="nonograms.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f5bc;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#nonograms"/></svg></span>
         <span class="r-name">Nonograms</span>
       </a>
       <a href="chess-puzzles.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x265f;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#chess-puzzles"/></svg></span>
         <span class="r-name">Chess Puzzles</span>
       </a>
     </div>
@@ -294,7 +305,7 @@
 <!-- Win Modal -->
 <div class="modal-overlay" id="winModal">
   <div class="modal">
-    <h2>&#x1f4a5; You Win!</h2>
+    <h2>You Win!</h2>
     <div class="diff-result" id="winDiff"></div>
     <div class="time-result" id="winTime"></div>
     <div id="bestBadge"></div>
@@ -309,7 +320,7 @@
 <!-- Lose Modal -->
 <div class="modal-overlay" id="loseModal">
   <div class="modal">
-    <h2>&#x1f4a3; Boom!</h2>
+    <h2>Boom!</h2>
     <p>Better luck next time.</p>
     <div class="stats-grid" id="loseStats"></div>
     <div>
@@ -360,8 +371,8 @@ function init(diff = currentDiff) {
   firstClick = true;
 
   document.getElementById('mineCount').textContent = cfg.mines;
-  document.getElementById('faceBtn').textContent = '&#x1f600;';
-  document.getElementById('faceBtn').innerHTML = '&#x1f600;';
+  document.getElementById('faceBtn').innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-restart"/></svg>';
+  document.getElementById('faceBtn').innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-restart"/></svg>';
 
   // Build empty grid
   for (let r = 0; r < cfg.rows; r++) {
@@ -503,7 +514,7 @@ function checkWin() {
     gameState = 'won';
     timer.stop();
     stats.addWin();
-    document.getElementById('faceBtn').innerHTML = '&#x1f60e;';
+    document.getElementById('faceBtn').innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-restart"/></svg>';
     const isNewBest = stats.setBestTime(currentDiff, timer.time);
     setTimeout(() => showWinModal(isNewBest), 300);
     Confetti.launch();
@@ -514,7 +525,7 @@ function triggerLose(explodeR, explodeC) {
   gameState = 'lost';
   timer.stop();
   stats.resetStreak();
-  document.getElementById('faceBtn').innerHTML = '&#x1f635;';
+  document.getElementById('faceBtn').innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-restart"/></svg>';
 
   // Reveal all mines
   for (let r = 0; r < cfg.rows; r++)
@@ -534,7 +545,7 @@ function showWinModal(isNewBest) {
   document.getElementById('winTime').textContent = timer.formatted;
   const best = stats.getBestTime(currentDiff);
   document.getElementById('bestBadge').innerHTML = isNewBest
-    ? '<div class="best-badge">&#x1f3c6; New Best!</div>'
+    ? '<div class="best-badge">New Best!</div>'
     : best !== null ? `<div style="font-size:12px;color:var(--text-dim);margin-bottom:8px">Best: ${new GameTimer().format(best)}</div>` : '';
 
   document.getElementById('winStats').innerHTML = `
@@ -573,11 +584,11 @@ function renderBoard(explodeR = -1, explodeC = -1) {
         if (grid[r][c] === -1) {
           if (r === explodeR && c === explodeC) {
             cell.classList.add('exploded');
-            cell.textContent = '&#x1f4a5;';
-            cell.innerHTML = '&#x1f4a5;';
+            cell.innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-mine"/></svg>';
+            cell.innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-mine"/></svg>';
           } else {
             cell.classList.add('mine-revealed');
-            cell.innerHTML = '&#x1f4a3;';
+            cell.innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-mine"/></svg>';
           }
         } else {
           cell.classList.add('revealed');
@@ -588,7 +599,7 @@ function renderBoard(explodeR = -1, explodeC = -1) {
         }
       } else if (flagged[r][c]) {
         cell.classList.add('flagged');
-        cell.innerHTML = '&#x1f6a9;';
+        cell.innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-flag"/></svg>';
       }
 
       cell.addEventListener('click', (e) => {

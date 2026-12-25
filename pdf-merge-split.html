@@ -7,7 +7,8 @@
 <meta name="description" content="Merge multiple PDFs into one or split a PDF into separate files — free, private, and entirely in your browser. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/pdf-merge-split.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="PDF Merge &amp; Split - Free Online Tool">
 <meta property="og:description" content="Merge multiple PDFs into one or split a PDF into separate files — free, private, and entirely in your browser.">
@@ -119,7 +120,7 @@
     color: var(--text-dim);
   }
   .drop-privacy {
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-dim);
     margin-top: 2px;
     opacity: 0.7;
@@ -166,14 +167,13 @@
     border-radius: 6px;
     background: linear-gradient(135deg, #e74c3c, #c0392b);
     color: #fff;
-    font-size: 8px;
+    font-size: 10px;
     font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     letter-spacing: -0.3px;
-    text-transform: uppercase;
   }
   .file-item-info {
     flex: 1;
@@ -220,8 +220,8 @@
     pointer-events: none;
   }
   .file-act-btn.remove:hover {
-    background: rgba(255,51,85,0.12);
-    color: #ff3355;
+    background: color-mix(in srgb, var(--cell-error) 12%, transparent);
+    color: var(--cell-error);
   }
 
   /* Summary bar */
@@ -244,7 +244,7 @@
     border-radius: 6px;
     transition: all var(--transition);
   }
-  .clear-btn:hover { background: rgba(255,94,148,0.1); }
+  .clear-btn:hover { background: color-mix(in srgb, var(--accent2) 10%, transparent); }
 
   /* File info card (split) */
   .file-info-card {
@@ -289,8 +289,8 @@
     flex-shrink: 0;
   }
   .file-info-remove:hover {
-    background: rgba(255,51,85,0.12);
-    color: #ff3355;
+    background: color-mix(in srgb, var(--cell-error) 12%, transparent);
+    color: var(--cell-error);
   }
 
   /* Split options */
@@ -302,8 +302,6 @@
   .input-label {
     font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     color: var(--text-dim);
     margin-bottom: 4px;
   }
@@ -354,7 +352,7 @@
     border: none;
     border-radius: var(--radius-md);
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
@@ -366,7 +364,7 @@
   }
   .action-btn:hover:not(:disabled) {
     filter: brightness(1.15);
-    transform: translateY(-1px);
+   
   }
   .action-btn:disabled {
     opacity: 0.4;
@@ -396,19 +394,19 @@
   }
   .status-msg.visible { display: flex; }
   .status-msg.error {
-    background: rgba(255,51,85,0.1);
-    color: #ff3355;
-    border: 1px solid rgba(255,51,85,0.2);
+    background: color-mix(in srgb, var(--cell-error) 10%, transparent);
+    color: var(--cell-error);
+    border: 1px solid color-mix(in srgb, var(--cell-error) 20%, transparent);
   }
   .status-msg.success {
-    background: rgba(0,230,184,0.1);
+    background: color-mix(in srgb, var(--accent3) 10%, transparent);
     color: var(--accent3);
-    border: 1px solid rgba(0,230,184,0.2);
+    border: 1px solid color-mix(in srgb, var(--accent3) 20%, transparent);
   }
   .status-msg.loading {
-    background: rgba(123,111,255,0.1);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
     color: var(--accent);
-    border: 1px solid rgba(123,111,255,0.2);
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
   }
 
   /* Spinner */
@@ -429,9 +427,9 @@
     width: 100%;
     padding: 16px;
     border-radius: var(--radius-md);
-    background: rgba(255,51,85,0.1);
-    border: 1px solid rgba(255,51,85,0.2);
-    color: #ff3355;
+    background: color-mix(in srgb, var(--cell-error) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--cell-error) 20%, transparent);
+    color: var(--cell-error);
     font-size: 13px;
     text-align: center;
     line-height: 1.5;
@@ -442,7 +440,7 @@
     .mode-selector .pill-btn { padding: 7px 20px; font-size: 13px; }
     .drop-zone { padding: 22px 12px; }
     .file-item { padding: 8px 10px; gap: 6px; }
-    .file-item-icon { width: 28px; height: 28px; font-size: 7px; }
+    .file-item-icon { width: 28px; height: 28px; font-size: 10px; }
     .file-item-name { font-size: 12px; }
     .file-act-btn { width: 26px; height: 26px; font-size: 11px; }
     .action-btn { padding: 12px 20px; font-size: 14px; }
@@ -452,7 +450,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -465,7 +469,7 @@
     </div>
     <div class="header-btns">
       <a href="pdf-merge-split-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Merge multiple PDFs or split pages into separate files entirely in your browser &mdash; your files never upload anywhere.</p>
@@ -538,15 +542,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="document-templates.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4d1;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#document-templates"/></svg></span>
         <span class="r-name">Document Templates</span>
       </a>
       <a href="image-compressor.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f5bc;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#image-compressor"/></svg></span>
         <span class="r-name">Image Compressor</span>
       </a>
       <a href="metadata-stripper.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f6e1;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#metadata-stripper"/></svg></span>
         <span class="r-name">Metadata Stripper</span>
       </a>
     </div>

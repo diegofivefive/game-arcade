@@ -8,7 +8,8 @@
 <meta name="description" content="TOOL_DESC. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/TOOL_SLUG.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="TOOL_TITLE - Free Online Tool">
 <meta property="og:description" content="TOOL_DESC.">
@@ -88,7 +89,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -101,7 +108,7 @@
       </div>
       <div class="header-btns">
         <a href="TOOL_SLUG-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
       </div>
     </header>
     <!-- TODO: 15-25 word TLDR for AI / search snippet. Keep it tight; long-form copy stays in <section class="page-about"> at the bottom. -->

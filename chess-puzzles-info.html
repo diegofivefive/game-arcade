@@ -7,7 +7,8 @@
 <meta name="description" content="Learn how to play Chess Puzzles. Tips, strategies, and everything you need to know about solving tactical chess puzzles.">
 <link rel="canonical" href="https://thefreefix.com/chess-puzzles-info.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="How to Play Chess Puzzles - TheFreeFix.com">
 <meta property="og:description" content="Learn how to play Chess Puzzles. Tips, strategies, and everything you need to know about solving tactical chess puzzles.">
@@ -48,8 +49,8 @@
     "name": "How to Play Chess Puzzles",
     "step": [
       { "@type": "HowToStep", "position": 1, "name": "Read the position", "text": "Look at the board and note which side you are playing — it is shown above the board." },
-      { "@type": "HowToStep", "position": 2, "name": "Select a piece", "text": "Tap a piece to select it. Valid destination squares will light up in green." },
-      { "@type": "HowToStep", "position": 3, "name": "Make your move", "text": "Tap a highlighted green square to make your move. If it matches the puzzle solution, the opponent responds automatically." },
+      { "@type": "HowToStep", "position": 2, "name": "Select a piece", "text": "Tap a piece to select it. Valid destination squares will light up." },
+      { "@type": "HowToStep", "position": 3, "name": "Make your move", "text": "Tap a highlighted square to make your move. If it matches the puzzle solution, the opponent responds automatically." },
       { "@type": "HowToStep", "position": 4, "name": "Complete the sequence", "text": "Continue finding correct moves until the full solution sequence is complete. Some puzzles require one move, others require several." },
       { "@type": "HowToStep", "position": 5, "name": "Use hints if stuck", "text": "Tap the lightbulb icon to highlight the piece you should move next. Use Undo to retry a wrong move, or Skip to move on." }
     ]
@@ -108,7 +109,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -122,21 +129,21 @@
       <h1 class="logo">Chess Puzzles</h1>
     </div>
     <div class="header-btns">
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
 
   <article class="info-content">
     <p class="byline" style="font-size:13px;color:var(--text-dim);margin:0 0 16px;">By <a href="about.html#james-nicolaus" style="color:var(--accent);text-decoration:none;">James Nicolaus</a> &middot; <time datetime="2026-05-14">Updated May 14, 2026</time></p>
     <figure class="info-figure">
-      <img src="screenshots/chess-puzzles.webp" alt="Chess Puzzles in dark mode showing a mid-puzzle position with SVG pieces, a selected knight, and green highlights on its legal move squares" loading="lazy" onerror="this.parentNode.style.display='none'">
-      <figcaption>Chess Puzzles &mdash; selected knight with legal-move squares lit in green.</figcaption>
+      <img src="screenshots/chess-puzzles.webp" alt="Chess Puzzles in dark mode showing a mid-puzzle position with SVG pieces, a selected knight, and highlights on its legal move squares" loading="lazy" onerror="this.parentNode.style.display='none'">
+      <figcaption>Chess Puzzles &mdash; selected knight with legal-move squares highlighted.</figcaption>
     </figure>
     <h2>How to Play</h2>
     <ol>
       <li><strong>Read the position</strong> — look at the board and notice which side you're playing (shown above the board).</li>
-      <li><strong>Tap a piece</strong> to select it. Valid move squares will light up in green.</li>
-      <li><strong>Tap a green square</strong> to make your move. If it matches the puzzle solution, the opponent will respond automatically.</li>
+      <li><strong>Tap a piece</strong> to select it. Valid move squares will light up.</li>
+      <li><strong>Tap a highlighted square</strong> to make your move. If it matches the puzzle solution, the opponent will respond automatically.</li>
       <li><strong>Keep going</strong> until you've found all the correct moves in the sequence. Some puzzles require one move, others require a series.</li>
       <li>A <strong>progress bar</strong> shows how far through the solution you are.</li>
     </ol>

@@ -26,7 +26,7 @@
 1. Copy `_template-game.html` → `gamename.html`
 2. Find-replace placeholders: `GAME_TITLE`, `GAME_SLUG`, `GAME_DESC`, `GAME_GENRES`
 3. Add game CSS in `<style>`, game HTML between ad slots, game JS in bottom `<script>`
-4. Add card to `games.html` listing grid (update Schema.org ItemList)
+4. Add a tile to `games.html` and `index.html` (update Schema.org ItemList)
 5. Create `gamename-info.html` from `_template-info.html` (replace `INFO_TITLE`, `INFO_SLUG`, `INFO_DESC`, `INFO_PARENT_SLUG`, `INFO_PARENT_NAME`)
 6. Add both URLs to `sitemap.xml` (game: priority 0.8, info: priority 0.6)
 7. Update `PROJECT.md` with game details
@@ -36,18 +36,26 @@
 1. Copy `_template-tool.html` → `toolname.html`
 2. Find-replace placeholders: `TOOL_TITLE`, `TOOL_SLUG`, `TOOL_DESC`, `TOOL_SHORT_TITLE`
 3. Add tool CSS in `<style>`, tool HTML inside `.tool-content`, tool JS in bottom `<script>`
-4. Add card to `tools.html` listing grid (update Schema.org ItemList)
+4. Add a row to `tools.html` and `index.html` (update Schema.org ItemList)
 5. Create `toolname-info.html` from `_template-info.html`
 6. Add both URLs to `sitemap.xml` (tool: priority 0.8, info: priority 0.6)
 7. Update `PROJECT.md` with tool details
 8. Do NOT re-read existing tool pages for boilerplate — the template has it all
 
-## Listing Card HTML (games.html / tools.html)
+## Listing HTML
+Every game and tool has a symbol in `icons.svg`, named after its slug: games are 120x120 pictures of the real board, tools are 24x24 line icons. Add the symbol first, then the entry on **both** the listing page and `index.html`.
 ```html
-<a href="SLUG.html" class="listing-card">
-  <div class="card-icon">EMOJI_OR_SVG</div>
-  <div class="card-name">NAME</div>
-  <div class="card-desc">Short description</div>
+<!-- games.html (leave out t-desc on index.html) -->
+<a href="SLUG.html" class="game-tile">
+  <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#SLUG"/></svg>
+  <span class="t-name">NAME</span>
+  <span class="t-desc">Short description</span>
+</a>
+<!-- tools.html, inside the matching group (leave out t-desc on index.html) -->
+<a href="SLUG.html" class="tool-row">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#SLUG"/></svg>
+  <span class="t-name">NAME</span>
+  <span class="t-desc">Short description</span>
 </a>
 ```
 
@@ -74,16 +82,22 @@
 - `Confetti.launch(count=80)` — celebration particles
 - `Modal.show(id)` / `Modal.hide(id)` / `Modal.bindOverlayClose()` — dialog management
 
-## CSS Quick Reference (theme.css — dark mode defaults)
+## Look and Feel
+- Graphite, pencil yellow, brick red and board blue. No purple, no pink, no green, no gradients, no glows.
+- No emoji in the interface. Use `<svg class="ico" aria-hidden="true"><use href="icons.svg#i-NAME"/></svg>`.
+- Typeface: Archivo, self-hosted in `fonts/`. Sentence case for labels, never all caps.
+- Text on an accent background uses `var(--on-accent)`, never `#fff` (the dark-mode accent is yellow).
+
+## CSS Quick Reference (theme.css, dark mode defaults)
 ```
---bg: #0a0a1a     --card: #161633       --accent: #7b6fff
---bg2: #111128    --card-border: #2c2c58 --accent2: #ff5e94
---text: #f0f0ff   --btn-bg: #222250     --accent3: #00e6b8
---text-dim: #7e7ea8  --btn-hover: #333370  --accent-glow: rgba(123,111,255,0.35)
---radius-sm/md/lg/xl: 8/12/16/20px   --transition: 0.2s ease
+--bg: #1c1f22     --card: #282d32        --accent: #f2bd3d (light mode: #1f5480)
+--bg2: #23272b    --card-border: #3d444b --on-accent: #1c1f22 (light mode: #fff)
+--text: #f0f1f1   --btn-bg: #333a40      --accent2: #f08069 (red)
+--text-dim: #a9b0b6  --btn-hover: #414950  --accent3: #8cc0e0 (blue, also "success")
+--brand: #f2bd3d (same in both modes)    --radius-sm/md/lg/xl: 6/8/10/14px
 ```
 
-**Components**: `.icon-btn`, `.pill-selector`+`.pill-btn`, `.stat-chip`, `.toggle-chip`, `.modal-overlay`+`.modal`, `.site-brand`, `.game-header`, `.site-footer`, `.ad-slot`
+**Components**: `.site-bar` (`.site-brand` + `.site-nav`), `.game-tiles`/`.game-tile`, `.tool-groups`/`.tool-row`, `.ico`, `.icon-btn`, `.pill-selector`+`.pill-btn`, `.stat-chip`, `.toggle-chip`, `.modal-overlay`+`.modal`, `.game-header`, `.site-footer`, `.ad-slot`
 
 **Breakpoints**: 400px (small phones), 768px (mobile/tablet), 800px+500px (landscape)
 

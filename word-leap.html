@@ -7,7 +7,8 @@
 <meta name="description" content="Guess the 5-letter word in 6 tries. Free online word puzzle game with stats tracking. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/word-leap.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Word Leap - Play Free Online">
 <meta property="og:description" content="Guess the 5-letter word in 6 tries. Free online word puzzle game with stats tracking.">
@@ -95,18 +96,18 @@
     animation: pop 0.1s ease;
   }
   .tile.correct {
-    background: #538d4e;
-    border-color: #538d4e;
+    background: #3c7fb5;
+    border-color: #3c7fb5;
     color: #fff;
   }
   .tile.present {
-    background: #b59f3b;
-    border-color: #b59f3b;
-    color: #fff;
+    background: #f2bd3d;
+    border-color: #f2bd3d;
+    color: #1c1f22;
   }
   .tile.absent {
-    background: #3a3a4c;
-    border-color: #3a3a4c;
+    background: #4a5259;
+    border-color: #4a5259;
     color: #fff;
   }
   .tile.reveal {
@@ -160,9 +161,9 @@
   }
   .key:active { transform: scale(0.95); }
   .key.wide { min-width: 56px; font-size: 0.7rem; }
-  .key.correct { background: #538d4e; color: #fff; }
-  .key.present { background: #b59f3b; color: #fff; }
-  .key.absent { background: #3a3a4c; color: #666; }
+  .key.correct { background: #3c7fb5; color: #fff; }
+  .key.present { background: #f2bd3d; color: #1c1f22; }
+  .key.absent { background: #24282c; color: #7f878e; }
 
   .toast-container {
     position: fixed;
@@ -211,7 +212,6 @@
   .stat-box .stat-label {
     font-size: 0.7rem;
     color: var(--text-dim);
-    text-transform: uppercase;
   }
   .guess-distribution {
     margin-top: 16px;
@@ -220,7 +220,6 @@
     font-size: 0.85rem;
     color: var(--text);
     margin-bottom: 8px;
-    text-transform: uppercase;
   }
   .dist-row {
     display: flex;
@@ -242,7 +241,7 @@
     font-size: 0.8rem;
     transition: width 0.3s ease;
   }
-  .dist-bar.highlight { background: #538d4e; color: #fff; }
+  .dist-bar.highlight { background: #3c7fb5; color: #fff; }
   .new-game-btn {
     display: block;
     width: 100%;
@@ -251,7 +250,7 @@
     border: none;
     border-radius: var(--radius-md);
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
@@ -260,8 +259,8 @@
   .new-game-btn:hover { opacity: 0.9; }
 
   /* Light mode overrides */
-  [data-theme="light"] .tile.absent { background: #787c7e; border-color: #787c7e; }
-  [data-theme="light"] .key.absent { background: #d3d6da; color: #888; }
+  [data-theme="light"] .tile.absent { background: #6d767e; border-color: #6d767e; }
+  [data-theme="light"] .key.absent { background: #cfd4d8; color: #757d84; }
 
   @media (max-width: 400px) {
     .tile { width: 50px; height: 50px; font-size: 1.35rem; }
@@ -275,7 +274,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -288,8 +293,8 @@
     </div>
     <div class="header-btns">
       <a href="word-leap-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
-      <button class="icon-btn" id="statsBtn" title="Statistics" aria-label="Statistics">&#x1f4ca;</button>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="statsBtn" title="Statistics" aria-label="Statistics"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-stats"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Guess the hidden 5-letter word in six tries. New puzzle every play, dark and light mode, works offline once loaded.</p>
@@ -321,15 +326,15 @@
     <h2>More games like this</h2>
     <div class="related-grid">
       <a href="2048.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f522;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#2048"/></svg></span>
         <span class="r-name">2048</span>
       </a>
       <a href="sudoku.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f9e9;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#sudoku"/></svg></span>
         <span class="r-name">Sudoku</span>
       </a>
       <a href="memory-match.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f0cf;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#memory-match"/></svg></span>
         <span class="r-name">Memory Match</span>
       </a>
     </div>
@@ -351,7 +356,7 @@
 
   <section class="page-about" aria-label="About Word Leap">
     <h2>How to Play Word Leap Online</h2>
-    <p>Word Leap is a five-letter word guessing game. You have six attempts to guess the hidden word. After each guess, tiles change color to give you clues: green means the letter is correct and in the right spot, yellow means the letter is in the word but in the wrong position, and gray means the letter is not in the word at all. Use these clues to narrow down possibilities.</p>
+    <p>Word Leap is a five-letter word guessing game. You have six attempts to guess the hidden word. After each guess, tiles change color to give you clues: blue means the letter is correct and in the right spot, yellow means the letter is in the word but in the wrong position, and gray means the letter is not in the word at all. Use these clues to narrow down possibilities.</p>
     <h2>Game Features</h2>
     <p>Play with an on-screen keyboard that tracks letter states with color coding, or use your physical keyboard for faster input. Animated tile reveals add excitement to each guess. Statistics track your total games, win rate, current streak, and guess distribution. A curated word list of around 700 answers ensures fair and common words. Completely free with no account required.</p>
   </section>

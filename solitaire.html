@@ -7,7 +7,8 @@
 <meta name="description" content="Play three classic solitaire card games free online: Klondike, Spider, and FreeCell. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/solitaire.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Solitaire Collection - Play Free Online">
 <meta property="og:description" content="Play three classic solitaire card games free online: Klondike, Spider, and FreeCell.">
@@ -73,7 +74,7 @@
     padding: 20px 12px; text-align: center; cursor: pointer; transition: all var(--transition);
     display: flex; flex-direction: column; align-items: center; gap: 8px;
   }
-  .game-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 20px var(--accent-glow); }
+  .game-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px var(--accent-glow); }
   .game-card .card-icon { font-size: 36px; line-height: 1; }
   .game-card .card-name { font-size: 14px; font-weight: 700; color: var(--text); }
   .game-card .card-desc { font-size: 11px; color: var(--text-dim); line-height: 1.3; }
@@ -103,7 +104,7 @@
   .card {
     width: var(--cw, 58px); height: var(--ch, 82px);
     border-radius: 5px; position: absolute; cursor: pointer;
-    transition: box-shadow 0.15s ease; font-family: 'Segoe UI', system-ui, sans-serif;
+    transition: box-shadow 0.15s ease; font-family: inherit;
     user-select: none; -webkit-user-select: none; box-sizing: border-box;
     display: flex; flex-direction: column; will-change: transform;
     -webkit-tap-highlight-color: transparent;
@@ -113,8 +114,8 @@
     color: #222;
   }
   .card.face-down {
-    background: linear-gradient(135deg, var(--accent) 0%, #5a4fd4 100%);
-    border: 1px solid var(--accent);
+    background: #3c7fb5;
+    border: 1px solid #1f4f78;
     cursor: default;
   }
   .card.face-down::after {
@@ -122,7 +123,7 @@
     border: 1.5px solid rgba(255,255,255,0.25);
     background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,0.06) 4px, rgba(255,255,255,0.06) 8px);
   }
-  .card.red { color: #d42020; }
+  .card.red { color: #c43a26; }
   .card.black { color: #222; }
   .card .rank-top { position: absolute; top: 3px; left: 5px; font-size: calc(var(--cw, 58px) * 0.24); font-weight: 700; line-height: 1; }
   .card .suit-top { position: absolute; top: calc(3px + var(--cw, 58px) * 0.24); left: 5px; font-size: calc(var(--cw, 58px) * 0.22); line-height: 1; }
@@ -156,7 +157,7 @@
     border-radius: 20px; padding: 4px 12px; font-size: 12px; cursor: pointer;
     transition: all var(--transition); font-family: inherit;
   }
-  .toggle-chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .toggle-chip.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
   /* ── Win Modal ── */
   .confetti-piece { z-index: 3000; }
@@ -177,9 +178,9 @@
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0;
   }
   .stats-grid .sg-val { font-size: 20px; font-weight: 700; color: var(--accent); }
-  .stats-grid .sg-lbl { font-size: 10px; color: var(--text-dim); text-transform: uppercase; }
+  .stats-grid .sg-lbl { font-size: 11px; color: var(--text-dim); }
   .modal-btn {
-    background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm);
+    background: var(--accent); color: var(--on-accent); border: none; border-radius: var(--radius-sm);
     padding: 10px 28px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px;
     font-family: inherit; transition: opacity var(--transition);
   }
@@ -192,10 +193,10 @@
     .game-card { padding: 14px 8px; }
     .game-card .card-icon { font-size: 28px; }
     .game-card .card-name { font-size: 12px; }
-    .game-card .card-desc { font-size: 10px; }
+    .game-card .card-desc { font-size: 11px; }
     .ctrl-btn { padding: 5px 8px; font-size: 11px; }
     .stat-display { font-size: 11px; }
-    .toggle-chip { padding: 3px 8px; font-size: 10px; }
+    .toggle-chip { padding: 3px 8px; font-size: 11px; }
   }
 
   /* ── Landscape lock overlay (mobile only) ── */
@@ -215,12 +216,18 @@
 </head>
 <body>
 <div class="rotate-overlay">
-  <div class="rotate-icon">&#x1f4f1;</div>
+  <div class="rotate-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-phone"/></svg></div>
   <p>Please rotate your device to portrait mode to play.</p>
 </div>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -233,8 +240,8 @@
     </div>
     <div class="header-btns">
       <a href="solitaire-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
-      <button class="icon-btn" id="statsBtn" title="Statistics" aria-label="Statistics" style="display:none;">&#x1f4ca;</button>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="statsBtn" title="Statistics" aria-label="Statistics" style="display:none;"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-stats"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Free online Solitaire &mdash; Klondike, Spider, and FreeCell card games with stats tracking and unlimited replay.</p>
@@ -249,7 +256,7 @@
         <div class="card-desc">The classic solitaire everyone knows</div>
       </div>
       <div class="game-card" data-game="spider">
-        <div class="card-icon">&#x1f578;</div>
+        <div class="card-icon">&#x2663;</div>
         <div class="card-name">Spider</div>
         <div class="card-desc">Build sequences King to Ace</div>
       </div>
@@ -303,15 +310,15 @@
     <h2>More games like this</h2>
     <div class="related-grid">
       <a href="memory-match.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f0cf;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#memory-match"/></svg></span>
         <span class="r-name">Memory Match</span>
       </a>
       <a href="chess-puzzles.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x265f;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#chess-puzzles"/></svg></span>
         <span class="r-name">Chess Puzzles</span>
       </a>
       <a href="sudoku.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f9e9;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#sudoku"/></svg></span>
         <span class="r-name">Sudoku</span>
       </a>
     </div>

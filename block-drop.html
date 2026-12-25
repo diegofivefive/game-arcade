@@ -7,7 +7,8 @@
 <meta name="description" content="Play Block Drop online for free — a classic falling-blocks puzzle game. Stack, rotate, and clear lines to rack up points. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/block-drop.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Block Drop - Play Free Online">
 <meta property="og:description" content="Play Block Drop online for free — a classic falling-blocks puzzle game. Stack, rotate, and clear lines.">
@@ -89,11 +90,9 @@
     text-align: center;
   }
   .panel-box .p-label {
-    font-size: 9px;
+    font-size: 11px;
     color: var(--text-dim);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     margin-bottom: 3px;
   }
   .panel-box .p-value {
@@ -127,7 +126,6 @@
     justify-content: center;
     background: rgba(0,0,0,0.7);
     border-radius: var(--radius-md);
-    backdrop-filter: blur(4px);
     z-index: 10;
   }
   .game-overlay.visible { display: flex; }
@@ -139,10 +137,7 @@
     font-size: 22px;
     font-weight: 800;
     margin-bottom: 8px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--text);
   }
   .overlay-content p {
     font-size: 13px;
@@ -152,11 +147,8 @@
   .overlay-content .score-display {
     font-size: 32px;
     font-weight: 800;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
     margin-bottom: 10px;
+    color: var(--text);
   }
   .play-btn {
     border: none;
@@ -166,10 +158,10 @@
     font-weight: 700;
     cursor: pointer;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     transition: all 0.15s;
   }
-  .play-btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+  .play-btn:hover { filter: brightness(1.15); }
 
   /* Start options */
   .start-options {
@@ -235,7 +227,7 @@
   }
   .panel-btn:active {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     transform: scale(0.95);
   }
 
@@ -249,13 +241,12 @@
   @media (max-width: 480px) {
     .game-header { padding: 6px 12px; margin-bottom: 4px; }
     .game-header .logo { font-size: 22px; }
-    .site-brand { padding: 8px 16px 0; font-size: 12px; }
     .game-area { gap: 6px; padding: 0 4px; }
     .side-panel { width: 54px; gap: 4px; }
     .panel-box { padding: 4px; border-radius: var(--radius-sm); }
-    .panel-box .p-label { font-size: 8px; margin-bottom: 2px; }
+    .panel-box .p-label { font-size: 10px; margin-bottom: 2px; }
     .panel-box .p-value { font-size: 13px; }
-    .panel-btn { padding: 6px 3px; font-size: 10px; border-radius: var(--radius-sm); }
+    .panel-btn { padding: 6px 3px; font-size: 11px; border-radius: var(--radius-sm); }
     .ad-content { min-height: 60px; padding: 6px 8px; }
   }
 </style>
@@ -263,7 +254,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -276,7 +273,7 @@
     </div>
     <div class="header-btns">
       <a href="block-drop-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Stack, rotate, and clear falling blocks. Tetris-style gameplay in your browser with hold piece and ghost preview.</p>
@@ -364,15 +361,15 @@
     <h2>More games like this</h2>
     <div class="related-grid">
       <a href="2048.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f522;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#2048"/></svg></span>
         <span class="r-name">2048</span>
       </a>
       <a href="brick-smash.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f9f1;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#brick-smash"/></svg></span>
         <span class="r-name">Brick Smash</span>
       </a>
       <a href="pipe-dream.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f6b0;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#pipe-dream"/></svg></span>
         <span class="r-name">Pipe Dream</span>
       </a>
     </div>
@@ -403,7 +400,7 @@
 <!-- Stats Modal -->
 <div class="modal-overlay" id="statsModal">
   <div class="modal">
-    <h2>&#x1f4ca; Statistics</h2>
+    <h2>Statistics</h2>
     <div class="stats-grid" id="statsGrid"></div>
     <div>
       <button class="modal-btn secondary" onclick="Modal.hide('statsModal')">Close</button>
@@ -457,13 +454,13 @@ function sizeBoard() {
 
 // Tetromino shapes: each piece is array of rotations, each rotation is array of [row, col] offsets
 const PIECES = {
-  I: { shape: [[[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[2,0],[3,0]]], color: '#00e6e6' },
-  O: { shape: [[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[1,0],[1,1]]], color: '#ffe066' },
-  T: { shape: [[[0,0],[0,1],[0,2],[1,1]],[[0,0],[1,0],[2,0],[1,1]],[[1,0],[1,1],[1,2],[0,1]],[[0,0],[1,0],[2,0],[1,-1]]], color: '#b366ff' },
-  S: { shape: [[[0,1],[0,2],[1,0],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,1],[0,2],[1,0],[1,1]],[[0,0],[1,0],[1,1],[2,1]]], color: '#66ff66' },
-  Z: { shape: [[[0,0],[0,1],[1,1],[1,2]],[[0,1],[1,0],[1,1],[2,0]],[[0,0],[0,1],[1,1],[1,2]],[[0,1],[1,0],[1,1],[2,0]]], color: '#ff6666' },
-  J: { shape: [[[0,0],[1,0],[1,1],[1,2]],[[0,0],[0,1],[1,0],[2,0]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[2,-1]]], color: '#6688ff' },
-  L: { shape: [[[0,2],[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,0]],[[0,0],[0,1],[1,1],[2,1]]], color: '#ff9933' },
+  I: { shape: [[[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[2,0],[3,0]],[[0,0],[0,1],[0,2],[0,3]],[[0,0],[1,0],[2,0],[3,0]]], color: '#8cc0e0' },
+  O: { shape: [[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[1,0],[1,1]]], color: '#f2bd3d' },
+  T: { shape: [[[0,0],[0,1],[0,2],[1,1]],[[0,0],[1,0],[2,0],[1,1]],[[1,0],[1,1],[1,2],[0,1]],[[0,0],[1,0],[2,0],[1,-1]]], color: '#eef0f1' },
+  S: { shape: [[[0,1],[0,2],[1,0],[1,1]],[[0,0],[1,0],[1,1],[2,1]],[[0,1],[0,2],[1,0],[1,1]],[[0,0],[1,0],[1,1],[2,1]]], color: '#9aa3aa' },
+  Z: { shape: [[[0,0],[0,1],[1,1],[1,2]],[[0,1],[1,0],[1,1],[2,0]],[[0,0],[0,1],[1,1],[1,2]],[[0,1],[1,0],[1,1],[2,0]]], color: '#d9553f' },
+  J: { shape: [[[0,0],[1,0],[1,1],[1,2]],[[0,0],[0,1],[1,0],[2,0]],[[0,0],[0,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[2,-1]]], color: '#3c7fb5' },
+  L: { shape: [[[0,2],[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0],[2,1]],[[0,0],[0,1],[0,2],[1,0]],[[0,0],[0,1],[1,1],[2,1]]], color: '#e58f3c' },
 };
 const PIECE_NAMES = ['I','O','T','S','Z','J','L'];
 

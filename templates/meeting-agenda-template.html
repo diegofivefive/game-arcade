@@ -7,7 +7,8 @@
 <meta name="description" content="Create a professional meeting agenda PDF. Add meeting details, attendees, and agenda items with time allocations. Free download, no signup.">
 <link rel="canonical" href="https://thefreefix.com/templates/meeting-agenda-template.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <meta property="og:title" content="Free Meeting Agenda Template - Download PDF | TheFreeFix.com">
 <meta property="og:description" content="Free meeting agenda template. Organize your meetings with a downloadable PDF agenda.">
 <meta property="og:type" content="website">
@@ -58,18 +59,18 @@
   .game-page { padding-bottom: 32px; }
   .game-header { max-width: 620px; margin: 0 auto; }
   .info-content { max-width: 620px; margin: 0 auto; padding: 0 16px; }
-  .info-content h2 { color: var(--accent); margin: 28px 0 12px; font-size: 1.2rem; }
+  .info-content h2 { color: var(--text); margin: 28px 0 12px; font-size: 1.2rem; }
   .info-content h2:first-child { margin-top: 8px; }
   .info-content p { color: var(--text); line-height: 1.7; margin: 0 0 16px; }
   .info-content ul { color: var(--text); line-height: 1.8; padding-left: 20px; margin: 0 0 16px; }
   .info-content li { margin-bottom: 4px; }
   .cta-btn {
     display: inline-block; margin: 24px 0; padding: 16px 36px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: #fff; font-size: 1.1rem; font-weight: 700; border-radius: var(--radius-md);
+    background: var(--accent);
+    color: var(--on-accent); font-size: 1.1rem; font-weight: 700; border-radius: var(--radius-md);
     text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
   }
-  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(123,111,255,0.4); }
+  .cta-btn:hover { box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 40%, transparent); }
   .cta-wrap { text-align: center; }
   .use-cases { color: var(--text-dim); font-size: 0.92rem; }
   .use-cases li { margin-bottom: 2px; }
@@ -77,7 +78,13 @@
 </head>
 <body>
 <div class="game-page">
-  <a href="../index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="../index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../games.html">Games</a>
+      <a href="../tools.html">Tools</a>
+    </nav>
+  </div>
   <div class="ad-slot ad-content"></div>
   <main>
 
@@ -87,7 +94,7 @@
       <h1 class="logo">Meeting Agenda Template</h1>
     </div>
     <div class="header-btns">
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
   <article class="info-content">

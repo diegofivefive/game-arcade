@@ -7,7 +7,8 @@
 <meta name="description" content="Generate and read barcodes for free. Create Code 128, UPC-A, EAN-13, Code 39, and ISBN barcodes. Read barcodes from uploaded images. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/barcode-generator.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Barcode Generator & Reader - Free Online Tool">
 <meta property="og:description" content="Generate and read barcodes for free. Create Code 128, UPC-A, EAN-13, Code 39, and ISBN barcodes. Read barcodes from uploaded images.">
@@ -94,7 +95,7 @@
   .reader-pill-btn:hover { border-color: var(--accent); color: var(--text); }
   .reader-pill-btn.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
   }
 
@@ -194,7 +195,7 @@
   .action-btn:hover { background: var(--btn-hover); border-color: var(--accent); }
   .action-btn.primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
   }
   .action-btn.primary:hover { opacity: 0.9; }
@@ -220,7 +221,7 @@
   }
   .drop-zone:hover, .drop-zone.dragover {
     border-color: var(--accent);
-    background: rgba(123, 111, 255, 0.05);
+    background: color-mix(in srgb, var(--accent) 5%, transparent);
   }
   .drop-zone-text {
     color: var(--text-dim);
@@ -300,7 +301,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -313,7 +320,7 @@
       </div>
       <div class="header-btns">
         <a href="barcode-generator-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
       </div>
     </header>
     <p class="page-subtitle">Generate and scan barcodes &mdash; Code 128, UPC-A, EAN-13, and Code 39 &mdash; all in your browser, no downloads.</p>
@@ -385,15 +392,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="qr-code-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f532;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#qr-code-generator"/></svg></span>
         <span class="r-name">QR Code Generator</span>
       </a>
       <a href="password-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f512;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#password-generator"/></svg></span>
         <span class="r-name">Password Generator</span>
       </a>
       <a href="ascii-art-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f523;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#ascii-art-generator"/></svg></span>
         <span class="r-name">ASCII Art</span>
       </a>
     </div>

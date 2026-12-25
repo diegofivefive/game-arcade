@@ -7,7 +7,8 @@
 <meta name="description" content="Generate beautiful color palettes for your designs — pick harmony modes, lock colors, adjust hues, and export to CSS or JSON. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/color-palette-generator.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Color Palette Generator - Free Online Tool">
 <meta property="og:description" content="Generate beautiful color palettes for your designs — pick harmony modes, lock colors, adjust hues, and export to CSS or JSON.">
@@ -104,8 +105,6 @@
   .color-hex {
     font-size: 15px;
     font-weight: 800;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
     text-shadow: 0 1px 4px rgba(0,0,0,0.3);
     cursor: pointer;
     padding: 4px 10px;
@@ -116,10 +115,8 @@
   .color-hex.light-bg { text-shadow: none; }
 
   .color-name {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
     opacity: 0.7;
   }
 
@@ -141,7 +138,6 @@
     justify-content: center;
     font-size: 14px;
     transition: all 0.15s;
-    backdrop-filter: blur(4px);
   }
   .color-act-btn:hover { background: rgba(0,0,0,0.35); transform: scale(1.1); }
   .color-act-btn.locked { background: rgba(255,255,255,0.25); }
@@ -160,9 +156,8 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.3px;
   }
   .slider-row label {
     width: 14px;
@@ -234,7 +229,7 @@
     border: none;
     border-radius: var(--radius-md);
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
@@ -246,7 +241,7 @@
   }
   .action-btn:hover {
     filter: brightness(1.15);
-    transform: translateY(-1px);
+   
   }
   .action-btn.secondary {
     background: var(--btn-bg);
@@ -303,8 +298,6 @@
   .export-title {
     font-size: 12px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     color: var(--text-dim);
   }
   .export-close {
@@ -370,7 +363,7 @@
 
   @media (max-width: 400px) {
     .tool-content { padding: 0 12px; }
-    .mode-selector .pill-btn { padding: 5px 8px; font-size: 10px; }
+    .mode-selector .pill-btn { padding: 5px 8px; font-size: 11px; }
     .color-strip { min-height: 80px; padding: 12px 6px; }
     .color-strip:hover { min-height: 95px; }
     .color-hex { font-size: 13px; }
@@ -382,7 +375,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -395,7 +394,7 @@
     </div>
     <div class="header-btns">
       <a href="color-palette-generator-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Generate beautiful color palettes for your designs. Tweak hue and saturation, export to CSS, SCSS, or JSON.</p>
@@ -457,15 +456,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="image-compressor.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f5bc;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#image-compressor"/></svg></span>
         <span class="r-name">Image Compressor</span>
       </a>
       <a href="ascii-art-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f523;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#ascii-art-generator"/></svg></span>
         <span class="r-name">ASCII Art</span>
       </a>
       <a href="qr-code-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f532;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#qr-code-generator"/></svg></span>
         <span class="r-name">QR Code Generator</span>
       </a>
     </div>
