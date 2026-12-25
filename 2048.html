@@ -619,9 +619,9 @@
     let rotations = 0;
     switch (direction) {
       case 'left':  rotations = 0; break;
-      case 'up':    rotations = 1; break;
+      case 'up':    rotations = 3; break;
       case 'right': rotations = 2; break;
-      case 'down':  rotations = 3; break;
+      case 'down':  rotations = 1; break;
     }
 
     let g = grid.map(row => [...row]);

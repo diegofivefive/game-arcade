@@ -626,7 +626,7 @@ async function generateBarcode() {
     });
     barcodeCanvas.style.display = '';
     barcodePlaceholder.style.display = 'none';
-    barcodeLabel.textContent = text;
+    barcodeLabel.textContent = withCheckDigit(text);
     barcodeLabel.style.display = '';
     barcodeGenerated = true;
 
@@ -643,6 +643,15 @@ async function generateBarcode() {
     copyBtn.disabled = true;
     barcodeGenerated = false;
   }
+}
+
+// UPC-A and EAN-13: append the check digit when it was left out, so the label matches the bars
+function withCheckDigit(text) {
+  const len = { upca: 11, ean13: 12 }[currentFormat];
+  if (text.length !== len) return text;
+  let sum = 0;
+  for (let i = 0; i < len; i++) sum += Number(text[len - 1 - i]) * (i % 2 === 0 ? 3 : 1);
+  return text + (10 - sum % 10) % 10;
 }
 
 // Download PNG (high resolution)
