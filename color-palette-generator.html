@@ -370,6 +370,12 @@
     .color-act-btn { width: 26px; height: 26px; font-size: 12px; }
     .action-btn { padding: 12px 20px; font-size: 14px; }
   }
+  /* Phones: finger-sized controls */
+  @media (max-width: 600px) {
+    .color-act-btn { width: 40px; height: 40px; }
+    .shortcut-hint { display: none; }
+    .slider-row input[type="range"] { height: 40px; background: linear-gradient(var(--btn-bg), var(--btn-bg)) center / 100% 6px no-repeat; }
+  }
 </style>
 </head>
 <body>

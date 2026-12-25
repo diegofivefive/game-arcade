@@ -194,9 +194,7 @@
     .game-card .card-icon { font-size: 28px; }
     .game-card .card-name { font-size: 12px; }
     .game-card .card-desc { font-size: 11px; }
-    .ctrl-btn { padding: 5px 8px; font-size: 11px; }
-    .stat-display { font-size: 11px; }
-    .toggle-chip { padding: 3px 8px; font-size: 11px; }
+    .ctrl-btn { padding: 6px 11px; }
   }
 
   /* ── Landscape lock overlay (mobile only) ── */
@@ -211,6 +209,10 @@
   .rotate-overlay p { font-size: 16px; color: var(--text-dim); }
   @media (orientation: landscape) and (max-height: 500px) {
     .rotate-overlay { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .ctrl-btn { min-height: 40px; }
+    .controls { padding: 0 8px; }
   }
 </style>
 </head>
@@ -251,17 +253,17 @@
     <h2>Choose Your Game</h2>
     <div class="game-cards">
       <div class="game-card" data-game="klondike">
-        <div class="card-icon">&#x2660;</div>
+        <div class="card-icon">&#x2660;&#xfe0e;</div>
         <div class="card-name">Klondike</div>
         <div class="card-desc">The classic solitaire everyone knows</div>
       </div>
       <div class="game-card" data-game="spider">
-        <div class="card-icon">&#x2663;</div>
+        <div class="card-icon">&#x2663;&#xfe0e;</div>
         <div class="card-name">Spider</div>
         <div class="card-desc">Build sequences King to Ace</div>
       </div>
       <div class="game-card" data-game="freecell">
-        <div class="card-icon">&#x2666;</div>
+        <div class="card-icon">&#x2666;&#xfe0e;</div>
         <div class="card-name">FreeCell</div>
         <div class="card-desc">Strategic play with free cells</div>
       </div>
@@ -354,7 +356,7 @@
 
 // ── Constants ──
 const SUITS = ['hearts','diamonds','clubs','spades'];
-const SUIT_SYMBOLS = { hearts:'\u2665', diamonds:'\u2666', clubs:'\u2663', spades:'\u2660' };
+const SUIT_SYMBOLS = { hearts:'\u2665\ufe0e', diamonds:'\u2666\ufe0e', clubs:'\u2663\ufe0e', spades:'\u2660\ufe0e' };
 const SUIT_COLORS = { hearts:'red', diamonds:'red', clubs:'black', spades:'black' };
 const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 

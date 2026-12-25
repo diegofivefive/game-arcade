@@ -100,6 +100,7 @@
     font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
+  [data-theme="light"] .preview-canvas { background: #23272b; border-radius: 4px; }
   .preview-canvas {
     display: block;
     margin: 0 auto;
@@ -110,15 +111,19 @@
     position: relative;
     flex-shrink: 0;
   }
+  /* The board stays dark in both themes so every piece color reads */
   #gameCanvas {
     display: block;
-    background: var(--bg2);
+    background: #23272b;
     border: 2px solid var(--card-border);
     border-radius: var(--radius-md);
   }
 
   /* Overlays */
   .game-overlay {
+    /* sits on the dark board, so it uses the dark theme's colors in both themes */
+    --text: #f0f1f1; --text-dim: #b9c0c5; --card: #282d32; --card-border: #3d444b; --btn-hover: #414950;
+    color: var(--text);
     position: absolute;
     inset: 0;
     display: none;
@@ -244,9 +249,12 @@
     .game-area { gap: 6px; padding: 0 4px; }
     .side-panel { width: 54px; gap: 4px; }
     .panel-box { padding: 4px; border-radius: var(--radius-sm); }
-    .panel-box .p-label { font-size: 10px; margin-bottom: 2px; }
+    .panel-box .p-label { font-size: 12px; margin-bottom: 1px; }
     .panel-box .p-value { font-size: 13px; }
-    .panel-btn { padding: 6px 3px; font-size: 11px; border-radius: var(--radius-sm); }
+    .panel-btn { min-height: 48px; padding: 4px 2px; font-size: 13px; border-radius: var(--radius-sm); }
+    .panel-btn .ico { width: 22px; height: 22px; }
+    .lvl-btn { width: 40px; height: 40px; }
+    .opt-label { font-size: 13px; }
     .ad-content { min-height: 60px; padding: 6px 8px; }
   }
 </style>
@@ -302,7 +310,7 @@
         <div class="p-value" id="lines">0</div>
       </div>
       <button class="panel-btn" id="tHold" aria-label="Hold">Hold</button>
-      <button class="panel-btn" id="tPause" aria-label="Pause">&#x23F8;</button>
+      <button class="panel-btn" id="tPause" aria-label="Pause"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-pause"/></svg></button>
     </div>
 
     <!-- Board -->
@@ -333,7 +341,6 @@
       <div class="game-overlay" id="pauseOverlay">
         <div class="overlay-content">
           <h2>Paused</h2>
-          <p>Press Resume or P to continue</p>
           <button class="play-btn" id="resumeBtn">Resume</button>
         </div>
       </div>
@@ -430,9 +437,8 @@ function sizeBoard() {
   const availW = vw - sidePanelW - gapAndPad;
   const maxBlockW = Math.floor(availW / COLS);
 
-  // Height constraint: viewport minus UI chrome
-  // brand(25) + ad(70) + header(45) + gaps(16) + bottom ad/footer(~90)
-  const topChrome = isMobile ? 156 : 140;
+  // Height constraint: whatever is left below the header on phones
+  const topChrome = isMobile ? boardTop() : 140;
   const bottomChrome = 16;
   const availH = vh - topChrome - bottomChrome;
   const maxBlockH = Math.floor(availH / ROWS);
@@ -441,15 +447,27 @@ function sizeBoard() {
   CANVAS_W = COLS * BLOCK;
   CANVAS_H = ROWS * BLOCK;
 
-  canvas.width = CANVAS_W;
-  canvas.height = CANVAS_H;
+  fitCanvas(canvas, CANVAS_W, CANVAS_H);
 
   // Size preview canvases proportionally
   const previewSize = isMobile ? 48 : 64;
-  holdCanvas.width = previewSize;
-  holdCanvas.height = previewSize;
-  nextCanvas.width = previewSize;
-  nextCanvas.height = Math.round(previewSize * 2);
+  fitCanvas(holdCanvas, previewSize, previewSize);
+  fitCanvas(nextCanvas, previewSize, Math.round(previewSize * 2));
+}
+
+// Distance from the top of the page to the board
+function boardTop() {
+  return Math.round(canvas.parentElement.getBoundingClientRect().top + window.scrollY) + 4;
+}
+
+// Draw at the screen's real pixel density so phone screens stay sharp
+function fitCanvas(el, w, h) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  el.width = Math.round(w * dpr);
+  el.height = Math.round(h * dpr);
+  el.style.width = w + 'px';
+  el.style.height = h + 'px';
+  el.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
 }
 
 // Tetromino shapes: each piece is array of rotations, each rotation is array of [row, col] offsets
@@ -794,8 +812,7 @@ function draw(now) {
   ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
 
   // Grid lines
-  const isDark = GameTheme.current === 'dark';
-  ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.06)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
   ctx.lineWidth = 0.5;
   for (let r = 1; r < ROWS; r++) {
     ctx.beginPath(); ctx.moveTo(0, r * BLOCK); ctx.lineTo(CANVAS_W, r * BLOCK); ctx.stroke();
@@ -864,7 +881,7 @@ function drawBlock(x, y, color) {
 }
 
 function drawMiniPiece(ctxM, canvasEl, type) {
-  const w = canvasEl.width, h = canvasEl.height;
+  const w = parseFloat(canvasEl.style.width), h = parseFloat(canvasEl.style.height);
   ctxM.clearRect(0, 0, w, h);
   if (!type) return;
   const shape = PIECES[type].shape[0];
@@ -893,7 +910,7 @@ function drawHold() {
 
 function drawNext() {
   const ctxN = nextCtx;
-  const w = nextCanvas.width, h = nextCanvas.height;
+  const w = parseFloat(nextCanvas.style.width), h = parseFloat(nextCanvas.style.height);
   ctxN.clearRect(0, 0, w, h);
   if (!settings.get('showNext')) return;
   const slotH = Math.floor(h / 3);

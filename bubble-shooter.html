@@ -117,6 +117,9 @@
     cursor: crosshair;
   }
   .game-overlay {
+    /* sits on the dark board, so it uses the dark theme's colors in both themes */
+    --text: #f0f1f1; --text-dim: #b9c0c5; --card: #282d32; --card-border: #3d444b; --btn-hover: #414950;
+    color: var(--text);
     position: absolute;
     inset: 0;
     display: none;
@@ -181,7 +184,7 @@
   @media (max-width: 480px) {
     .side-panel { width: 54px; }
     .p-value { font-size: 12px; }
-    .p-label { font-size: 10px; }
+    .p-label { font-size: 12px; }
     .game-overlay h2 { font-size: 20px; }
     .score-display { font-size: 34px; }
   }
@@ -245,13 +248,12 @@
         <h2>Bubble Shooter</h2>
         <p>Aim, shoot, and match 3+ bubbles to pop them!</p>
         <button class="play-btn" id="startBtn">Play</button>
-        <p class="controls-hint">Mouse / Touch to aim &middot; Click to shoot</p>
+        <p class="controls-hint">Drag to aim, let go to shoot</p>
       </div>
 
       <div class="game-overlay" id="pauseOverlay">
         <h2>Paused</h2>
         <button class="play-btn" id="resumeBtn">Resume</button>
-        <p class="controls-hint">Press P or Esc to resume</p>
       </div>
 
       <div class="game-overlay" id="gameOverOverlay">
@@ -326,6 +328,7 @@ const BASE_SHOTS = 8;
 // --- DOM ---
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
+let DPR = 1;
 
 // --- State ---
 let CANVAS_W, CANVAS_H, BUBBLE_R, ROW_H, SHOOTER_Y, DANGER_Y;
@@ -374,11 +377,12 @@ function sizeBoard() {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const isMobile = vw <= 480;
-  const sidePanelW = isMobile ? 62 : 80;
+  const sidePanelW = isMobile ? 54 : 80;
   const gapAndPad = isMobile ? 16 : 22;
   const availW = Math.min(vw - sidePanelW - gapAndPad, 400);
-  const topChrome = isMobile ? 170 : 150;
-  const bottomChrome = 60;
+  // On phones, use everything below the header
+  const topChrome = isMobile ? Math.round(canvas.parentElement.getBoundingClientRect().top + window.scrollY) : 150;
+  const bottomChrome = isMobile ? 12 : 60;
   const availH = vh - topChrome - bottomChrome;
 
   let w = availW;
@@ -387,8 +391,11 @@ function sizeBoard() {
 
   CANVAS_W = Math.floor(Math.max(w, 200));
   CANVAS_H = Math.floor(Math.max(h, 270));
-  canvas.width = CANVAS_W;
-  canvas.height = CANVAS_H;
+  // Draw at the screen's real pixel density so phone screens stay sharp
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = Math.round(CANVAS_W * DPR);
+  canvas.height = Math.round(CANVAS_H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   // Set CSS display size to match exactly — prevents white bar
   canvas.style.width = CANVAS_W + 'px';
   canvas.style.height = CANVAS_H + 'px';
@@ -1342,7 +1349,7 @@ function drawShooter() {
 
 function draw() {
   // Always reset to origin — prevents shake drift
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
 
   // Screen shake transform
@@ -1511,7 +1518,7 @@ function draw() {
   // End screen shake transform
   ctx.restore();
   // Hard reset to origin — ensures no residual offset
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 
 // --- Game State ---

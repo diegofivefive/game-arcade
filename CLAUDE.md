@@ -14,7 +14,8 @@
 - **No frameworks, no build tools** — pure HTML/CSS/JS only (CDN libs OK for specific tools)
 - **Read before editing** — don't break existing pages
 - **Dark mode first** — all new UI must work in dark mode (default) and light mode
-- **Mobile first** — design for 375px+, use existing responsive breakpoints
+- **Phone first** — the site is mainly used on phones. Design at 390x664 (an iPhone with Safari's bars showing), then check 375px and desktop. The board and its controls should fit without scrolling, buttons are at least 40px tall, everything works by touch alone, and text says "tap", not "click"
+- **Canvas games** draw at `devicePixelRatio` and keep a dark board in both themes
 - **2 ad slots per page max** — top `.ad-content` + bottom `.ad-bottom`
 - **Shared styles in theme.css**, shared JS utilities in theme.js
 - **All game/tool logic stays inline** in each page's HTML file (self-contained)

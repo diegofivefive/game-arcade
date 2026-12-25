@@ -314,6 +314,10 @@
     .controls-panel { padding: 12px; }
     .action-btn { padding: 10px 14px; font-size: 13px; }
   }
+  /* Phones: finger-sized controls */
+  @media (max-width: 600px) {
+    .ascii-slider { height: 40px; background: linear-gradient(var(--btn-bg), var(--btn-bg)) center / 100% 6px no-repeat; }
+  }
 </style>
 </head>
 <body>
@@ -355,8 +359,8 @@
           <polyline points="21 15 16 10 5 21"/>
         </svg>
       </div>
-      <div class="drop-text">Drop an image here</div>
-      <div class="drop-subtext">or click to browse &mdash; JPEG, PNG, WebP, GIF</div>
+      <div class="drop-text">Choose an image</div>
+      <div class="drop-subtext">Tap to browse, or drop one here. JPEG, PNG, WebP, GIF</div>
       <div class="drop-privacy">Files never leave your browser</div>
       <input type="file" id="fileInput"
              accept="image/jpeg,image/png,image/webp,image/gif,.jpg,.jpeg,.png,.webp,.gif" hidden>

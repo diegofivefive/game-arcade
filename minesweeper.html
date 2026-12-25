@@ -155,8 +155,12 @@
 
   /* Mobile: shrink pill labels */
   @media (max-width: 400px) {
+    .controls { padding: 0 12px 4px; }
+    .board-wrap { padding: 4px 8px; }
+    .board { padding: 6px; }
+    .board.fit .cell { width: calc((100vw - 48px) / 9); height: calc((100vw - 48px) / 9); font-size: 18px; }
     .pill-selector { width: 100%; }
-    .pill-btn[data-diff] { flex: 1; padding: 5px 6px; font-size: 11px; text-align: center; }
+    .pill-btn[data-diff] { flex: 1; padding: 6px 4px; text-align: center; }
   }
 
   /* Number colors */
@@ -572,7 +576,8 @@ function showLoseModal() {
 // ===========================
 function renderBoard(explodeR = -1, explodeC = -1) {
   const board = document.getElementById('board');
-  board.style.gridTemplateColumns = `repeat(${cfg.cols}, 32px)`;
+  board.style.gridTemplateColumns = `repeat(${cfg.cols}, auto)`;
+  board.classList.toggle('fit', cfg.cols === 9); // small board fills a phone's width
   board.innerHTML = '';
 
   for (let r = 0; r < cfg.rows; r++) {
@@ -606,7 +611,11 @@ function renderBoard(explodeR = -1, explodeC = -1) {
         if (longPressTriggered) { longPressTriggered = false; return; }
         handleClick(r, c);
       });
-      cell.addEventListener('contextmenu', e => handleRightClick(e, r, c));
+      cell.addEventListener('contextmenu', e => {
+        // Android fires this after a long press that has already placed the flag
+        if (longPressTriggered) { e.preventDefault(); return; }
+        handleRightClick(e, r, c);
+      });
 
       // Long-press to flag on mobile
       cell.addEventListener('touchstart', (e) => {

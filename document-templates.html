@@ -126,6 +126,10 @@
     transition: var(--transition);
   }
   .browse-link:hover { color: var(--text); border-color: var(--accent); background: var(--btn-hover); }
+  /* Phones: finger-sized controls */
+  @media (max-width: 600px) {
+    .browse-link { min-height: 40px; display: inline-flex; align-items: center; }
+  }
 </style>
 </head>
 <body>

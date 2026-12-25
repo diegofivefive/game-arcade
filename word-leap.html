@@ -266,8 +266,14 @@
     .tile { width: 50px; height: 50px; font-size: 1.35rem; }
     .board { gap: 5px; }
     .board-row { gap: 5px; }
-    .key { min-width: 26px; height: 46px; font-size: 0.75rem; }
-    .key.wide { min-width: 44px; }
+  }
+  /* Phones: keys share the full width of the screen */
+  @media (max-width: 600px) {
+    .board { margin: 8px auto; }
+    .keyboard { width: 100%; max-width: 500px; padding: 0 4px; gap: 7px; }
+    .kb-row { width: 100%; justify-content: center; gap: 4px; }
+    .key { flex: 1 1 0; min-width: 0; max-width: 9.4%; height: 54px; padding: 0; font-size: 1.05rem; }
+    .key.wide { flex-grow: 1.5; min-width: 0; max-width: 15%; font-size: 0.8rem; }
   }
 </style>
 </head>
@@ -715,7 +721,7 @@ function buildKeyboard() {
     rowEl.className = 'kb-row';
     row.forEach(key => {
       const btn = document.createElement('button');
-      btn.className = 'key' + (key.length > 1 ? ' wide' : '');
+      btn.className = 'key' + (key.length > 1 || key === '⌫' ? ' wide' : '');
       btn.textContent = key;
       btn.setAttribute('data-key', key);
       btn.addEventListener('click', () => handleKey(key));

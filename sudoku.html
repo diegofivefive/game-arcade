@@ -249,11 +249,6 @@
     }
   }
 
-  /* Small portrait phones */
-  @media (max-width: 400px) {
-    .pill-btn { padding: 4px 8px; font-size: 11px; }
-  }
-
   /* Very short screens */
   @media (max-height: 700px) and (orientation: portrait) {
     .game-header { padding: 8px 16px 0; }
@@ -263,6 +258,20 @@
     .settings-bar { padding: 2px 16px 4px; }
     .board-wrapper { padding: 4px; }
     .timer-display { font-size: 18px; }
+  }
+  /* Phones: number keys and tools sit right under the board */
+  @media (max-width: 600px) {
+    .info-bar { padding: 4px 12px 6px; }
+    .game-container { padding: 0 8px; }
+    .right-panel { width: 100%; display: flex; flex-direction: column; }
+    .controls { order: -1; padding: 8px 8px 4px; }
+    .number-pad { gap: 4px; margin-bottom: 6px; }
+    .num-btn { aspect-ratio: auto; height: 50px; padding: 0; font-size: 24px; }
+    .num-btn .count { display: none; }
+    .tool-bar { gap: 4px; flex-wrap: nowrap; }
+    .tool-btn { flex: 1; min-width: 0; padding: 6px 2px; }
+    .status-bar { padding: 4px 8px; }
+    .settings-bar { padding: 4px 8px 8px; }
   }
 </style>
 </head>
@@ -328,11 +337,11 @@
       <div class="controls">
         <div class="number-pad" id="numPad"></div>
         <div class="tool-bar">
-          <button class="tool-btn" id="undoBtn"><span class="tool-icon">&#x21a9;</span>Undo</button>
-          <button class="tool-btn" id="eraseBtn"><span class="tool-icon">&#x232b;</span>Erase</button>
+          <button class="tool-btn" id="undoBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-undo"/></svg></span>Undo</button>
+          <button class="tool-btn" id="eraseBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-erase"/></svg></span>Erase</button>
           <button class="tool-btn" id="notesBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-pencil"/></svg></span>Notes</button>
           <button class="tool-btn" id="hintBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-hint"/></svg></span>Hint</button>
-          <button class="tool-btn" id="newGameBtn"><span class="tool-icon">&#x2b;</span>New</button>
+          <button class="tool-btn" id="newGameBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-plus"/></svg></span>New</button>
         </div>
       </div>
 

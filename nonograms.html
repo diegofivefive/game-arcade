@@ -267,6 +267,16 @@
     .tool-bar { gap: 6px; }
     .settings-bar { gap: 4px; }
   }
+  @media (max-width: 600px) {
+    .board-wrap { padding: 8px 4px; }
+    .controls { padding: 0 8px; gap: 6px; }
+    .stat-chip { padding: 3px 12px; }
+    .tool-bar { padding: 4px 8px 0; }
+    .tool-btn { flex: 1; }
+    .board-wrap { justify-content: safe center; }
+    .row-clue { position: sticky; left: -4px; z-index: 2; background: var(--card); }
+    .row-clue.active { background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+  }
 </style>
 </head>
 <body>
@@ -329,7 +339,7 @@
 
   <!-- Toolbar -->
   <div class="tool-bar">
-    <button class="tool-btn" id="undoBtn"><span class="tool-icon">&#x21a9;</span>Undo</button>
+    <button class="tool-btn" id="undoBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-undo"/></svg></span>Undo</button>
     <button class="tool-btn" id="checkBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-check"/></svg></span>Check</button>
     <button class="tool-btn" id="clearBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-trash"/></svg></span>Clear</button>
   </div>
@@ -338,7 +348,6 @@
   <div class="modal-overlay" id="winModal">
     <div class="modal">
       <button class="modal-close" onclick="Modal.hide('winModal')">&times;</button>
-      <div style="font-size:36px;margin-bottom:8px">&#x1f3a8;</div>
       <div style="font-size:18px;font-weight:800;margin-bottom:4px">Puzzle Complete!</div>
       <div id="winDiff" style="font-size:13px;color:var(--text-dim);margin-bottom:8px"></div>
       <div id="bestBadge"></div>
@@ -552,11 +561,16 @@ class NonogramGame {
 
     const vh = window.innerHeight;
     const maxColClueLen = Math.max(...this.colClues.map(c => c.length));
-    const clueHeightEstimate = maxColClueLen * 15 + 8;
-    const availableHeight = vh - 320 - clueHeightEstimate;
+    const clueHeightEstimate = maxColClueLen * (vw <= 600 ? 17 : 15) + 8;
+    // phones: from the top of the board down to the tool buttons
+    const chrome = vw <= 600
+      ? document.querySelector('.board-wrap').getBoundingClientRect().top + window.scrollY + 84
+      : 320;
+    const availableHeight = vh - chrome - clueHeightEstimate;
     const cellFromHeight = Math.floor(availableHeight / rows);
 
-    this.cellSize = Math.max(18, Math.min(36, cellFromWidth, cellFromHeight));
+    // on phones, big boards scroll sideways rather than shrink below a fingertip
+    this.cellSize = Math.max(vw <= 600 ? 24 : 18, Math.min(vw <= 600 ? 50 : 36, cellFromWidth, cellFromHeight));
   }
 
   // ---- Render Board ----

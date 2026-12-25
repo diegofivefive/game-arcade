@@ -174,6 +174,7 @@
     justify-content: center;
   }
   .pipe-cell:hover { background: var(--btn-bg); }
+  .pipe-cell:not(.filled):not(.start-cell) { box-shadow: inset 0 0 0 0.5px var(--card-border); }
   .pipe-cell.start-cell { cursor: default; }
   .pipe-cell.filled { cursor: pointer; }
   .pipe-cell.blocked {
@@ -360,10 +361,14 @@
   @media (max-width: 400px) {
     .pipe-stat { padding: 4px 6px; min-width: 50px; }
     .pipe-stat-value { font-size: 0.9rem; }
-    .pipe-stat-label { font-size: 0.58rem; }
     .pipe-queue-cell { width: 34px; height: 34px; }
     .pipe-queue-cell canvas { width: 26px; height: 26px; }
-    .pipe-diff-btn { padding: 5px 10px; font-size: 0.68rem; }
+  }
+  @media (max-width: 600px) {
+    .pipe-diff-btn { flex: 1; min-height: 40px; padding: 4px; font-size: 13px; letter-spacing: 0; border-radius: var(--radius-sm); }
+    .pipe-stat { padding: 3px 4px; min-width: 0; }
+    .pipe-stat-label, .pipe-queue-label { font-size: 12px; letter-spacing: 0; }
+    .pipe-btn { flex: 1; justify-content: center; min-height: 48px; padding: 6px 8px; font-size: 14px; }
   }
 </style>
 </head>
@@ -586,17 +591,17 @@ const DIR_DELTA = [[-1,0],[0,1],[1,0],[0,-1]];
 function getPipeColors() {
   const isLight = GameTheme.current === 'light';
   return {
-    rimBase:      isLight ? '#8d9398' : '#80868b',
-    rimHighlight: isLight ? '#adb3b8' : '#a0a6ab',
-    rimShadow:    isLight ? '#5d6368' : '#50565b',
+    rimBase:      isLight ? '#8d9398' : '#b3b9be',
+    rimHighlight: isLight ? '#adb3b8' : '#dfe3e6',
+    rimShadow:    isLight ? '#5d6368' : '#7c8388',
     boreBase:     isLight ? '#4d5358' : '#282e33',
     boreHighlight:isLight ? '#656b70' : '#3e4449',
     boreShadow:   isLight ? '#353b40' : '#181e23',
     juncCenter:   isLight ? '#5d6368' : '#3e4449',
     juncEdge:     isLight ? '#4d5358' : '#282e33',
-    flangeBase:   isLight ? '#93999e' : '#70767b',
-    flangeLight:  isLight ? '#bdc3c8' : '#8d9398',
-    flangeShadow: isLight ? '#555b60' : '#40464b',
+    flangeBase:   isLight ? '#93999e' : '#c0c6ca',
+    flangeLight:  isLight ? '#bdc3c8' : '#eceff1',
+    flangeShadow: isLight ? '#555b60' : '#7c8388',
     rimLine:      isLight ? 'rgba(180, 180, 200, 0.5)' : 'rgba(140, 140, 180, 0.4)',
     water: '#5aaee0',
     waterHi: '#a9d6f0',
@@ -980,7 +985,10 @@ function buildGrid() {
 
   // Calculate cell size to maximize screen usage
   const availWidth = Math.min(560, window.innerWidth) - 70; // minus queue width + padding
-  const availHeight = window.innerHeight - 340; // minus header/footer/controls
+  // phones: what is left between the top of the grid and the buttons under it
+  const availHeight = window.innerWidth <= 600
+    ? window.innerHeight - (gridEl.getBoundingClientRect().top + window.scrollY) - 72
+    : window.innerHeight - 340; // minus header/footer/controls
   const maxCellW = Math.floor(availWidth / config.cols);
   const maxCellH = Math.floor(availHeight / config.rows);
   const cellSize = Math.max(28, Math.min(maxCellW, maxCellH, 56));

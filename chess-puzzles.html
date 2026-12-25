@@ -344,9 +344,20 @@
 
   @media (max-width: 400px) {
     .board-container { width: 92vw; }
-    .action-btn { padding: 6px 12px; font-size: 12px; }
+    .action-btn { flex: 1; justify-content: center; padding: 6px 4px; }
     .pill-selector { width: 100%; }
     .pill-btn { flex: 1; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .controls { padding: 0 8px 4px; }
+    .pill-selector { width: 100%; }
+    .pill-btn { flex: 1; padding: 6px 2px; }
+    .puzzle-info { padding: 2px 8px; gap: 5px; flex-wrap: nowrap; white-space: nowrap; font-size: 13px; }
+    .puzzle-tag { padding: 3px 7px; font-size: 12px; }
+    .progress-wrap { display: none; }
+    .status-bar { padding: 2px 16px; min-height: 28px; }
+    .action-row { width: 100%; padding: 8px; gap: 6px; flex-wrap: nowrap; }
+    .action-btn { min-height: 44px; white-space: nowrap; }
   }
 </style>
 </head>
@@ -376,7 +387,7 @@
       <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
-    <p class="page-subtitle">Solve 20,000 real Lichess tactical puzzles across four rating bands &mdash; drag pieces or click to move, plays instantly.</p>
+    <p class="page-subtitle">Solve 20,000 real Lichess tactical puzzles across four rating bands &mdash; tap a piece, then its square, plays instantly.</p>
 
   <div class="controls">
     <div class="pill-selector">
@@ -414,8 +425,8 @@
   <div class="action-row">
     <button class="action-btn" id="highlightBtn" title="Toggle highlights"><span class="hl-dot" id="hlDot"></span> Highlights</button>
     <button class="action-btn" id="hintBtn" title="Get a hint"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-hint"/></svg> Hint</button>
-    <button class="action-btn" id="undoBtn" title="Undo last move">&#x21a9; Undo</button>
-    <button class="action-btn" id="skipBtn" title="Skip puzzle">&#x23ed; Skip</button>
+    <button class="action-btn" id="undoBtn" title="Undo last move"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-undo"/></svg> Undo</button>
+    <button class="action-btn" id="skipBtn" title="Skip puzzle"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-skip"/></svg> Skip</button>
     <button class="action-btn primary" id="nextBtn" title="Next puzzle" style="display:none;">Next &#x2192;</button>
   </div>
 
@@ -461,7 +472,7 @@
     <h2>How to Solve Chess Puzzles Online</h2>
     <p>Chess Puzzles presents tactical positions from real games played on Lichess. Each puzzle shows a board position where one side has a winning move or combination. Your goal is to find the correct sequence of moves. Puzzles range from simple one-move tactics to complex multi-move combinations involving forks, pins, skewers, and checkmates.</p>
     <h2>Game Features</h2>
-    <p>Choose from four difficulty levels: beginner, intermediate, advanced, and master. The collection includes over 20,000 unique puzzles sourced from real chess games, so there is always a fresh challenge. Your solve rate and statistics are saved locally. The interactive board lets you drag pieces or click to move, and works on both desktop and mobile devices.</p>
+    <p>Choose from four difficulty levels: beginner, intermediate, advanced, and master. The collection includes over 20,000 unique puzzles sourced from real chess games, so there is always a fresh challenge. Your solve rate and statistics are saved locally. The interactive board lets you tap a piece, then its square, and works on both desktop and mobile devices.</p>
   </section>
 
 </div>

@@ -286,13 +286,20 @@
 
   @media (max-width: 640px) {
     .lab { padding: 0 10px; }
-    .page-subtitle { font-size: 12.5px; margin-bottom: 8px; }
+    .lab-tabs { margin: 0 0 6px; }
+    .lab-mission { padding: 6px 8px 8px; margin-bottom: 6px; }
+    .lab-levels { padding-bottom: 5px; }
+    .lvl-btn { height: 40px; }
+    .mission-more { padding: 6px 0; }
+    .stage-btn { width: 40px; height: 40px; }
+    .chip { min-height: 40px; }
+    .lab-dock { margin-top: 6px; padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); gap: 6px; }
     .lab-extra { gap: 6px; }
     .lab-slider { padding: 8px 10px 6px; }
   }
   @media (max-width: 440px) {
     .lab-tabs { gap: 0; padding: 3px; }
-    .lab-tab { flex-basis: 52px; padding: 7px 2px 6px; font-size: 11px; letter-spacing: -0.01em; }
+    .lab-tab { flex-basis: 52px; padding: 7px 2px 6px; font-size: 12px; letter-spacing: -0.02em; }
     .lab-tab svg { width: 22px; height: 22px; }
     .lab-tab .tab-stars { top: 3px; right: 3px; }
   }
@@ -490,7 +497,9 @@ const Lab = (() => {
   // Primary action button with run/stop states
   function goBtn(ic, label, onClick) {
     const b = el('button', 'go-btn'); b.type = 'button';
-    b.addEventListener('click', () => { buzz(12); onClick(); });
+    b.addEventListener('click', () => {
+      buzz(12); onClick();
+    });
     b.set = (ic2, label2, stop) => { b.innerHTML = icon(ic2) + `<span>${label2}</span>`; b.classList.toggle('stop', !!stop); };
     b.set(ic, label, false);
     return b;
@@ -714,6 +723,16 @@ const Lab = (() => {
       e.preventDefault();
       const [x, y] = pos(e); m.onGesture(Math.exp(-e.deltaY * 0.01), 0, 0, x, y); ui.syncZoom();
     }, { passive: false });
+
+    // phones: after the first touch on the stage or dock, bring the part of the
+    // stage hidden behind the dock into view
+    const reveal = () => {
+      if (window.innerWidth >= 640) return;
+      const hidden = ui.stage.getBoundingClientRect().bottom - ui.panel.querySelector('.lab-dock').getBoundingClientRect().top;
+      if (hidden > 0) window.scrollBy({ top: hidden + 6, behavior: 'smooth' });
+    };
+    ui.stage.addEventListener('pointerup', reveal);
+    ui.panel.querySelector('.lab-dock').addEventListener('click', reveal);
 
     new ResizeObserver(() => { if (m === active) resize(m); }).observe(ui.stage);
   }

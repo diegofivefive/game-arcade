@@ -445,6 +445,10 @@
     .file-act-btn { width: 26px; height: 26px; font-size: 11px; }
     .action-btn { padding: 12px 20px; font-size: 14px; }
   }
+  /* Phones: finger-sized controls */
+  @media (max-width: 600px) {
+    .file-act-btn { width: 40px; height: 40px; }
+  }
 </style>
 </head>
 <body>
@@ -498,8 +502,8 @@
           <polyline points="9 15 12 12 15 15"/>
         </svg>
       </div>
-      <div class="drop-text" id="dropText">Drop PDF files here</div>
-      <div class="drop-subtext" id="dropSubtext">or click to browse</div>
+      <div class="drop-text" id="dropText">Choose PDF files</div>
+      <div class="drop-subtext" id="dropSubtext">Tap to browse, or drop them here</div>
       <div class="drop-privacy">Files never leave your browser</div>
       <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple hidden>
     </div>
@@ -709,14 +713,14 @@ function updateView() {
     mergeView.hidden = false;
     splitView.hidden = true;
     fileInput.multiple = true;
-    dropText.textContent = mergeFiles.length > 0 ? 'Drop more PDFs here' : 'Drop PDF files here';
+    dropText.textContent = mergeFiles.length > 0 ? 'Choose more PDFs' : 'Choose PDF files';
   } else {
     mergeView.hidden = true;
     splitView.hidden = false;
     fileInput.multiple = false;
-    dropText.textContent = splitFile ? 'Drop a different PDF to replace' : 'Drop a PDF file here';
+    dropText.textContent = splitFile ? 'Choose a different PDF' : 'Choose a PDF file';
   }
-  dropSubtext.textContent = 'or click to browse';
+  dropSubtext.textContent = 'Tap to browse, or drop them here';
 }
 
 // === Drop zone events ===

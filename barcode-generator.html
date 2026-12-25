@@ -296,6 +296,10 @@
     .barcode-preview { padding: 16px 8px; }
     .action-btn { min-width: 100px; font-size: 13px; }
   }
+  /* Phones: finger-sized controls */
+  @media (max-width: 600px) {
+    .reader-pill-btn { min-height: 40px; }
+  }
 </style>
 </head>
 <body>
@@ -367,7 +371,7 @@
           <input type="file" id="fileInput" accept="image/*">
           <div class="drop-zone-text">
             <strong>Drop an image here</strong><br>
-            or click to upload<br>
+            or tap to choose one<br>
             <span style="font-size:12px;opacity:0.6;">JPEG, PNG, WebP</span>
           </div>
         </div>

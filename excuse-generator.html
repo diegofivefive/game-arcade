@@ -375,6 +375,12 @@
     .ex-text { font-size: 16px; padding: 0 24px; }
     .ex-cat-btn { padding: 5px 10px; font-size: 12px; }
   }
+  /* Phones: finger-sized controls */
+  @media (max-width: 600px) {
+    .ex-cat-btn { min-height: 40px; }
+    .ex-copy-btn, .ex-fav-copy, .ex-fav-remove { min-width: 40px; min-height: 40px; }
+    .ex-range { height: 40px; background: linear-gradient(var(--btn-bg), var(--btn-bg)) center / 100% 6px no-repeat; }
+  }
 </style>
 </head>
 <body>
@@ -446,7 +452,7 @@
     <!-- Action buttons -->
     <div class="ex-actions">
       <button class="ex-btn ex-btn-primary" id="generateBtn">Generate Excuse</button>
-      <button class="ex-btn ex-btn-secondary" id="saveBtn" title="Save to favorites">&#x2661;</button>
+      <button class="ex-btn ex-btn-secondary" id="saveBtn" title="Save to favorites">&#x2661;&#xfe0e;</button>
     </div>
 
     <!-- Stats -->
@@ -1419,7 +1425,7 @@ function removeFavorite(idx) {
 
 function updateSaveBtn() {
   const isFav = favorites.indexOf(currentExcuse) > -1;
-  saveBtn.innerHTML = isFav ? '&#x2665;' : '&#x2661;';
+  saveBtn.innerHTML = isFav ? '&#x2665;&#xfe0e;' : '&#x2661;&#xfe0e;';
   saveBtn.style.color = isFav ? 'var(--accent2)' : '';
 }
 
