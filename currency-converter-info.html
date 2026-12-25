@@ -7,7 +7,8 @@
 <meta name="description" content="Learn how to use our free Currency Converter. Convert between 30+ world currencies with daily exchange rates from the European Central Bank.">
 <link rel="canonical" href="https://thefreefix.com/currency-converter-info.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <meta property="og:title" content="How to Use Currency Converter - TheFreeFix.com">
 <meta property="og:description" content="Learn how to use our free Currency Converter with daily exchange rates.">
 <meta property="og:type" content="website">
@@ -104,7 +105,13 @@
 </head>
 <body>
 <div class="game-page">
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
   <div class="ad-slot ad-content"></div>
   <main>
 
@@ -114,14 +121,14 @@
       <h1 class="logo">Currency Converter</h1>
     </div>
     <div class="header-btns">
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
   <article class="info-content">
     <p class="byline" style="font-size:13px;color:var(--text-dim);margin:0 0 16px;">By <a href="about.html#james-nicolaus" style="color:var(--accent);text-decoration:none;">James Nicolaus</a> &middot; <time datetime="2026-05-14">Updated May 14, 2026</time></p>
     <figure class="info-figure">
-      <img src="screenshots/currency-converter.webp" alt="Currency Converter in dark mode showing 100 USD converting to the equivalent EUR amount with from/to dropdowns, a swap button between the rows, and a green freshness indicator showing rates are up to date" loading="lazy" onerror="this.parentNode.style.display='none'">
-      <figcaption>Currency Converter &mdash; USD to EUR with a green dot meaning today's rates are loaded.</figcaption>
+      <img src="screenshots/currency-converter.webp" alt="Currency Converter in dark mode showing 100 USD converting to the equivalent EUR amount with from/to dropdowns, a swap button between the rows, and a blue freshness indicator showing rates are up to date" loading="lazy" onerror="this.parentNode.style.display='none'">
+      <figcaption>Currency Converter &mdash; USD to EUR with a blue dot meaning today's rates are loaded.</figcaption>
     </figure>
     <h2>How to Use</h2>
     <p>Convert between 30+ world currencies instantly. Just enter an amount and pick your currencies.</p>
@@ -141,7 +148,7 @@
       <li><strong>Quick picks</strong> &mdash; one-tap access to the most popular currencies</li>
       <li><strong>Remembers your choices</strong> &mdash; your last-used currencies are saved for next time</li>
       <li><strong>Works offline</strong> &mdash; previously fetched rates are cached so the tool works even without internet</li>
-      <li><strong>Status indicator</strong> &mdash; a green dot means rates are fresh; yellow means cached rates are being used</li>
+      <li><strong>Status indicator</strong> &mdash; a blue dot means rates are fresh; yellow means cached rates are being used</li>
     </ul>
 
     <h2>Frequently Asked Questions</h2>
@@ -177,7 +184,7 @@
       <ul>
         <li>Convert between 30+ world currencies including USD, EUR, GBP, JPY, CAD, AUD, CHF, and CNY in real time</li>
         <li>Exchange rates come from the European Central Bank via the Frankfurter API, updated each business day</li>
-        <li>Works offline using cached rates; a status dot shows whether rates are fresh (green) or cached (yellow)</li>
+        <li>Works offline using cached rates; a status dot shows whether rates are fresh (blue) or cached (yellow)</li>
         <li>Mid-market rates for informational use — type in either field, swap with one tap, last currencies remembered</li>
       </ul>
     </aside>

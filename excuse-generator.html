@@ -7,7 +7,8 @@
 <meta name="description" content="Generate hilarious excuses for any situation — from plausible to completely unhinged. Free, no sign-ups, just laughs.">
 <link rel="canonical" href="https://thefreefix.com/excuse-generator.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Excuse Generator - Free Online Tool">
 <meta property="og:description" content="Generate hilarious excuses for any situation — from plausible to completely unhinged.">
@@ -132,7 +133,7 @@
   .ex-cat-btn:hover { border-color: var(--accent); color: var(--text); }
   .ex-cat-btn.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
   }
 
@@ -155,8 +156,6 @@
     font-size: 13px;
     font-weight: 600;
     color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
   }
   .ex-slider-value {
     font-size: 13px;
@@ -165,10 +164,10 @@
     border-radius: 10px;
     transition: all var(--transition);
   }
-  .absurd-1 { color: var(--accent3); background: rgba(0,230,184,0.15); }
-  .absurd-2 { color: #84cc16; background: rgba(132,204,22,0.15); }
+  .absurd-1 { color: var(--accent3); background: color-mix(in srgb, var(--accent3) 15%, transparent); }
+  .absurd-2 { color: #d9c34a; background: color-mix(in srgb, var(--brand) 15%, transparent); }
   .absurd-3 { color: #f59e0b; background: rgba(245,158,11,0.15); }
-  .absurd-4 { color: var(--accent2); background: rgba(255,94,148,0.15); }
+  .absurd-4 { color: var(--accent2); background: color-mix(in srgb, var(--accent2) 15%, transparent); }
   .absurd-5 { color: #ef4444; background: rgba(239,68,68,0.15); }
 
   .ex-range {
@@ -230,9 +229,9 @@
   .ex-btn:active { transform: scale(0.97); }
   .ex-btn-primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
   }
-  .ex-btn-primary:hover { background: #6a5cff; }
+  .ex-btn-primary:hover { background: var(--accent); }
   .ex-btn-secondary {
     background: var(--btn-bg);
     color: var(--text);
@@ -248,8 +247,6 @@
     font-size: 13px;
     font-weight: 600;
     color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     margin-bottom: 8px;
   }
   .ex-fav-list {
@@ -314,8 +311,6 @@
   .ex-stat-label {
     font-size: 11px;
     color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
     margin-top: 2px;
   }
 
@@ -360,7 +355,7 @@
   .ex-nsfw-row input:checked ~ .ex-nsfw-check {
     background: var(--accent2);
     border-color: var(--accent2);
-    color: #fff;
+    color: var(--on-accent);
   }
   .ex-nsfw-label {
     font-size: 13px;
@@ -385,7 +380,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -398,7 +399,7 @@
     </div>
     <div class="header-btns">
       <a href="excuse-generator-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Generate hilarious excuses from plausible to completely unhinged &mdash; pick a category and roll a fresh one.</p>
@@ -408,7 +409,7 @@
     <!-- Excuse output -->
     <div class="ex-output">
       <div class="ex-text" id="excuseText">Click generate to get your first excuse...</div>
-      <button class="ex-copy-btn" id="copyBtn" title="Copy">&#x1F4CB;</button>
+      <button class="ex-copy-btn" id="copyBtn" title="Copy"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-copy"/></svg></button>
     </div>
 
     <!-- Category selector -->
@@ -481,15 +482,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="password-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f512;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#password-generator"/></svg></span>
         <span class="r-name">Password Generator</span>
       </a>
       <a href="ascii-art-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f523;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#ascii-art-generator"/></svg></span>
         <span class="r-name">ASCII Art</span>
       </a>
       <a href="qr-code-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f532;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#qr-code-generator"/></svg></span>
         <span class="r-name">QR Code Generator</span>
       </a>
     </div>
@@ -1367,7 +1368,7 @@ async function copyExcuse(text, btn) {
     renderStats();
     setTimeout(() => {
       btn.classList.remove('copied');
-      btn.textContent = '\uD83D\uDCCB';
+      btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-copy"/></svg>';
     }, 1500);
   } catch(e) {
     // Fallback
@@ -1386,7 +1387,7 @@ async function copyExcuse(text, btn) {
     renderStats();
     setTimeout(() => {
       btn.classList.remove('copied');
-      btn.textContent = '\uD83D\uDCCB';
+      btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-copy"/></svg>';
     }, 1500);
   }
 }
@@ -1432,7 +1433,7 @@ function renderFavorites() {
   favsList.innerHTML = favorites.map((f, i) =>
     '<div class="ex-fav-item">' +
       '<span class="ex-fav-text">' + escapeHtml(f) + '</span>' +
-      '<button class="ex-fav-copy" data-idx="' + i + '" title="Copy">\uD83D\uDCCB</button>' +
+      '<button class="ex-fav-copy" data-idx="' + i + '" title="Copy"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-copy"/></svg></button>' +
       '<button class="ex-fav-remove" data-idx="' + i + '" title="Remove">\u2715</button>' +
     '</div>'
   ).join('');

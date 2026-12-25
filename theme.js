@@ -117,6 +117,10 @@ if (document.readyState === 'loading') {
 // THEME (dark/light)
 // ===========================
 const GameTheme = {
+  icons: {
+    sun: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>',
+    moon: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>'
+  },
   init(buttonId = 'themeBtn') {
     const btn = document.getElementById(buttonId);
     const saved = localStorage.getItem('games_theme') || 'dark';
@@ -130,7 +134,9 @@ const GameTheme = {
       document.documentElement.removeAttribute('data-theme');
     }
     const btn = document.getElementById('themeBtn');
-    if (btn) btn.innerHTML = theme === 'light' ? '\u2600\uFE0F' : '\uD83C\uDF19';
+    if (btn) btn.innerHTML = theme === 'light' ? this.icons.sun : this.icons.moon;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === 'light' ? '#eceef0' : '#1c1f22';
     localStorage.setItem('games_theme', theme);
   },
   toggle() {
@@ -261,7 +267,7 @@ class GameSettings {
 // ===========================
 const Confetti = {
   launch(count = 80) {
-    const colors = ['#7b6fff','#ff5e94','#00e6b8','#ffb347','#ff6b6b','#4ecdc4','#a78bfa'];
+    const colors = ['#f2bd3d','#d9553f','#3c7fb5','#8cc0e0','#e58f3c','#eef0f1'];
     for (let i = 0; i < count; i++) {
       const piece = document.createElement('div');
       piece.className = 'confetti-piece';

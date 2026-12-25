@@ -7,7 +7,8 @@
 <meta name="description" content="Play Memory Match online for free. Flip cards, find pairs, and test your memory across multiple difficulty levels. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/memory-match.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Memory Match - Play Free Online">
 <meta property="og:description" content="Play Memory Match online for free. Flip cards, find pairs, and test your memory.">
@@ -124,24 +125,26 @@
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .card-back {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    background: #3c7fb5;
     font-size: 24px;
   }
   .card-back::after {
-    content: '?';
-    font-size: 28px;
-    font-weight: 800;
-    color: rgba(255,255,255,0.4);
+    content: '';
+    position: absolute;
+    inset: 12%;
+    border: 2px solid #8cc0e0;
+    border-radius: 4px;
   }
   .card-front {
     background: var(--card);
     transform: rotateY(180deg);
-    font-size: var(--emoji-size, 42px);
+    font-size: var(--symbol-size, 42px);
     user-select: none;
   }
+  .card-front svg { width: 62%; height: 62%; }
   .card.matched .card-face {
     border-color: var(--accent3);
-    box-shadow: 0 0 12px rgba(0, 230, 184, 0.3);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent3) 30%, transparent);
   }
   .card.matched {
     cursor: default;
@@ -174,7 +177,7 @@
     border: 1px solid var(--card-border);
     transition: all 0.15s;
   }
-  .new-game-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+  .new-game-btn:hover { background: var(--btn-hover); }
 
   @media (max-width: 400px) {
     .board { gap: 6px; }
@@ -187,7 +190,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -200,7 +209,7 @@
     </div>
     <div class="header-btns">
       <a href="memory-match-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Flip cards and match pairs to clear the board. Adjustable difficulty, free in your browser, no signup needed.</p>
@@ -242,15 +251,15 @@
     <h2>More games like this</h2>
     <div class="related-grid">
       <a href="solitaire.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f0a1;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#solitaire"/></svg></span>
         <span class="r-name">Solitaire</span>
       </a>
       <a href="bubble-shooter.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f7e3;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#bubble-shooter"/></svg></span>
         <span class="r-name">Bubble Shooter</span>
       </a>
       <a href="word-leap.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f520;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#word-leap"/></svg></span>
         <span class="r-name">Word Leap</span>
       </a>
     </div>
@@ -281,7 +290,7 @@
 <!-- Win Modal -->
 <div class="modal-overlay" id="winModal">
   <div class="modal">
-    <h2>&#x1f389; Great Memory!</h2>
+    <h2>Great Memory!</h2>
     <div class="time-result" id="winTime"></div>
     <p id="winMoves"></p>
     <div id="bestBadge"></div>
@@ -304,12 +313,8 @@ const DIFFS = {
   hard:   { cols: 6, rows: 4, pairs: 12, label: 'Hard (6x4)' },
 };
 
-// Emoji pool (enough for 12 pairs)
-const EMOJIS = [
-  '\u{1F431}','\u{1F436}','\u{1F98A}','\u{1F43B}','\u{1F42C}','\u{1F985}',
-  '\u{1F40D}','\u{1F422}','\u{1F419}','\u{1F41D}','\u{1F98B}','\u{1F984}',
-  '\u{1F409}','\u{1F433}','\u{1F427}','\u{1F98E}'
-];
+// Card symbols, drawn in icons.svg (enough for 12 pairs)
+const SYMBOLS = Array.from({ length: 16 }, (_, i) => `m${i + 1}`);
 
 // ===========================
 // STATE
@@ -353,32 +358,32 @@ function buildBoard() {
   board.innerHTML = '';
   board.style.gridTemplateColumns = `repeat(${cfg.cols}, 1fr)`;
 
-  // Pick emojis and create pairs
-  const shuffledEmojis = [...EMOJIS].sort(() => Math.random() - 0.5);
-  const selected = shuffledEmojis.slice(0, totalPairs);
+  // Pick symbols and create pairs
+  const shuffledSymbols = [...SYMBOLS].sort(() => Math.random() - 0.5);
+  const selected = shuffledSymbols.slice(0, totalPairs);
   cards = [...selected, ...selected].sort(() => Math.random() - 0.5);
 
-  cards.forEach((emoji, i) => {
+  cards.forEach((symbol, i) => {
     const card = document.createElement('div');
     card.className = 'card';
     card.dataset.index = i;
-    card.dataset.emoji = emoji;
+    card.dataset.symbol = symbol;
     card.innerHTML = `
       <div class="card-inner">
         <div class="card-face card-back"></div>
-        <div class="card-face card-front">${emoji}</div>
+        <div class="card-face card-front"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="icons.svg#${symbol}"/></svg></div>
       </div>
     `;
     card.addEventListener('click', () => handleCardClick(card));
     board.appendChild(card);
   });
 
-  // Size emojis to ~50% of card width
+  // Size symbols to ~50% of card width
   requestAnimationFrame(() => {
     const firstCard = board.querySelector('.card');
     if (firstCard) {
       const sz = Math.round(firstCard.offsetWidth * 0.5);
-      board.style.setProperty('--emoji-size', sz + 'px');
+      board.style.setProperty('--symbol-size', sz + 'px');
     }
   });
 }
@@ -415,7 +420,7 @@ function checkMatch() {
   const [a, b] = flippedCards;
   locked = true;
 
-  if (a.dataset.emoji === b.dataset.emoji) {
+  if (a.dataset.symbol === b.dataset.symbol) {
     // Match!
     setTimeout(() => {
       a.classList.add('matched');
@@ -457,7 +462,7 @@ function handleWin() {
     document.getElementById('winMoves').textContent = `${moves} moves \u2022 ${DIFFS[currentDiff].label}`;
     const best = stats.getBestTime(currentDiff);
     document.getElementById('bestBadge').innerHTML = isNewBest
-      ? '<div class="best-badge">&#x1f3c6; New Best!</div>'
+      ? '<div class="best-badge">New Best!</div>'
       : best !== null ? `<div style="font-size:12px;color:var(--text-dim);margin-bottom:8px">Best: ${new GameTimer().format(best)}</div>` : '';
     document.getElementById('winStats').innerHTML = `
       <div class="stats-card"><div class="s-label">Played</div><div class="s-value">${stats.played}</div></div>
@@ -497,7 +502,7 @@ GameTheme.init();
 Modal.bindOverlayClose();
 init();
 
-// Update emoji size on resize
+// Update symbol size on resize
 let resizeTimer;
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
@@ -506,7 +511,7 @@ window.addEventListener('resize', () => {
     const firstCard = board.querySelector('.card');
     if (firstCard) {
       const sz = Math.round(firstCard.offsetWidth * 0.5);
-      board.style.setProperty('--emoji-size', sz + 'px');
+      board.style.setProperty('--symbol-size', sz + 'px');
     }
   }, 150);
 });

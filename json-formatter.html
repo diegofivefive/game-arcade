@@ -7,7 +7,8 @@
 <meta name="description" content="Format, validate, and minify JSON online for free — instant syntax highlighting, error detection, and beautification right in your browser. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/json-formatter.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="JSON Formatter &amp; Validator - Free Online Tool">
 <meta property="og:description" content="Format, validate, and minify JSON online for free — instant syntax highlighting, error detection, and beautification right in your browser.">
@@ -105,11 +106,11 @@
     align-items: center;
     gap: 5px;
   }
-  .tb-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+  .tb-btn:hover { background: var(--btn-hover); }
   .tb-btn.primary {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
   }
   .tb-btn.primary:hover { filter: brightness(1.15); }
 
@@ -155,13 +156,13 @@
   }
   .json-input:focus { border-color: var(--accent); }
   .json-input::placeholder { color: var(--text-dim); }
-  .json-input.has-error { border-color: #ff3355; }
+  .json-input.has-error { border-color: var(--cell-error); }
 
   .char-count {
     position: absolute;
     bottom: 8px;
     right: 12px;
-    font-size: 10px;
+    font-size: 11px;
     color: var(--text-dim);
     pointer-events: none;
     font-variant-numeric: tabular-nums;
@@ -187,8 +188,8 @@
     flex-shrink: 0;
     margin-top: 1px;
   }
-  .status-icon.valid { background: rgba(0,230,184,0.15); color: var(--accent3); }
-  .status-icon.invalid { background: rgba(255,51,85,0.15); color: #ff3355; }
+  .status-icon.valid { background: color-mix(in srgb, var(--accent3) 15%, transparent); color: var(--accent3); }
+  .status-icon.invalid { background: color-mix(in srgb, var(--cell-error) 15%, transparent); color: var(--cell-error); }
   .status-icon.empty { background: var(--btn-bg); color: var(--text-dim); }
   .status-text {
     font-size: 12px;
@@ -199,7 +200,7 @@
     word-break: break-word;
   }
   .status-text strong { color: var(--text); }
-  .status-text .error-detail { color: #ff3355; }
+  .status-text .error-detail { color: var(--cell-error); }
   .status-text .success-detail { color: var(--accent3); }
 
   /* Output area */
@@ -218,8 +219,6 @@
   .output-label {
     font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     color: var(--text-dim);
   }
   .copy-btn {
@@ -237,7 +236,7 @@
     gap: 4px;
   }
   .copy-btn:hover { background: var(--btn-hover); color: var(--text); }
-  .copy-btn.copied { background: var(--accent3); color: #fff; border-color: var(--accent3); }
+  .copy-btn.copied { background: var(--accent3); color: var(--on-accent); border-color: var(--accent3); }
 
   .output-box {
     width: 100%;
@@ -257,17 +256,17 @@
   }
 
   /* Syntax highlighting */
-  .hl-key { color: #7b6fff; }
-  .hl-str { color: #00e6b8; }
-  .hl-num { color: #ff5e94; }
-  .hl-bool { color: #ffb347; }
-  .hl-null { color: #7e7ea8; }
+  .hl-key { color: var(--accent); }
+  .hl-str { color: var(--accent3); }
+  .hl-num { color: var(--accent2); }
+  .hl-bool { color: var(--brand); }
+  .hl-null { color: var(--text-dim); }
   .hl-brace { color: var(--text-dim); }
-  [data-theme="light"] .hl-key { color: #5a4fd0; }
-  [data-theme="light"] .hl-str { color: #00805a; }
-  [data-theme="light"] .hl-num { color: #d0306a; }
-  [data-theme="light"] .hl-bool { color: #c07000; }
-  [data-theme="light"] .hl-null { color: #6a6a8e; }
+  [data-theme="light"] .hl-key { color: var(--accent); }
+  [data-theme="light"] .hl-str { color: var(--accent3); }
+  [data-theme="light"] .hl-num { color: var(--accent2); }
+  [data-theme="light"] .hl-bool { color: #8a5a00; }
+  [data-theme="light"] .hl-null { color: var(--text-dim); }
 
   /* Tree view */
   .tree-view {
@@ -296,21 +295,21 @@
     content: '\25BC';
     display: inline-block;
     width: 14px;
-    font-size: 9px;
+    font-size: 11px;
     transition: transform 0.15s;
   }
   .tree-toggle.collapsed::before { transform: rotate(-90deg); }
-  .tree-key { color: #7b6fff; }
-  .tree-str { color: #00e6b8; }
-  .tree-num { color: #ff5e94; }
-  .tree-bool { color: #ffb347; }
-  .tree-null { color: #7e7ea8; }
+  .tree-key { color: var(--accent); }
+  .tree-str { color: var(--accent3); }
+  .tree-num { color: var(--accent2); }
+  .tree-bool { color: var(--brand); }
+  .tree-null { color: var(--text-dim); }
   .tree-bracket { color: var(--text-dim); }
   .tree-hidden { display: none; }
-  [data-theme="light"] .tree-key { color: #5a4fd0; }
-  [data-theme="light"] .tree-str { color: #00805a; }
-  [data-theme="light"] .tree-num { color: #d0306a; }
-  [data-theme="light"] .tree-bool { color: #c07000; }
+  [data-theme="light"] .tree-key { color: var(--accent); }
+  [data-theme="light"] .tree-str { color: var(--accent3); }
+  [data-theme="light"] .tree-num { color: var(--accent2); }
+  [data-theme="light"] .tree-bool { color: #8a5a00; }
 
   /* View toggle */
   .view-toggle {
@@ -375,7 +374,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -388,7 +393,7 @@
     </div>
     <div class="header-btns">
       <a href="json-formatter-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Format, validate, and minify JSON in real time with syntax highlighting. Everything runs locally in your browser.</p>
@@ -462,15 +467,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="regex-tester.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f50d;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#regex-tester"/></svg></span>
         <span class="r-name">Regex Tester</span>
       </a>
       <a href="word-counter.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4dd;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#word-counter"/></svg></span>
         <span class="r-name">Word Counter</span>
       </a>
       <a href="password-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f512;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#password-generator"/></svg></span>
         <span class="r-name">Password Generator</span>
       </a>
     </div>

@@ -7,7 +7,8 @@
 <meta name="description" content="Turn images into ASCII text art instantly in your browser. Upload any photo, customize width, character set, and color mode to create text-based artwork. Free, private, no uploads needed.">
 <link rel="canonical" href="https://thefreefix.com/ascii-art-generator.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="ASCII Text Art Generator - Free Online Tool">
 <meta property="og:description" content="Turn images into ASCII text art instantly in your browser. Upload any photo, customize width, character set, and color mode to create text-based artwork.">
@@ -104,7 +105,7 @@
   .drop-icon svg { display: block; }
   .drop-text { font-size: 14px; font-weight: 700; color: var(--text); }
   .drop-subtext { font-size: 12px; color: var(--text-dim); }
-  .drop-privacy { font-size: 10px; color: var(--text-dim); margin-top: 2px; opacity: 0.7; }
+  .drop-privacy { font-size: 11px; color: var(--text-dim); margin-top: 2px; opacity: 0.7; }
 
   /* Image preview row */
   .image-preview-row {
@@ -165,8 +166,6 @@
   .setting-label {
     font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     color: var(--text-dim);
   }
   .setting-row-inner {
@@ -261,7 +260,7 @@
     border: none;
     border-radius: var(--radius-md);
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
@@ -274,7 +273,7 @@
   }
   .action-btn:hover {
     filter: brightness(1.15);
-    transform: translateY(-1px);
+   
   }
   .action-btn:active { transform: translateY(0); }
   .action-btn.secondary {
@@ -304,9 +303,9 @@
   }
   .status-msg.visible { display: flex; }
   .status-msg.error {
-    background: rgba(255,51,85,0.1);
-    color: #ff3355;
-    border: 1px solid rgba(255,51,85,0.2);
+    background: color-mix(in srgb, var(--cell-error) 10%, transparent);
+    color: var(--cell-error);
+    border: 1px solid color-mix(in srgb, var(--cell-error) 20%, transparent);
   }
 
   @media (max-width: 400px) {
@@ -320,7 +319,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -333,7 +338,7 @@
     </div>
     <div class="header-btns">
       <a href="ascii-art-generator-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Convert images into text-based ASCII art in your browser. Adjustable character density and contrast, instant copy.</p>
@@ -410,10 +415,10 @@
     <!-- Action buttons -->
     <div class="btn-row" id="actionRow" style="display:none">
       <button class="action-btn" id="copyBtn">
-        <span id="copyIcon">&#x1f4cb;</span> Copy
+        <span id="copyIcon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-copy"/></svg></span> Copy
       </button>
       <button class="action-btn secondary" id="downloadBtn">
-        <span>&#x2b07;&#xfe0e;</span> Download .txt
+        <span><svg class="ico" aria-hidden="true"><use href="icons.svg#i-download"/></svg></span> Download .txt
       </button>
     </div>
 
@@ -428,15 +433,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="color-palette-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f3a8;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#color-palette-generator"/></svg></span>
         <span class="r-name">Color Palette</span>
       </a>
       <a href="image-compressor.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f5bc;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#image-compressor"/></svg></span>
         <span class="r-name">Image Compressor</span>
       </a>
       <a href="qr-code-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f532;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#qr-code-generator"/></svg></span>
         <span class="r-name">QR Code Generator</span>
       </a>
     </div>
@@ -831,7 +836,7 @@
       copyIcon.innerHTML = '&#x2713;';
       setTimeout(function() {
         copyBtn.classList.remove('copied');
-        copyIcon.innerHTML = '&#x1f4cb;';
+        copyIcon.innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-copy"/></svg>';
       }, 1500);
     }
   });

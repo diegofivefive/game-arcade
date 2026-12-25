@@ -7,7 +7,8 @@
 <meta name="description" content="Play Sudoku online for free. Four difficulty levels from easy to expert with notes, hints, and stats tracking. No downloads needed.">
 <link rel="canonical" href="https://thefreefix.com/sudoku.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Sudoku - Play Free Online">
 <meta property="og:description" content="Play Sudoku online for free. Four difficulty levels from easy to expert with hints and stats tracking.">
@@ -187,7 +188,7 @@
 
   /* ===== BEST TIMES (stats modal) ===== */
   .best-times { margin: 14px 0; text-align: left; }
-  .best-times h3 { font-size: 12px; color: var(--text-dim); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .best-times h3 { font-size: 12px; color: var(--text-dim); margin-bottom: 8px; }
   .bt-row {
     display: flex;
     justify-content: space-between;
@@ -266,7 +267,13 @@
 </style>
 </head>
 <body>
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -279,8 +286,8 @@
     </div>
     <div class="header-btns">
       <a href="sudoku-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
-      <button class="icon-btn" id="statsBtn" title="Statistics" aria-label="Statistics">&#x1f4ca;</button>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="statsBtn" title="Statistics" aria-label="Statistics"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-stats"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Free online Sudoku with four difficulty levels, notes mode, hints, and best-time tracking &mdash; plays instantly in your browser.</p>
@@ -323,8 +330,8 @@
         <div class="tool-bar">
           <button class="tool-btn" id="undoBtn"><span class="tool-icon">&#x21a9;</span>Undo</button>
           <button class="tool-btn" id="eraseBtn"><span class="tool-icon">&#x232b;</span>Erase</button>
-          <button class="tool-btn" id="notesBtn"><span class="tool-icon">&#x270e;</span>Notes</button>
-          <button class="tool-btn" id="hintBtn"><span class="tool-icon">&#x1f4a1;</span>Hint</button>
+          <button class="tool-btn" id="notesBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-pencil"/></svg></span>Notes</button>
+          <button class="tool-btn" id="hintBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-hint"/></svg></span>Hint</button>
           <button class="tool-btn" id="newGameBtn"><span class="tool-icon">&#x2b;</span>New</button>
         </div>
       </div>
@@ -348,15 +355,15 @@
     <h2>More games like this</h2>
     <div class="related-grid">
       <a href="nonograms.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f5bc;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#nonograms"/></svg></span>
         <span class="r-name">Nonograms</span>
       </a>
       <a href="minesweeper.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4a3;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#minesweeper"/></svg></span>
         <span class="r-name">Minesweeper</span>
       </a>
       <a href="chess-puzzles.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x265f;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#chess-puzzles"/></svg></span>
         <span class="r-name">Chess Puzzles</span>
       </a>
     </div>

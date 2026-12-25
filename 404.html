@@ -8,7 +8,8 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://thefreefix.com/404.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Page Not Found - TheFreeFix.com">
 <meta property="og:description" content="This page doesn't exist. Head back to TheFreeFix.com for free online games and tools.">
@@ -29,7 +30,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
+    min-height: 60vh;
     padding: 32px 16px;
     gap: 16px;
     text-align: center;
@@ -38,11 +39,8 @@
     font-size: 96px;
     font-weight: 800;
     letter-spacing: -4px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
     line-height: 1;
+    color: var(--text);
   }
   .error-message {
     font-size: 18px;
@@ -58,7 +56,7 @@
   .error-link {
     display: inline-block;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     padding: 10px 24px;
     border-radius: var(--radius-md);
     text-decoration: none;
@@ -69,13 +67,19 @@
   }
   .error-link:hover {
     filter: brightness(1.15);
-    transform: translateY(-2px);
+   
   }
 </style>
 </head>
 <body>
+    <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
   <div class="error-page">
-    <a href="index.html" class="site-brand">TheFreeFix.com</a>
     <main>
     <div class="error-code">404</div>
     <div class="error-message">Page not found</div>

@@ -7,7 +7,8 @@
 <meta name="description" content="Convert between hundreds of units across 10 categories. Length, weight, temperature, volume, and more. Instant results with no downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/unit-converter.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Free Unit Converter - TheFreeFix.com">
 <meta property="og:description" content="Convert between hundreds of units across 10 categories. Length, weight, temperature, volume, and more.">
@@ -171,7 +172,7 @@
   .uc-cat.active {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
   }
 
   /* Converter card */
@@ -269,7 +270,7 @@
   .uc-swap:hover {
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     transform: rotate(180deg);
   }
 
@@ -285,8 +286,6 @@
   .uc-label {
     font-size: 11px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     color: var(--text-dim);
     margin-bottom: -6px;
   }
@@ -302,8 +301,6 @@
     font-size: 13px;
     font-weight: 600;
     color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
   }
   .uc-quick-list {
     display: flex;
@@ -340,7 +337,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -353,7 +356,7 @@
     </div>
     <div class="header-btns">
       <a href="unit-converter-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Convert length, weight, temperature, volume, area, and more &mdash; instant results, works on any device.</p>
@@ -409,15 +412,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="currency-converter.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4b1;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#currency-converter"/></svg></span>
         <span class="r-name">Currency Converter</span>
       </a>
       <a href="pomodoro-timer.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f345;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#pomodoro-timer"/></svg></span>
         <span class="r-name">Pomodoro Timer</span>
       </a>
       <a href="word-counter.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4dd;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#word-counter"/></svg></span>
         <span class="r-name">Word Counter</span>
       </a>
     </div>

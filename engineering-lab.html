@@ -7,7 +7,8 @@
 <meta name="description" content="Free engineering puzzle game: build bridges, wire circuits, mesh gears, design roller coasters, stage rockets and tune catapults. Real physics, works offline. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/engineering-lab.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Engineering Lab - Play Free Online">
 <meta property="og:description" content="Six engineering puzzle labs in one game: bridges, circuits, gears, roller coasters, rockets and catapults. Real physics in your browser.">
@@ -78,15 +79,15 @@
   .game-page { padding-bottom: 24px; }
   .game-header { max-width: 960px; margin: 0 auto; }
   .lab {
-    --round: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
-    --glass: rgba(16, 17, 44, 0.78);
-    --tile: #1d1d46;
-    --tile-on: #2c2770;
-    --amber: #ffb347;
+    --round: var(--font);
+    --glass: rgba(35, 39, 43, 0.94);
+    --tile: #333a40;
+    --tile-on: #4a4227;
+    --amber: #f2bd3d;
     width: 100%; max-width: 960px; padding: 0 12px;
     font-family: var(--round);
   }
-  [data-theme="light"] .lab { --glass: rgba(255, 255, 255, 0.84); --tile: #eef0f8; --tile-on: #e3e0ff; --amber: #f29a1f; }
+  [data-theme="light"] .lab { --glass: rgba(255, 255, 255, 0.84); --tile: #e2e6e9; --tile-on: #f7e7bb; --amber: #a86f00; }
   .lab button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
   .lab button:focus-visible, .lab summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .lab svg { display: block; }
@@ -94,7 +95,7 @@
   /* ---- lab rail ---- */
   .lab-tabs {
     display: flex; gap: 2px; overflow-x: auto; padding: 4px; margin: 2px 0 10px;
-    background: var(--card); border: 1px solid var(--card-border); border-radius: 18px;
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 14px;
     scrollbar-width: none; scroll-snap-type: x proximity;
   }
   .lab-tabs::-webkit-scrollbar { display: none; }
@@ -117,13 +118,13 @@
 
   /* ---- mission card ---- */
   .lab-mission {
-    background: var(--card); border: 1px solid var(--card-border); border-radius: 18px;
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 14px;
     padding: 10px 12px 11px; margin-bottom: 10px;
   }
   .lab-levels { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 1px 1px 9px; }
   .lab-levels::-webkit-scrollbar { display: none; }
   .lvl-btn {
-    flex: 0 0 auto; width: 42px; height: 44px; border-radius: 13px; border: 1px solid var(--card-border);
+    flex: 0 0 auto; width: 42px; height: 44px; border-radius: 10px; border: 1px solid var(--card-border);
     background: var(--tile); color: var(--text); font-weight: 800; font-size: 15px; cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
     transition: transform 0.12s, background var(--transition);
@@ -132,7 +133,7 @@
   .lvl-btn .pips { display: flex; gap: 2px; }
   .lvl-btn .pip { width: 5px; height: 5px; border-radius: 50%; background: var(--card-border); }
   .lvl-btn .pip.on { background: var(--amber); }
-  .lvl-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .lvl-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .lvl-btn.active .pip:not(.on) { background: rgba(255, 255, 255, 0.35); }
   .lvl-btn.locked { opacity: 0.4; cursor: not-allowed; }
   .lvl-btn.locked svg { width: 14px; height: 14px; }
@@ -140,7 +141,7 @@
   .mission-title { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
   .mission-stars { font-size: 15px; letter-spacing: 2px; color: var(--amber); white-space: nowrap; }
   .mission-stars .off { color: var(--card-border); }
-  .mission-goal { margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--text-dim); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .mission-goal { margin-top: 3px; font-size: 14px; line-height: 1.5; color: var(--text-dim); font-family: inherit; }
   .mission-goal b { color: var(--text); font-weight: 650; }
   .lab-mission.clamped .mission-goal { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .mission-more { display: none; margin-top: 2px; padding: 2px 0; border: 0; background: none; color: var(--accent); font-size: 13px; font-weight: 700; cursor: pointer; }
@@ -148,44 +149,44 @@
 
   /* ---- stage ---- */
   .lab-stage {
-    position: relative; border-radius: 22px; overflow: hidden; background: var(--bg2);
+    position: relative; border-radius: 14px; overflow: hidden; background: var(--bg2);
     box-shadow: 0 0 0 1px var(--card-border), 0 24px 48px -30px rgba(0, 0, 0, 0.8);
   }
   .lab-stage canvas { display: block; width: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   .lab-hud { position: absolute; top: 10px; left: 10px; right: 56px; display: flex; gap: 5px; flex-wrap: wrap; pointer-events: none; }
   .hud-chip {
-    background: rgba(8, 9, 30, 0.58); color: #f2f2ff; border: 1px solid rgba(255, 255, 255, 0.09);
+    background: rgba(13, 20, 24, 0.58); color: #f4f9fd; border: 1px solid rgba(255, 255, 255, 0.09);
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     border-radius: 999px; padding: 4px 9px; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  [data-theme="light"] .hud-chip { background: rgba(255, 255, 255, 0.82); color: #1a1a3a; border-color: rgba(0, 0, 0, 0.06); }
-  .hud-chip.bad { color: #ff7a95; }
-  .hud-chip.good { color: #3ff0c8; }
-  [data-theme="light"] .hud-chip.bad { color: #d02040; }
-  [data-theme="light"] .hud-chip.good { color: #00936f; }
+  [data-theme="light"] .hud-chip { background: rgba(255, 255, 255, 0.82); color: #222b32; border-color: rgba(0, 0, 0, 0.06); }
+  .hud-chip.bad { color: #ec9b8d; }
+  .hud-chip.good { color: #5fa3d0; }
+  [data-theme="light"] .hud-chip.bad { color: #ce3c22; }
+  [data-theme="light"] .hud-chip.good { color: #215272; }
   .stage-btns { position: absolute; top: 8px; right: 8px; display: flex; flex-direction: column; gap: 6px; }
   .stage-btn {
-    width: 38px; height: 38px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer;
-    background: rgba(8, 9, 30, 0.58); color: #fff; display: grid; place-items: center;
+    width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer;
+    background: rgba(13, 20, 24, 0.58); color: #fff; display: grid; place-items: center;
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   }
-  [data-theme="light"] .stage-btn { background: rgba(255, 255, 255, 0.85); color: #1a1a3a; border-color: rgba(0, 0, 0, 0.08); }
+  [data-theme="light"] .stage-btn { background: rgba(255, 255, 255, 0.85); color: #222b32; border-color: rgba(0, 0, 0, 0.08); }
   .stage-btn svg { width: 18px; height: 18px; }
   .stage-btn[hidden] { display: none; }
   .lab-banner {
     position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 8px); pointer-events: none;
-    background: rgba(8, 9, 30, 0.8); color: #fff; padding: 8px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+    background: rgba(13, 20, 24, 0.8); color: #fff; padding: 8px 15px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     opacity: 0; transition: opacity 0.2s, transform 0.2s; max-width: calc(100% - 24px); text-align: center; line-height: 1.3;
   }
   .lab-banner.show { opacity: 1; transform: translate(-50%, 0); }
-  .lab-banner.bad { background: rgba(200, 30, 70, 0.92); }
-  .lab-banner.good { background: rgba(0, 150, 115, 0.94); }
+  .lab-banner.bad { background: rgba(198, 57, 32, 0.92); }
+  .lab-banner.good { background: rgba(34, 83, 116, 0.94); }
 
   /* ---- sliders panel (catapult) ---- */
   .lab-extra:empty { display: none; }
   .lab-extra { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .lab-slider { display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 9px 12px 8px; }
+  .lab-slider { display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; padding: 9px 12px 8px; }
   .lab-slider .sl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--text-dim); }
   .lab-slider .sl-top span:last-child { color: var(--text); font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .lab-slider .sl-top span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -201,7 +202,7 @@
     position: sticky; bottom: 0; z-index: 20; margin-top: 10px;
     padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
     background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
-    border: 1px solid var(--card-border); border-radius: 22px;
+    border: 1px solid var(--card-border); border-radius: 14px;
     display: flex; flex-direction: column; gap: 8px;
     box-shadow: 0 -10px 30px -18px rgba(0, 0, 0, 0.6);
   }
@@ -209,13 +210,13 @@
   .dock-tools::-webkit-scrollbar, .dock-strip::-webkit-scrollbar { display: none; }
   .dock-tools:empty, .dock-strip:empty { display: none; }
   .tool {
-    flex: 0 0 auto; min-width: 66px; padding: 8px 9px 6px; border-radius: 15px; cursor: pointer;
+    flex: 0 0 auto; min-width: 66px; padding: 8px 9px 6px; border-radius: 10px; cursor: pointer;
     border: 1.5px solid transparent; background: var(--tile); color: var(--text);
     display: flex; flex-direction: column; align-items: center; gap: 3px; scroll-snap-align: start;
     font-size: 12px; font-weight: 700; line-height: 1.1; transition: transform 0.1s, background var(--transition), border-color var(--transition);
   }
   .tool svg { width: 24px; height: 24px; }
-  .tool .price { font-size: 10.5px; font-weight: 650; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+  .tool .price { font-size: 11px; font-weight: 650; color: var(--text-dim); font-variant-numeric: tabular-nums; }
   .tool:active { transform: scale(0.95); }
   .tool.active { border-color: var(--accent); background: var(--tile-on); }
   .tool.active svg { color: var(--accent); }
@@ -229,7 +230,7 @@
   .dock-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .dock-primary { margin-left: auto; }
   .act {
-    width: 46px; height: 46px; border-radius: 15px; border: 0; cursor: pointer;
+    width: 46px; height: 46px; border-radius: 10px; border: 0; cursor: pointer;
     background: var(--tile); color: var(--text); display: grid; place-items: center; transition: transform 0.1s;
   }
   .act svg { width: 21px; height: 21px; }
@@ -238,34 +239,33 @@
   .act.on { background: var(--tile-on); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
   .act.wide { width: auto; padding: 0 12px; display: flex; gap: 6px; font-size: 13px; font-weight: 800; }
   .go-btn {
-    height: 50px; min-width: 120px; padding: 0 22px; border-radius: 17px; border: 0; cursor: pointer;
+    height: 50px; min-width: 120px; padding: 0 22px; border-radius: 14px; border: 0; cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 8px;
-    font-size: 17px; font-weight: 800; color: #032019;
-    background: linear-gradient(180deg, #4bf7d2, #00d6aa);
-    box-shadow: 0 10px 22px -10px rgba(0, 230, 184, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    font-size: 17px; font-weight: 800; color: var(--on-accent);
+    background: var(--accent);
     transition: transform 0.1s, filter 0.15s;
   }
   .go-btn svg { width: 20px; height: 20px; }
   .go-btn:active { transform: scale(0.96); }
-  .go-btn.stop { color: #fff; background: linear-gradient(180deg, #ff86ab, #f04b82); box-shadow: 0 10px 22px -10px rgba(255, 94, 148, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+  .go-btn.stop { color: #fff; background: #b83f2b; }
 
-  .lab-lesson { margin-top: 12px; background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 11px 14px; font-size: 14px; line-height: 1.6; }
+  .lab-lesson { margin-top: 12px; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 11px 14px; font-size: 14px; line-height: 1.6; }
   .lab-lesson summary { cursor: pointer; font-weight: 800; color: var(--text); list-style: none; display: flex; align-items: center; gap: 8px; }
   .lab-lesson summary::-webkit-details-marker { display: none; }
   .lab-lesson summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--text-dim); border-bottom: 2px solid var(--text-dim); transform: rotate(45deg); transition: transform 0.2s; }
   .lab-lesson[open] summary::after { transform: rotate(-135deg); }
-  .lab-lesson div { margin-top: 8px; color: var(--text-dim); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .lab-lesson div { margin-top: 8px; color: var(--text-dim); font-family: inherit; }
   .lab-lesson div b { color: var(--text); }
 
   /* ---- result modal ---- */
-  #resultModal .modal { font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif; border-radius: 26px; }
+  #resultModal .modal { font-family: inherit; border-radius: 14px; }
   .result-stars { display: flex; justify-content: center; gap: 6px; margin: 6px 0 10px; }
-  .result-stars span { font-size: 42px; line-height: 1; color: #ffb347; text-shadow: 0 4px 18px rgba(255, 179, 71, 0.45); animation: starPop 0.45s cubic-bezier(.2, 1.6, .4, 1) backwards; }
+  .result-stars span { font-size: 42px; line-height: 1; color: var(--brand); text-shadow: 0 0 0 color-mix(in srgb, var(--brand) 45%, transparent); animation: starPop 0.45s cubic-bezier(.2, 1.6, .4, 1) backwards; }
   .result-stars span:nth-child(2) { animation-delay: 0.12s; }
   .result-stars span:nth-child(3) { animation-delay: 0.24s; }
   .result-stars span.off { color: var(--card-border); text-shadow: none; }
   @keyframes starPop { from { transform: scale(0.2) rotate(-30deg); opacity: 0; } }
-  .result-lines { text-align: left; background: var(--cell-bg); border-radius: 16px; padding: 10px 14px; margin: 0 0 16px; font-size: 13.5px; line-height: 1.75; }
+  .result-lines { text-align: left; background: var(--cell-bg); border-radius: 10px; padding: 10px 14px; margin: 0 0 16px; font-size: 13.5px; line-height: 1.75; }
   .result-lines div { display: flex; justify-content: space-between; gap: 10px; }
   .result-lines div span:first-child { color: var(--text-dim); }
   .result-lines div span:last-child { font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -276,7 +276,7 @@
     position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px);
     background: var(--glass); color: var(--text); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border: 1px solid var(--card-border); box-shadow: var(--shadow); padding: 10px 16px; border-radius: 14px;
-    font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: 13.5px; font-weight: 700;
+    font-family: inherit; font-size: 13.5px; font-weight: 700;
     opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 150; max-width: 88vw; text-align: center;
   }
   .lab-toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -292,7 +292,7 @@
   }
   @media (max-width: 440px) {
     .lab-tabs { gap: 0; padding: 3px; }
-    .lab-tab { flex-basis: 52px; padding: 7px 2px 6px; font-size: 10.5px; letter-spacing: -0.01em; }
+    .lab-tab { flex-basis: 52px; padding: 7px 2px 6px; font-size: 11px; letter-spacing: -0.01em; }
     .lab-tab svg { width: 22px; height: 22px; }
     .lab-tab .tab-stars { top: 3px; right: 3px; }
   }
@@ -310,7 +310,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -324,7 +330,7 @@
       <div class="header-btns">
         <a href="engineering-lab-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
         <button class="icon-btn" id="fullBtn" title="Full screen" aria-label="Full screen"></button>
-        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
       </div>
     </header>
     <p class="page-subtitle">Six engineering puzzle labs: build bridges, wire circuits, mesh gears, design coasters, stage rockets and tune catapults with real physics.</p>
@@ -368,7 +374,7 @@
   <section class="page-about" aria-label="About Engineering Lab">
     <h2>How to Play Engineering Lab</h2>
     <p>Engineering Lab is six puzzle games in one page. Pick a lab from the tabs, choose a level, read the objective and build a design that meets it. Every level is graded with up to three stars, usually for coming in under budget, so a design that merely works is only the start.</p>
-    <p><strong>Bridges:</strong> drag between joints to place road, wood, steel and cable members, then test the bridge with a truck. Members glow from green to red as forces build, and snap when they pass their strength. <strong>Circuits:</strong> place wires and resistors on a breadboard grid so every LED gets a safe current without short-circuiting the battery. <strong>Gears:</strong> mesh gears of different sizes, stack them on shared axles and hit the target speed and direction at every output shaft. <strong>Coasters:</strong> shape a track from the station to the brakes, keeping riders between the g-force limits. <strong>Rockets:</strong> stack capsules, tanks, engines, fins and decouplers into stages and reach the target altitude. <strong>Catapult:</strong> tune arm length, counterweight and release angle to land a stone on the target, wind and walls included.</p>
+    <p><strong>Bridges:</strong> drag between joints to place road, wood, steel and cable members, then test the bridge with a truck. Members shift from blue to red as forces build, and snap when they pass their strength. <strong>Circuits:</strong> place wires and resistors on a breadboard grid so every LED gets a safe current without short-circuiting the battery. <strong>Gears:</strong> mesh gears of different sizes, stack them on shared axles and hit the target speed and direction at every output shaft. <strong>Coasters:</strong> shape a track from the station to the brakes, keeping riders between the g-force limits. <strong>Rockets:</strong> stack capsules, tanks, engines, fins and decouplers into stages and reach the target altitude. <strong>Catapult:</strong> tune arm length, counterweight and release angle to land a stone on the target, wind and walls included.</p>
     <h2>Features</h2>
     <p>Real simplified physics in every lab: axial forces in truss members, Ohm's and Kirchhoff's laws, gear ratios, energy conservation and g-forces, the Tsiolkovsky rocket equation with drag, and ballistic flight with air resistance. Thirty-six levels, star ratings, automatic saving of every design, dark and light themes, and touch, mouse and keyboard-friendly controls. Everything runs in your browser and keeps working offline once the page is loaded.</p>
   </section>
@@ -821,12 +827,12 @@ const Lab = (() => {
     // soft text label in a pill
     pill(ctx, text, x, y, opt = {}) {
       ctx.save();
-      ctx.font = opt.font || '700 11px ui-rounded, system-ui, sans-serif';
+      ctx.font = opt.font || '700 11px Archivo, system-ui, sans-serif';
       const w = ctx.measureText(text).width + 14, h = opt.h || 20, cw = ctx.canvas.clientWidth || 9999;
       x = Math.max(w / 2 + 4, Math.min(cw - w / 2 - 4, x)); // keep labels inside the canvas
-      ctx.fillStyle = opt.bg || (C.light ? 'rgba(255,255,255,0.88)' : 'rgba(8,9,30,0.72)');
+      ctx.fillStyle = opt.bg || (C.light ? 'rgba(255,255,255,0.88)' : 'rgba(13,20,24,0.72)');
       draw.rr(ctx, x - w / 2, y - h / 2, w, h, h / 2); ctx.fill();
-      ctx.fillStyle = opt.color || (C.light ? '#1a1a3a' : '#f2f2ff');
+      ctx.fillStyle = opt.color || (C.light ? '#222b32' : '#f4f9fd');
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(text, x, y + 0.5);
       ctx.restore();
@@ -863,15 +869,15 @@ Lab.register((() => {
   const G = 9.81;
   const WATER = -8;
   const MAT = {
-    road:  { name: 'Road',  cost: 200, max: 4,  mass: 50,  EA: 2.5e7, strength: 60e3,  buckle: 3,   width: 0.34, color: '#4a4a5c' },
+    road:  { name: 'Road',  cost: 200, max: 4,  mass: 50,  EA: 2.5e7, strength: 60e3,  buckle: 3,   width: 0.34, color: '#4e5458' },
     wood:  { name: 'Wood',  cost: 90,  max: 4,  mass: 15,  EA: 1.2e7, strength: 34e3,  buckle: 2.5, width: 0.18, color: '#b07a45' },
     steel: { name: 'Steel', cost: 260, max: 6,  mass: 40,  EA: 4e7, strength: 115e3, buckle: 4,   width: 0.2,  color: '#7f9cc0' },
-    cable: { name: 'Cable', cost: 140, max: 16, mass: 6,   EA: 3e7, strength: 120e3, buckle: 0,   width: 0.07, color: '#d8d8e8', tensionOnly: true }
+    cable: { name: 'Cable', cost: 140, max: 16, mass: 6,   EA: 3e7, strength: 120e3, buckle: 0,   width: 0.07, color: '#dae1e6', tensionOnly: true }
   };
   const TRUCKS = {
-    car:    { name: 'Compact car', mass: 1200, len: 3.6, h: 1.3, color: '#ff5e94' },
-    pickup: { name: 'Pickup',      mass: 1800, len: 4.6, h: 1.6, color: '#ffb347' },
-    van:    { name: 'Delivery van', mass: 3000, len: 5.0, h: 2.1, color: '#4ecdc4' },
+    car:    { name: 'Compact car', mass: 1200, len: 3.6, h: 1.3, color: '#d9553f' },
+    pickup: { name: 'Pickup',      mass: 1800, len: 4.6, h: 1.6, color: '#f2bd3d' },
+    van:    { name: 'Delivery van', mass: 3000, len: 5.0, h: 2.1, color: '#4f9acc' },
     dump:   { name: 'Dump truck',  mass: 6000, len: 5.8, h: 2.4, color: '#f7d046' }
   };
   const LEVELS = [
@@ -896,7 +902,7 @@ Lab.register((() => {
   ];
 
   const M = {
-    id: 'bridges', name: 'Bridges', icon: '🌉', aspect: 0.6, phoneAspect: 0.92, levels: LEVELS,
+    id: 'bridges', name: 'Bridges', aspect: 0.6, phoneAspect: 0.92, levels: LEVELS,
     lesson: `A bridge carries load by turning it into <b>tension</b> (pulling) and <b>compression</b> (pushing) in its members.
       Triangles are the key shape: a triangle cannot change shape without changing the length of a side, while a square simply folds.
       Long members in compression <b>buckle</b> long before they crush, so their compression strength drops with length — keep struts short and let long members work in tension.
@@ -1235,7 +1241,10 @@ Lab.register((() => {
   // ---------- drawing ----------
   function stressColor(r) {
     r = Math.min(1, r);
-    return `hsl(${150 - 150 * r}, 90%, ${Lab.C.light ? 42 : 58}%)`;
+    // blue (slack) through yellow to red (about to fail)
+    const stops = Lab.C.light ? [[42, 108, 156], [214, 158, 28], [190, 48, 28]] : [[110, 178, 222], [242, 189, 61], [232, 78, 54]];
+    const t = Math.max(0, Math.min(1, r)) * 2, i = Math.min(1, Math.floor(t)), f = t - i;
+    return `rgb(${stops[i].map((v, k) => Math.round(v + (stops[i + 1][k] - v) * f)).join(',')})`;
   }
   M.draw = (ctx, W, H) => {
     const C = Lab.C, s = view.s, L = C.light;
@@ -1243,7 +1252,7 @@ Lab.register((() => {
     // sky
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (L) { sky.addColorStop(0, '#93c2fb'); sky.addColorStop(0.65, '#e3efff'); sky.addColorStop(1, '#fff1df'); }
-    else { sky.addColorStop(0, '#090a24'); sky.addColorStop(0.6, '#1b1745'); sky.addColorStop(1, '#3b2358'); }
+    else { sky.addColorStop(0, '#10171d'); sky.addColorStop(0.6, '#22303a'); sky.addColorStop(1, '#303f4b'); }
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     if (!L) {
       ctx.fillStyle = '#fff';
@@ -1255,11 +1264,11 @@ Lab.register((() => {
       ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
     }
     const [, wy] = toS(0, WATER), [, gy] = toS(0, 0);
-    Lab.draw.hills(ctx, W, gy - 14, 24, 1.3, L ? '#bcd0ec' : '#231f4c', -view.ox * 0.12);
-    Lab.draw.hills(ctx, W, gy + 6, 16, 4.2, L ? '#a3bedf' : '#2c2759', -view.ox * 0.25);
+    Lab.draw.hills(ctx, W, gy - 14, 24, 1.3, L ? '#bcd0ec' : '#2a3741', -view.ox * 0.12);
+    Lab.draw.hills(ctx, W, gy + 6, 16, 4.2, L ? '#a3bedf' : '#34424c', -view.ox * 0.25);
     // water
     const wg = ctx.createLinearGradient(0, wy, 0, H);
-    wg.addColorStop(0, L ? '#5aa6df' : '#1d4c8c'); wg.addColorStop(1, L ? '#2a6aa8' : '#0b1838');
+    wg.addColorStop(0, L ? '#5aa6df' : '#1d4c8c'); wg.addColorStop(1, L ? '#2a6aa8' : '#16232d');
     ctx.fillStyle = wg; ctx.fillRect(0, wy, W, H - wy);
     ctx.strokeStyle = L ? 'rgba(255,255,255,0.8)' : 'rgba(140,210,255,0.5)'; ctx.lineWidth = 2;
     ctx.beginPath(); for (let x = 0; x <= W; x += 6) { const yy = wy + Math.sin(x * 0.045 + time * 2) * 1.5; x ? ctx.lineTo(x, yy) : ctx.moveTo(x, yy); } ctx.stroke();
@@ -1268,7 +1277,7 @@ Lab.register((() => {
     // cliffs
     const [lx] = toS(0, 0), [rx] = toS(lv.gap, 0);
     const rockG = ctx.createLinearGradient(0, gy, 0, H);
-    rockG.addColorStop(0, L ? '#b89f80' : '#4d4166'); rockG.addColorStop(1, L ? '#7a644e' : '#221c38');
+    rockG.addColorStop(0, L ? '#b89f80' : '#4a555d'); rockG.addColorStop(1, L ? '#7a644e' : '#232b31');
     const cliff = (outer, face, dir) => {
       ctx.fillStyle = rockG; ctx.beginPath(); ctx.moveTo(outer, gy); ctx.lineTo(face, gy);
       for (let y = gy + 10; y <= H + 12; y += 12) ctx.lineTo(face + dir * (Math.sin(y * 0.19 + face) * 2.5 - 1), y);
@@ -1276,7 +1285,7 @@ Lab.register((() => {
       ctx.strokeStyle = 'rgba(0,0,0,0.13)'; ctx.lineWidth = 1;
       for (let k = 1; k < 8; k++) { const y = gy + k * 0.9 * s + 6; if (y > H) break; line(outer, y, face - dir * 4, y + Math.sin(k) * 2); }
       const grass = ctx.createLinearGradient(0, gy - 4, 0, gy + 5);
-      grass.addColorStop(0, L ? '#7ccc63' : '#3fae78'); grass.addColorStop(1, L ? '#4f9a41' : '#226a4c');
+      grass.addColorStop(0, L ? '#a9b47b' : '#3f82ae'); grass.addColorStop(1, L ? '#7c8655' : '#224d6a');
       ctx.fillStyle = grass; Lab.draw.rr(ctx, Math.min(outer, face) - 2, gy - 4, Math.abs(face - outer) + 4, 8, 4); ctx.fill();
     };
     cliff(-12, lx, -1); cliff(W + 12, rx, 1);
@@ -1284,14 +1293,14 @@ Lab.register((() => {
     lv.anchors.forEach(([x, y]) => {
       const [ax, ay] = toS(x, y);
       const conc = ctx.createLinearGradient(ax - 0.6 * s, 0, ax + 0.6 * s, 0);
-      conc.addColorStop(0, L ? '#8e8e9e' : '#4a4a66'); conc.addColorStop(0.5, L ? '#c4c4d2' : '#7a7a98'); conc.addColorStop(1, L ? '#85859a' : '#43435e');
+      conc.addColorStop(0, L ? '#90979c' : '#51595f'); conc.addColorStop(0.5, L ? '#c6ccd0' : '#7e8a93'); conc.addColorStop(1, L ? '#889097' : '#4a5157');
       ctx.fillStyle = conc;
       if (x > 0 && x < lv.gap) ctx.fillRect(ax - 0.55 * s, ay, 1.1 * s, H - ay);
       if (y > 0) { ctx.fillRect(ax - 0.4 * s, ay - 0.3 * s, 0.8 * s, gy - ay + 0.3 * s); ctx.fillRect(ax - 0.6 * s, ay - 0.5 * s, 1.2 * s, 0.35 * s); }
     });
     // drafting grid and gap dimension
     if (!sim) {
-      ctx.fillStyle = L ? 'rgba(40,40,110,0.22)' : 'rgba(190,190,255,0.2)';
+      ctx.fillStyle = L ? 'rgba(57,77,93,0.22)' : 'rgba(200,226,245,0.2)';
       const dot = Math.max(1.2, Math.min(2.4, s * 0.09));
       for (let x = Math.ceil(rect.x0); x <= rect.x1; x++) for (let y = Math.ceil(WATER + 1); y <= rect.y1; y++) {
         if (inRock(x, y)) continue;
@@ -1299,7 +1308,7 @@ Lab.register((() => {
         ctx.fillRect(gx - dot / 2, gy2 - dot / 2, dot, dot);
       }
       const [, dy] = toS(0, rect.y1 - 1.2);
-      ctx.strokeStyle = L ? 'rgba(60,60,130,0.45)' : 'rgba(190,190,255,0.35)'; ctx.lineWidth = 1;
+      ctx.strokeStyle = L ? 'rgba(78,97,112,0.45)' : 'rgba(200,226,245,0.35)'; ctx.lineWidth = 1;
       line(lx, dy, rx, dy); line(lx, dy - 5, lx, dy + 5); line(rx, dy - 5, rx, dy + 5);
       Lab.draw.pill(ctx, `${lv.gap} m span`, (lx + rx) / 2, dy, { h: 18 });
     }
@@ -1316,12 +1325,12 @@ Lab.register((() => {
         if (t !== 'cable') { ctx.strokeStyle = 'rgba(0,0,0,0.38)'; ctx.lineWidth = w + 2.5; line(x1, y1 + 1, x2, y2 + 1); }
         if (sim && m.ratio > 0.75) { ctx.shadowColor = col; ctx.shadowBlur = 12; }
         if (t === 'road') {
-          ctx.strokeStyle = col || (L ? '#4a4a5d' : '#3b3b52'); ctx.lineWidth = w; line(x1, y1, x2, y2);
+          ctx.strokeStyle = col || (L ? '#4f5458' : '#41474c'); ctx.lineWidth = w; line(x1, y1, x2, y2);
           ctx.shadowBlur = 0;
           ctx.strokeStyle = sim ? 'rgba(0,0,0,0.3)' : '#ffd25a'; ctx.lineWidth = Math.max(1, w * 0.13);
           ctx.setLineDash([w * 0.9, w * 0.9]); line(x1, y1, x2, y2); ctx.setLineDash([]);
         } else if (t === 'cable') {
-          ctx.strokeStyle = col || (L ? '#3a3a4c' : '#e2e5f7'); ctx.lineWidth = w; line(x1, y1, x2, y2);
+          ctx.strokeStyle = col || (L ? '#3e4448' : '#e5edf4'); ctx.lineWidth = w; line(x1, y1, x2, y2);
         } else {
           ctx.strokeStyle = col || (t === 'wood' ? '#b0743c' : '#6a8bb6'); ctx.lineWidth = w; line(x1, y1, x2, y2);
           ctx.shadowBlur = 0;
@@ -1336,12 +1345,12 @@ Lab.register((() => {
       const [x, y] = toS(n.x, n.y);
       if (n.fixed) {
         const g = ctx.createLinearGradient(0, y - 7, 0, y + 7);
-        g.addColorStop(0, L ? '#d6d6e2' : '#a6a6c4'); g.addColorStop(1, L ? '#8a8a9e' : '#5a5a78');
+        g.addColorStop(0, L ? '#d8dde0' : '#abb6c0'); g.addColorStop(1, L ? '#8d959b' : '#626a70');
         ctx.fillStyle = g; Lab.draw.rr(ctx, x - 7, y - 6, 14, 12, 3); ctx.fill();
-        ctx.fillStyle = L ? '#3a3a50' : '#1a1a30'; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill();
+        ctx.fillStyle = L ? '#40464a' : '#1f262a'; ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill();
       } else {
         const r = Math.max(2.8, Math.min(6, 0.15 * s));
-        ctx.fillStyle = L ? '#f4f4fb' : '#d9dcf0'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+        ctx.fillStyle = L ? '#f5f8fa' : '#dce6ed'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
         ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
         ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.arc(x, y, r * 0.35, 0, 7); ctx.fill();
       }
@@ -1357,10 +1366,10 @@ Lab.register((() => {
       if (src && to && MAT[tool]) {
         const Lm = Math.hypot(to.x - src.x, to.y - src.y), ok = Lm <= MAT[tool].max && to.valid && Lm >= 0.5;
         const [x1, y1] = toS(src.x, src.y), [x2, y2] = toS(to.x, to.y);
-        ctx.globalAlpha = 0.8; ctx.strokeStyle = ok ? (tool === 'road' ? '#55556e' : tool === 'wood' ? '#c08850' : tool === 'steel' ? '#86a4c8' : '#e2e5f7') : '#ff3355';
+        ctx.globalAlpha = 0.8; ctx.strokeStyle = ok ? (tool === 'road' ? '#5b6268' : tool === 'wood' ? '#c08850' : tool === 'steel' ? '#86a4c8' : '#e5edf4') : '#e26650';
         ctx.lineWidth = Math.max(3, MAT[tool].width * s); ctx.setLineDash([8, 6]); line(x1, y1, x2, y2); ctx.setLineDash([]); ctx.globalAlpha = 1;
-        ring(to, ok ? C.accent3 : '#ff3355');
-        if (Lm >= 0.5) Lab.draw.pill(ctx, ok ? `${Lm.toFixed(1)} m  ${Lab.money(Lm * MAT[tool].cost)}` : (to.valid ? `Too long, max ${MAT[tool].max} m` : 'Can’t build there'), (x1 + x2) / 2, Math.min(y1, y2) - 18, { color: ok ? undefined : '#ff6b85' });
+        ring(to, ok ? C.accent3 : '#e26650');
+        if (Lm >= 0.5) Lab.draw.pill(ctx, ok ? `${Lm.toFixed(1)} m  ${Lab.money(Lm * MAT[tool].cost)}` : (to.valid ? `Too long, max ${MAT[tool].max} m` : 'Can’t build there'), (x1 + x2) / 2, Math.min(y1, y2) - 18, { color: ok ? undefined : '#ea9080' });
       }
     }
     // truck
@@ -1370,7 +1379,7 @@ Lab.register((() => {
     ctx.globalAlpha = 1;
     // finish flag
     const [fx, fy] = toS(lv.gap + 2.5, 0), ph = 1.9 * s, wave = Math.sin(time * 4) * 0.12 * s;
-    ctx.strokeStyle = L ? '#3a3a50' : '#e6e6f6'; ctx.lineWidth = 2; line(fx, fy, fx, fy - ph);
+    ctx.strokeStyle = L ? '#40464a' : '#e8eff4'; ctx.lineWidth = 2; line(fx, fy, fx, fy - ph);
     ctx.fillStyle = C.accent3; ctx.beginPath(); ctx.moveTo(fx, fy - ph); ctx.quadraticCurveTo(fx + 0.5 * s, fy - ph - wave, fx + 1 * s, fy - ph + 0.3 * s + wave); ctx.lineTo(fx, fy - ph + 0.6 * s); ctx.closePath(); ctx.fill();
   };
 
@@ -1387,9 +1396,9 @@ Lab.register((() => {
     ctx.fillStyle = 'rgba(175,220,255,0.92)'; rr(ctx, L / 2 - L * 0.31, cy + Hh * 0.1, L * 0.24, Hh * 0.34, 0.1); ctx.fill();
     ctx.fillStyle = '#fff3b0'; rr(ctx, L / 2 - 0.12, -wr - Hh * 0.38, 0.12, 0.18, 0.04); ctx.fill();
     for (const ax of [-1.2, 1.2]) {
-      ctx.fillStyle = '#121220'; ctx.beginPath(); ctx.arc(ax, -wr, wr, 0, 7); ctx.fill();
-      ctx.fillStyle = '#b8bacb'; ctx.beginPath(); ctx.arc(ax, -wr, wr * 0.45, 0, 7); ctx.fill();
-      ctx.fillStyle = '#55576a'; ctx.beginPath(); ctx.arc(ax, -wr, wr * 0.15, 0, 7); ctx.fill();
+      ctx.fillStyle = '#15191c'; ctx.beginPath(); ctx.arc(ax, -wr, wr, 0, 7); ctx.fill();
+      ctx.fillStyle = '#bbc2c8'; ctx.beginPath(); ctx.arc(ax, -wr, wr * 0.45, 0, 7); ctx.fill();
+      ctx.fillStyle = '#5a6065'; ctx.beginPath(); ctx.arc(ax, -wr, wr * 0.15, 0, 7); ctx.fill();
     }
     ctx.restore();
   }
@@ -1471,7 +1480,7 @@ Lab.register((() => {
   ];
 
   const M = {
-    id: 'circuits', name: 'Circuits', icon: '⚡', aspect: 0.68, phoneAspect: 1.3, minH: 280, maxH: 520, levels: LEVELS,
+    id: 'circuits', name: 'Circuits', aspect: 0.68, phoneAspect: 1.3, minH: 280, maxH: 520, levels: LEVELS,
     lesson: `<b>Ohm's law</b> links voltage, current and resistance: <b>I = V / R</b>. An LED drops a fixed forward voltage (about 1.8 V for red, 3 V for blue) and passes whatever current the rest of the circuit allows, so it always needs a resistor to limit current.
       In <b>series</b>, parts share one current and their voltages add up. In <b>parallel</b>, parts share the same voltage and their currents add up.
       <b>Kirchhoff's laws</b> — current in equals current out at every junction, and voltages around any loop sum to zero — are exactly what the simulator solves for every node on the board. A wire straight across a battery is a short circuit: tiny resistance, huge current.`
@@ -1601,7 +1610,7 @@ Lab.register((() => {
   function recompute(fromEdit) {
     result = solve();
     updateHud();
-    if (result.short) M.ui.banner('⚡ Short circuit! Too much current through the battery', 'bad', 2500);
+    if (result.short) M.ui.banner('Short circuit! Too much current through the battery', 'bad', 2500);
     clearTimeout(solvedTimer);
     if (result.solved && fromEdit && !wasSolved) {
       solvedTimer = setTimeout(() => {
@@ -1691,14 +1700,14 @@ Lab.register((() => {
   M.draw = (ctx, W, H) => {
     const C = Lab.C, sp = geo.sp, L = C.light;
     const bgG = ctx.createLinearGradient(0, 0, 0, H);
-    bgG.addColorStop(0, L ? '#eef0f7' : '#0f1030'); bgG.addColorStop(1, L ? '#e2e5f0' : '#16133a');
+    bgG.addColorStop(0, L ? '#eff3f6' : '#172128'); bgG.addColorStop(1, L ? '#e4eaee' : '#1d2830');
     ctx.fillStyle = bgG; ctx.fillRect(0, 0, W, H);
     // breadboard body
     const [bx0, by0] = nodePos(0), [bx1, by1] = nodePos(NN - 1);
     const x0 = Math.min(bx0, bx1) - sp * 0.45, y0 = Math.min(by0, by1) - sp * 0.45, bw = Math.abs(bx1 - bx0) + sp * 0.9, bh = Math.abs(by1 - by0) + sp * 0.9;
     ctx.fillStyle = 'rgba(0,0,0,0.28)'; rr(ctx, x0 + 2, y0 + 6, bw, bh, 16); ctx.fill();
     const board = ctx.createLinearGradient(0, y0, 0, y0 + bh);
-    board.addColorStop(0, L ? '#fbfaf5' : '#24245a'); board.addColorStop(1, L ? '#ebe7da' : '#1b1b48');
+    board.addColorStop(0, L ? '#fbfaf5' : '#31414d'); board.addColorStop(1, L ? '#ebe7da' : '#26333d');
     ctx.fillStyle = board; rr(ctx, x0, y0, bw, bh, 16); ctx.fill();
     ctx.strokeStyle = L ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.07)'; ctx.lineWidth = 1; ctx.stroke();
     // empty slots: a row of small holes along each edge
@@ -1723,8 +1732,8 @@ Lab.register((() => {
     // solder pads
     for (let i = 0; i < NN; i++) {
       const [px, py] = nodePos(i), pr = Math.max(3.5, sp * 0.085);
-      ctx.fillStyle = L ? '#c9c0a8' : '#3a3a78'; ctx.beginPath(); ctx.arc(px, py, pr, 0, 7); ctx.fill();
-      ctx.fillStyle = L ? '#9a917a' : '#121236'; ctx.beginPath(); ctx.arc(px, py, pr * 0.45, 0, 7); ctx.fill();
+      ctx.fillStyle = L ? '#c9c0a8' : '#4a5b68'; ctx.beginPath(); ctx.arc(px, py, pr, 0, 7); ctx.fill();
+      ctx.fillStyle = L ? '#9a917a' : '#1b252d'; ctx.beginPath(); ctx.arc(px, py, pr * 0.45, 0, 7); ctx.fill();
     }
     for (const x of result.list) drawComp(ctx, x);
     // current dots
@@ -1733,7 +1742,7 @@ Lab.register((() => {
       if (ia < 2e-4 || x.c.kind === 'bat') continue;
       const [x1, y1] = nodePos(x.a), [x2, y2] = nodePos(x.b);
       const ph = phase[x.key] || 0;
-      ctx.fillStyle = result.short ? '#fff7b0' : (L ? 'rgba(20,20,60,0.85)' : '#ffffff');
+      ctx.fillStyle = result.short ? '#fff7b0' : (L ? 'rgba(30,41,50,0.85)' : '#ffffff');
       if (!L) { ctx.shadowColor = 'rgba(255,255,255,0.8)'; ctx.shadowBlur = 6; }
       for (let k = 0; k < 2; k++) {
         let t = (ph + k / 2) % 1; if (t < 0) t += 1;
@@ -1749,9 +1758,9 @@ Lab.register((() => {
       const txt = t.state === 'short' ? 'Short!' : t.state === 'off' ? 'Off' : t.state === 'reversed' ? 'Backwards' : `${t.ma.toFixed(t.ma < 100 ? 1 : 0)} mA${t.state === 'good' ? ' ✓' : t.state === 'over' ? ' too high' : ' too low'}`;
       const good = t.state === 'good';
       Lab.draw.pill(ctx, txt, mx, my, {
-        font: `800 ${Math.max(10, Math.min(12.5, sp * 0.2))}px ui-rounded, system-ui, sans-serif`,
-        bg: good ? (L ? '#d3f7ec' : 'rgba(0,120,95,0.85)') : t.state === 'off' || t.state === 'dim' || t.state === 'reversed' ? undefined : (L ? '#ffe0e6' : 'rgba(170,20,60,0.88)'),
-        color: good ? (L ? '#00775a' : '#eafff9') : t.state === 'off' || t.state === 'dim' || t.state === 'reversed' ? undefined : (L ? '#b0103a' : '#fff')
+        font: `800 ${Math.max(10, Math.min(12.5, sp * 0.2))}px Archivo, system-ui, sans-serif`,
+        bg: good ? (L ? '#d7e8f3' : 'rgba(27,67,93,0.85)') : t.state === 'off' || t.state === 'dim' || t.state === 'reversed' ? undefined : (L ? '#fbe8e4' : 'rgba(163,47,27,0.88)'),
+        color: good ? (L ? '#1b425c' : '#eff6fa') : t.state === 'off' || t.state === 'dim' || t.state === 'reversed' ? undefined : (L ? '#a5301b' : '#fff')
       });
     }
     if (result.short) {
@@ -1792,7 +1801,7 @@ Lab.register((() => {
       bandColors(c.r).forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(Ln * 0.33 + i * bw * 0.17, -bh / 2 + 1, Math.max(2.5, bw * 0.08), bh - 2); });
       ctx.fillStyle = '#d4af37'; ctx.fillRect(Ln * 0.66, -bh / 2 + 1, Math.max(2, bw * 0.06), bh - 2);
       ctx.restore(); ctx.save();
-      Lab.draw.pill(ctx, fmtR(c.r), (x1 + x2) / 2 + (horiz ? 0 : -sp * 0.42), (y1 + y2) / 2 + (horiz ? sp * 0.36 : 0), { font: `700 ${Math.max(9.5, Math.min(12, sp * 0.19))}px ui-rounded, system-ui, sans-serif`, h: 18 });
+      Lab.draw.pill(ctx, fmtR(c.r), (x1 + x2) / 2 + (horiz ? 0 : -sp * 0.42), (y1 + y2) / 2 + (horiz ? sp * 0.36 : 0), { font: `700 ${Math.max(9.5, Math.min(12, sp * 0.19))}px Archivo, system-ui, sans-serif`, h: 18 });
       ctx.restore(); return;
     } else if (c.kind === 'bat') {
       // a cylindrical cell lying along the slot, + end in red
@@ -1800,20 +1809,20 @@ Lab.register((() => {
       lead(0, Ln * 0.16, va); lead(Ln * 0.84, Ln, vb);
       const bw = Ln * 0.68, bh = Math.max(16, sp * 0.36), bx = Ln * 0.16;
       ctx.fillStyle = 'rgba(0,0,0,0.3)'; rr(ctx, bx, -bh / 2 + 3, bw, bh, bh * 0.3); ctx.fill();
-      const g = ctx.createLinearGradient(0, -bh / 2, 0, bh / 2); g.addColorStop(0, '#5b5b70'); g.addColorStop(0.35, '#2e2e3e'); g.addColorStop(1, '#16161f');
+      const g = ctx.createLinearGradient(0, -bh / 2, 0, bh / 2); g.addColorStop(0, '#60666b'); g.addColorStop(0.35, '#32373a'); g.addColorStop(1, '#181b1d');
       ctx.fillStyle = g; rr(ctx, bx, -bh / 2, bw, bh, bh * 0.3); ctx.fill();
       const capW = bw * 0.24, capX = plusAtA ? bx : bx + bw - capW;
-      const cg = ctx.createLinearGradient(0, -bh / 2, 0, bh / 2); cg.addColorStop(0, '#ff8aa6'); cg.addColorStop(1, '#d62a5c');
+      const cg = ctx.createLinearGradient(0, -bh / 2, 0, bh / 2); cg.addColorStop(0, '#efa79a'); cg.addColorStop(1, '#d6442a');
       ctx.fillStyle = cg; rr(ctx, capX, -bh / 2, capW, bh, bh * 0.3); ctx.fill();
-      ctx.fillStyle = '#c8c8d4'; ctx.fillRect(plusAtA ? bx - 3 : bx + bw, -bh * 0.18, 3, bh * 0.36);
+      ctx.fillStyle = '#cacfd2'; ctx.fillRect(plusAtA ? bx - 3 : bx + bw, -bh * 0.18, 3, bh * 0.36);
       ctx.restore(); ctx.save();
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       ctx.translate(mx, my);
-      ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.max(10, Math.min(13, sp * 0.21))}px ui-rounded, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.max(10, Math.min(13, sp * 0.21))}px Archivo, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(c.v + 'V', 0, 1);
       const [px, py] = nodePos(x.p);
       ctx.restore(); ctx.save();
-      ctx.fillStyle = L ? '#d02050' : '#ff6b8f'; ctx.font = `900 ${Math.max(12, sp * 0.24)}px ui-rounded, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = L ? '#ce3c22' : '#ea9080'; ctx.font = `900 ${Math.max(12, sp * 0.24)}px Archivo, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('+', px + (horiz ? 0 : -sp * 0.3), py + (horiz ? -sp * 0.3 : 0));
       ctx.restore(); return;
     } else if (c.kind === 'led') {
@@ -1830,7 +1839,7 @@ Lab.register((() => {
       const dg = ctx.createRadialGradient(Ln / 2 - R * 0.35, -R * 0.35, R * 0.1, Ln / 2, 0, R);
       dg.addColorStop(0, glow > 0.05 ? '#ffffff' : hexA(info.col, 0.7)); dg.addColorStop(0.45, hexA(info.col, glow > 0.05 ? 1 : 0.55)); dg.addColorStop(1, hexA(info.col, glow > 0.05 ? 0.85 : 0.35));
       ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(Ln / 2, 0, R, 0, 7); ctx.fill();
-      ctx.strokeStyle = t && t.state === 'over' ? '#ff2040' : 'rgba(255,255,255,0.55)'; ctx.lineWidth = t && t.state === 'over' ? 2.5 : 1.2; ctx.stroke();
+      ctx.strokeStyle = t && t.state === 'over' ? '#e0573f' : 'rgba(255,255,255,0.55)'; ctx.lineWidth = t && t.state === 'over' ? 2.5 : 1.2; ctx.stroke();
       // polarity arrow (anode → cathode)
       const s = R * 0.42;
       ctx.fillStyle = 'rgba(0,0,0,0.55)';
@@ -1846,9 +1855,9 @@ Lab.register((() => {
         ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(Ln / 2, 0, sp * 0.9, 0, 7); ctx.fill();
       }
       const bg = ctx.createRadialGradient(Ln / 2 - R * 0.3, -R * 0.3, 1, Ln / 2, 0, R);
-      bg.addColorStop(0, glow > 0.1 ? '#fffbe6' : 'rgba(255,255,255,0.75)'); bg.addColorStop(1, glow > 0.1 ? `rgba(255,214,110,${0.6 + glow * 0.4})` : (L ? 'rgba(200,210,230,0.7)' : 'rgba(120,130,180,0.5)'));
+      bg.addColorStop(0, glow > 0.1 ? '#fffbe6' : 'rgba(255,255,255,0.75)'); bg.addColorStop(1, glow > 0.1 ? `rgba(255,214,110,${0.6 + glow * 0.4})` : (L ? 'rgba(200,210,230,0.7)' : 'rgba(129,153,171,0.5)'));
       ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(Ln / 2, 0, R, 0, 7); ctx.fill();
-      ctx.strokeStyle = t && t.state === 'over' ? '#ff2040' : 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1.3; ctx.stroke();
+      ctx.strokeStyle = t && t.state === 'over' ? '#e0573f' : 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1.3; ctx.stroke();
       ctx.strokeStyle = glow > 0.1 ? '#fff4c0' : '#8a7a5a'; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(Ln / 2 - R * 0.55, R * 0.25);
       for (let k = 0; k <= 6; k++) ctx.lineTo(Ln / 2 - R * 0.55 + k * R * 0.183, (k % 2 ? -R * 0.25 : R * 0.1));
@@ -1858,7 +1867,7 @@ Lab.register((() => {
   }
   function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
   function bandColors(r) {
-    const cols = ['#111', '#7a4a1a', '#e02020', '#ff8a00', '#ffe000', '#20a020', '#2050e0', '#8a2be2', '#888', '#fff'];
+    const cols = ['#111', '#7a4a1a', '#e02020', '#ff8a00', '#ffe000', '#75833d', '#3d89c3', '#468fc7', '#888', '#fff'];
     const s = String(r), d1 = +s[0], d2 = +(s[1] || 0), mult = s.length - 2;
     return [cols[d1], cols[d2], cols[Math.max(0, mult)]];
   }
@@ -1930,7 +1939,7 @@ Lab.register((() => {
   ];
 
   const M = {
-    id: 'gears', name: 'Gears', icon: '⚙️', aspect: 0.62, phoneAspect: 1.65, minH: 260, maxH: 540, levels: LEVELS,
+    id: 'gears', name: 'Gears', aspect: 0.62, phoneAspect: 1.65, minH: 260, maxH: 540, levels: LEVELS,
     lesson: `When two gears mesh, their teeth pass the contact point at the same rate, so <b>speed × teeth</b> is equal on both: a 32-tooth gear driving an 8-tooth gear makes it spin 4× faster, in the opposite direction.
       An <b>idler</b> gear between them changes direction but not the overall ratio. To get big ratios, engineers use <b>compound trains</b>: two gears fixed on one shaft, so the ratios of each stage multiply (2 × 3 = 6).
       Speed and <b>torque</b> trade off: gearing down 16:1 makes the output 16× slower but (ignoring friction) 16× stronger. A closed loop with an odd number of meshes cannot turn at all — it <b>jams</b>.`
@@ -2088,7 +2097,7 @@ Lab.register((() => {
     }
     ctx.closePath();
   }
-  const HUES = { motor: [345, 85], out: [42, 92], front: [168, 80], back: [30, 70] };
+  const HUES = { motor: [9, 66], out: [42, 85], front: [205, 50], back: [205, 14] };
   function drawGear(ctx, g, i) {
     const C = Lab.C;
     const [cx0, cy] = toS(g.x, g.y);
@@ -2097,7 +2106,7 @@ Lab.register((() => {
     const jam = state && state.jam && state.jammed.has(i);
     const cx = cx0 + (jam ? Math.sin(time * 60) * 1.5 : 0);
     const back = g.layer === 'b';
-    const [h, sat] = jam ? [350, 90] : HUES[g.kind === 'free' ? (back ? 'back' : 'front') : g.kind];
+    const [h, sat] = jam ? [9, 80] : HUES[g.kind === 'free' ? (back ? 'back' : 'front') : g.kind];
     const r = R(g.t) * sp;
     ctx.save();
     if (back) ctx.globalAlpha = 0.62;
@@ -2124,9 +2133,9 @@ Lab.register((() => {
     // hub with hex bolt
     const hr = Math.max(4, sp * 0.24);
     const hg = ctx.createRadialGradient(cx - hr * 0.3, cy - hr * 0.3, 1, cx, cy, hr);
-    hg.addColorStop(0, '#f2f3fa'); hg.addColorStop(1, '#8c8fa6');
+    hg.addColorStop(0, '#f3f6f9'); hg.addColorStop(1, '#909aa2');
     ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(cx, cy, hr, 0, 7); ctx.fill();
-    ctx.fillStyle = '#4a4c60'; ctx.beginPath();
+    ctx.fillStyle = '#50565a'; ctx.beginPath();
     for (let k = 0; k < 6; k++) { const a = ang + k * Math.PI / 3; const x = cx + Math.cos(a) * hr * 0.5, y = cy + Math.sin(a) * hr * 0.5; k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
     ctx.closePath(); ctx.fill();
     ctx.restore();
@@ -2136,7 +2145,7 @@ Lab.register((() => {
     const C = Lab.C, L = C.light;
     // brushed-metal plate
     const bg = ctx.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, L ? '#e9ecf4' : '#16173a'); bg.addColorStop(0.5, L ? '#dde1ec' : '#1c1c46'); bg.addColorStop(1, L ? '#e6e9f2' : '#141434');
+    bg.addColorStop(0, L ? '#ebeff2' : '#1f2931'); bg.addColorStop(0.5, L ? '#dfe5ea' : '#26323c'); bg.addColorStop(1, L ? '#e8edf0' : '#1c252c');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = L ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.025)'; ctx.lineWidth = 1;
     for (let y = 3; y < H; y += 4) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y + Math.sin(y) * 2); ctx.stroke(); }
@@ -2144,7 +2153,7 @@ Lab.register((() => {
     const pr = Math.max(1.6, sp * 0.09);
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
       const [px, py] = toS(x, y);
-      ctx.fillStyle = L ? 'rgba(40,40,80,0.22)' : 'rgba(0,0,0,0.5)'; ctx.beginPath(); ctx.arc(px, py, pr, 0, 7); ctx.fill();
+      ctx.fillStyle = L ? 'rgba(50,61,70,0.22)' : 'rgba(0,0,0,0.5)'; ctx.beginPath(); ctx.arc(px, py, pr, 0, 7); ctx.fill();
       ctx.fillStyle = L ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.08)'; ctx.beginPath(); ctx.arc(px + 0.6, py + 0.8, pr * 0.6, 0, Math.PI); ctx.fill();
     }
     // walls
@@ -2152,7 +2161,7 @@ Lab.register((() => {
       const [ax, ay] = toS(b.x0, b.y0), [bx, by] = toS(b.x1, b.y1);
       const x0 = Math.min(ax, bx), y0 = Math.min(ay, by), w = Math.abs(bx - ax), h = Math.abs(by - ay);
       ctx.fillStyle = 'rgba(0,0,0,0.3)'; Lab.draw.rr(ctx, x0 + 2, y0 + 4, w, h, 8); ctx.fill();
-      const wg = ctx.createLinearGradient(0, y0, 0, y0 + h); wg.addColorStop(0, L ? '#c4c6d6' : '#4a4a72'); wg.addColorStop(1, L ? '#a6a9be' : '#34345a');
+      const wg = ctx.createLinearGradient(0, y0, 0, y0 + h); wg.addColorStop(0, L ? '#c7ced3' : '#545f68'); wg.addColorStop(1, L ? '#aab3ba' : '#3d4851');
       ctx.fillStyle = wg; Lab.draw.rr(ctx, x0, y0, w, h, 8); ctx.fill();
       ctx.save(); Lab.draw.rr(ctx, x0, y0, w, h, 8); ctx.clip();
       ctx.strokeStyle = 'rgba(255,200,60,0.35)'; ctx.lineWidth = 6;
@@ -2166,25 +2175,25 @@ Lab.register((() => {
     if (hover && tool !== 'erase') {
       const err = fits(hover.x, hover.y, tool, layer, gearAtPoint(hover.x, hover.y, layer));
       const [hx, hy] = toS(hover.x, hover.y);
-      ctx.strokeStyle = err ? 'rgba(255,60,90,0.8)' : (layer === 'f' ? C.accent3 : '#ffb347'); ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = err ? 'rgba(228,108,87,0.8)' : (layer === 'f' ? C.accent3 : '#f2bd3d'); ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.arc(hx, hy, R(tool) * sp, 0, 7); ctx.stroke(); ctx.setLineDash([]);
     }
     // labels for motor and output shafts
-    const font = `800 ${Math.max(10.5, Math.min(12.5, sp * 0.55))}px ui-rounded, system-ui, sans-serif`;
+    const font = `800 ${Math.max(10.5, Math.min(12.5, sp * 0.55))}px Archivo, system-ui, sans-serif`;
     gears.forEach((g, i) => {
       if (g.kind === 'free') return;
       const [cx, cy] = toS(g.x, g.y), r = R(g.t) * sp + sp * 0.3;
       const above = g.kind === 'motor' ? cy - r > 52 : !(cy + r + 44 < H);
       const ly = above ? cy - r - 10 : cy + r + 10, dir = above ? -1 : 1;
-      if (g.kind === 'motor') Lab.draw.pill(ctx, `Motor ${rpmTxt(g.rpm)}`, cx, ly, { font, bg: L ? '#ffe1ea' : 'rgba(200,40,90,0.85)', color: L ? '#b0103a' : '#fff' });
+      if (g.kind === 'motor') Lab.draw.pill(ctx, `Motor ${rpmTxt(g.rpm)}`, cx, ly, { font, bg: L ? '#fbe8e5' : 'rgba(200,64,40,0.85)', color: L ? '#a5301b' : '#fff' });
       else {
         const o = state.outs.find(o => o.g === g);
-        Lab.draw.pill(ctx, `Needs ${rpmTxt(g.target)}${o.ok ? ' ✓' : ''}`, cx, ly, { font, bg: o.ok ? (L ? '#d3f7ec' : 'rgba(0,130,100,0.9)') : (L ? '#fff2cc' : 'rgba(120,90,10,0.9)'), color: o.ok ? (L ? '#00775a' : '#eafff9') : (L ? '#7a5200' : '#fff3d0') });
+        Lab.draw.pill(ctx, `Needs ${rpmTxt(g.target)}${o.ok ? ' ✓' : ''}`, cx, ly, { font, bg: o.ok ? (L ? '#d7e8f3' : 'rgba(29,72,101,0.9)') : (L ? '#fff2cc' : 'rgba(120,90,10,0.9)'), color: o.ok ? (L ? '#1b425c' : '#eff6fa') : (L ? '#7a5200' : '#fff3d0') });
         if (!o.ok) Lab.draw.pill(ctx, o.w ? `Now ${rpmTxt(o.w)}` : 'Not turning', cx, ly + dir * 22, { font });
       }
     });
     // speed of free gears
-    ctx.font = `700 ${Math.max(9, Math.min(11, sp * 0.45))}px ui-rounded, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `700 ${Math.max(9, Math.min(11, sp * 0.45))}px Archivo, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     gears.forEach((g, i) => {
       if (g.kind !== 'free' || state.jam || state.w[i] == null || g.t < 16) return;
       if (g.layer === 'b' && gears.some(o => o !== g && o.x === g.x && o.y === g.y)) return;
@@ -2256,7 +2265,7 @@ Lab.register((() => {
   ];
 
   const M = {
-    id: 'coasters', name: 'Coasters', icon: '🎢', aspect: 0.56, phoneAspect: 0.8, minH: 260, maxH: 560, levels: LEVELS,
+    id: 'coasters', name: 'Coasters', aspect: 0.56, phoneAspect: 0.8, minH: 260, maxH: 560, levels: LEVELS,
     lesson: `A coaster has no engine after the lift hill: it trades <b>potential energy</b> (height) for <b>kinetic energy</b> (speed), v = √(2gh). Friction and air drag slowly steal energy, so each hill must be lower than the last.
       What riders feel is the <b>normal force</b> from the seat: g-force = (v²/r + g·cos θ) / g. Fast through a tight dip means a big push into the seat (6.5 g is the limit here); fast over a sharp crest means the seat drops away (negative g).
       Real loops are not circles — they are tall teardrops (clothoids) with a wide bottom and tight top, keeping g-forces bearable all the way round.`
@@ -2491,9 +2500,9 @@ Lab.register((() => {
 
   // ---------- drawing ----------
   function gColor(g) {
-    if (g > GMAX || g < GMIN) return '#ff2a4a';
+    if (g > GMAX || g < GMIN) return '#e15f48';
     if (g > 4.5) return '#ff9a3b';
-    if (g < -0.2) return '#b07bff';
+    if (g < -0.2) return '#8fc3eb';
     return null;
   }
   M.draw = (ctx, W, H) => {
@@ -2502,30 +2511,30 @@ Lab.register((() => {
     // dusk sky
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (L) { sky.addColorStop(0, '#8cc3ff'); sky.addColorStop(0.6, '#dff0ff'); sky.addColorStop(1, '#ffe9d2'); }
-    else { sky.addColorStop(0, '#0b0a28'); sky.addColorStop(0.55, '#2b1b55'); sky.addColorStop(1, '#6b2d63'); }
+    else { sky.addColorStop(0, '#121a20'); sky.addColorStop(0.55, '#2a3a46'); sky.addColorStop(1, '#3c4e5c'); }
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     const [sunX, sunY] = toS(50, 26);
     const sg = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, 70 * Math.max(1, s / 6));
-    sg.addColorStop(0, L ? 'rgba(255,245,210,1)' : 'rgba(255,190,140,0.9)'); sg.addColorStop(0.25, L ? 'rgba(255,235,180,0.5)' : 'rgba(255,120,140,0.35)'); sg.addColorStop(1, 'rgba(255,200,150,0)');
+    sg.addColorStop(0, L ? 'rgba(255,245,210,1)' : 'rgba(255,190,140,0.9)'); sg.addColorStop(0.25, L ? 'rgba(255,235,180,0.5)' : 'rgba(236,153,139,0.35)'); sg.addColorStop(1, 'rgba(255,200,150,0)');
     ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
     if (!L) { ctx.fillStyle = '#fff'; for (let i = 0; i < 40; i++) { ctx.globalAlpha = 0.15 + 0.4 * (0.5 + 0.5 * Math.sin(time + i * 2.1)); ctx.fillRect((i * 89.7 + 7) % W, (i * 41.3) % (H * 0.4), 1.5, 1.5); } ctx.globalAlpha = 1; }
     const [, gBase] = toS(0, 0);
-    Lab.draw.hills(ctx, W, gBase - 10 * s * 0.2 - 30, 30, 2.1, L ? '#b6cdec' : '#2c2160', -view.ox * 0.1);
-    Lab.draw.hills(ctx, W, gBase - 12, 20, 5.3, L ? '#9fc0e2' : '#37276a', -view.ox * 0.2);
+    Lab.draw.hills(ctx, W, gBase - 10 * s * 0.2 - 30, 30, 2.1, L ? '#b6cdec' : '#314350', -view.ox * 0.1);
+    Lab.draw.hills(ctx, W, gBase - 12, 20, 5.3, L ? '#9fc0e2' : '#384b59', -view.ox * 0.2);
     // ground
     const gg = ctx.createLinearGradient(0, gBase - 18 * s, 0, H);
-    gg.addColorStop(0, L ? '#86c96a' : '#2e6b52'); gg.addColorStop(1, L ? '#5f9f4a' : '#163a33');
+    gg.addColorStop(0, L ? '#a9b47f' : '#2e536b'); gg.addColorStop(1, L ? '#838c5d' : '#162c3a');
     ctx.fillStyle = gg;
     ctx.beginPath(); ctx.moveTo(-10, H + 10);
     const g0 = lv.ground;
     ctx.lineTo(-10, toS(0, g0[0][1])[1]);
     g0.forEach(([x, y]) => { const [px, py] = toS(x, y); ctx.lineTo(px, py); });
     ctx.lineTo(W + 10, toS(WX, g0[g0.length - 1][1])[1]); ctx.lineTo(W + 10, H + 10); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = L ? '#a6e08a' : '#4fa07c'; ctx.lineWidth = 2;
+    ctx.strokeStyle = L ? '#c3cd9d' : '#4f80a0'; ctx.lineWidth = 2;
     ctx.beginPath(); g0.forEach(([x, y], i) => { const [px, py] = toS(x, y); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke();
     if (!track) return;
     // lattice supports
-    ctx.strokeStyle = L ? 'rgba(70,70,110,0.5)' : 'rgba(200,200,240,0.32)';
+    ctx.strokeStyle = L ? 'rgba(80,91,100,0.5)' : 'rgba(206,222,234,0.32)';
     for (let i = 0; i < track.n; i += 15) {
       const gy = groundAt(track.xs[i]); if (track.ys[i] - gy < 0.6) continue;
       const [x1, y1] = toS(track.xs[i], track.ys[i] - 0.3), [, y2] = toS(track.xs[i], gy);
@@ -2538,16 +2547,16 @@ Lab.register((() => {
     const st = (x, y, label) => {
       const [px, py] = toS(x, y), [, gy] = toS(x, groundAt(x));
       const sg2 = ctx.createLinearGradient(px - 3 * s, 0, px + 3 * s, 0);
-      sg2.addColorStop(0, L ? '#7d6ba8' : '#3e3270'); sg2.addColorStop(1, L ? '#9c8bc8' : '#5a4a96');
+      sg2.addColorStop(0, L ? '#748c9f' : '#425360'); sg2.addColorStop(1, L ? '#94acbf' : '#5d7383');
       ctx.fillStyle = sg2; ctx.fillRect(px - 3 * s, py + 3, 6 * s, Math.max(0, gy - py - 3));
-      ctx.fillStyle = L ? '#5a4a86' : '#7b6fff'; Lab.draw.rr(ctx, px - 3.6 * s, py - 3.4 * s, 7.2 * s, 0.7 * s, 3); ctx.fill();
-      ctx.strokeStyle = L ? '#5a4a86' : '#9a8fff'; ctx.lineWidth = 2; line(px - 3 * s, py - 2.8 * s, px - 3 * s, py); line(px + 3 * s, py - 2.8 * s, px + 3 * s, py);
+      ctx.fillStyle = L ? '#596a77' : '#3c7fb5'; Lab.draw.rr(ctx, px - 3.6 * s, py - 3.4 * s, 7.2 * s, 0.7 * s, 3); ctx.fill();
+      ctx.strokeStyle = L ? '#596a77' : '#a0ccee'; ctx.lineWidth = 2; line(px - 3 * s, py - 2.8 * s, px - 3 * s, py); line(px + 3 * s, py - 2.8 * s, px + 3 * s, py);
       Lab.draw.pill(ctx, label, px, py - 4.6 * s, { h: 18 });
     };
     st(lv.start[0], lv.start[1], 'Lift hill'); st(lv.end[0], lv.end[1], 'Station');
     // rings
     lv.rings.forEach(([rx, ry], i) => {
-      const [px, py] = toS(rx, ry), hit = track.ringsHit[i], col = hit ? (L ? '#00a884' : '#2ff0c6') : '#ffb347';
+      const [px, py] = toS(rx, ry), hit = track.ringsHit[i], col = hit ? (L ? '#265d82' : '#529ccd') : '#f2bd3d';
       ctx.shadowColor = col; ctx.shadowBlur = 14; ctx.strokeStyle = col; ctx.lineWidth = Math.max(3, s * 0.38);
       ctx.beginPath(); ctx.arc(px, py, 2.2 * s, 0, 7); ctx.stroke(); ctx.shadowBlur = 0;
       ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(px, py, 2.2 * s - 1, Math.PI * 1.1, Math.PI * 1.6); ctx.stroke();
@@ -2556,7 +2565,7 @@ Lab.register((() => {
     const n = track.n, off = 0.26;
     const rail = sign => { ctx.beginPath(); for (let i = 0; i < n; i++) { const th = track.th[i]; const [x, y] = toS(track.xs[i] - Math.sin(th) * off * sign, track.ys[i] + Math.cos(th) * off * sign); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); };
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = L ? '#8a6a4a' : '#6a5a8a'; ctx.lineWidth = Math.max(1.5, s * 0.14);
+    ctx.strokeStyle = L ? '#8a6a4a' : '#66747e'; ctx.lineWidth = Math.max(1.5, s * 0.14);
     for (let i = 0; i < n; i += 4) {
       const th = track.th[i], dx = -Math.sin(th) * (off + 0.12), dy = Math.cos(th) * (off + 0.12);
       const [x1, y1] = toS(track.xs[i] - dx, track.ys[i] - dy), [x2, y2] = toS(track.xs[i] + dx, track.ys[i] + dy); line(x1, y1, x2, y2);
@@ -2570,10 +2579,10 @@ Lab.register((() => {
       }
       ctx.globalAlpha = 1;
     }
-    ctx.strokeStyle = track.under >= 0 ? '#ff2a4a' : (L ? '#3b3b66' : '#e4e6ff'); ctx.lineWidth = Math.max(1.8, s * 0.13);
+    ctx.strokeStyle = track.under >= 0 ? '#e15f48' : (L ? '#46525b' : '#e8f3fb'); ctx.lineWidth = Math.max(1.8, s * 0.13);
     rail(1); rail(-1);
     if (track.under >= 0) {
-      ctx.strokeStyle = '#ff2a4a'; ctx.lineWidth = Math.max(4, s * 0.6);
+      ctx.strokeStyle = '#e15f48'; ctx.lineWidth = Math.max(4, s * 0.6);
       ctx.beginPath();
       for (let i = 0; i < n; i++) { const [x, y] = toS(track.xs[i], track.ys[i]); if (track.ys[i] < groundAt(track.xs[i]) + 0.4) ctx.lineTo(x, y); else { ctx.stroke(); ctx.beginPath(); } }
       ctx.stroke();
@@ -2581,9 +2590,9 @@ Lab.register((() => {
     if (pred && pred.fail && !run) {
       const i = Math.min(pred.fail.i, n - 1);
       const [fx, fy] = toS(track.xs[i], track.ys[i]);
-      ctx.fillStyle = '#ff2a4a'; ctx.shadowColor = '#ff2a4a'; ctx.shadowBlur = 12;
+      ctx.fillStyle = '#e15f48'; ctx.shadowColor = '#e15f48'; ctx.shadowBlur = 12;
       ctx.beginPath(); ctx.arc(fx, fy, 8 + Math.sin(time * 6) * 2, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-      ctx.fillStyle = '#fff'; ctx.font = '900 11px ui-rounded, system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', fx, fy + 0.5);
+      ctx.fillStyle = '#fff'; ctx.font = '900 11px Archivo, system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('!', fx, fy + 0.5);
     }
     // control points
     if (!run) {
@@ -2593,13 +2602,13 @@ Lab.register((() => {
       pts.forEach(([x, y], i) => {
         const [px, py] = toS(x, y), big = drag && drag.i === i;
         ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.arc(px + 1, py + 2, pr + (big ? 3 : 0), 0, 7); ctx.fill();
-        ctx.fillStyle = tool === 'delete' ? '#ff5e94' : '#fff'; ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
+        ctx.fillStyle = tool === 'delete' ? '#d9553f' : '#fff'; ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(px, py, pr + (big ? 3 : 0), 0, 7); ctx.fill(); ctx.stroke();
       });
     }
     // train
     if (pred && run) {
-      const sIdx = sAtTime(run.t), cols = ['#ff5e94', '#7b6fff', '#00c9a1'];
+      const sIdx = sAtTime(run.t), cols = ['#d9553f', '#3c7fb5', '#2d709c'];
       for (let c = 2; c >= 0; c--) {
         const si = sIdx - c * (1.9 / DS);
         if (si < 0) continue;
@@ -2607,7 +2616,7 @@ Lab.register((() => {
         const x = track.xs[i0] + (track.xs[i1] - track.xs[i0]) * f, y = track.ys[i0] + (track.ys[i1] - track.ys[i0]) * f;
         const [px, py] = toS(x, y), g = pred.g[Math.min(i0, pred.end)] || 1;
         ctx.save(); ctx.translate(px, py); ctx.rotate(-track.th[i0]); ctx.scale(s, s);
-        ctx.fillStyle = '#1a1a26'; [-0.55, 0.55].forEach(wx => { ctx.beginPath(); ctx.arc(wx, -0.32, 0.22, 0, 7); ctx.fill(); });
+        ctx.fillStyle = '#1d2023'; [-0.55, 0.55].forEach(wx => { ctx.beginPath(); ctx.arc(wx, -0.32, 0.22, 0, 7); ctx.fill(); });
         ctx.fillStyle = cols[c]; Lab.draw.rr(ctx, -0.85, -1.25, 1.7, 0.85, 0.25); ctx.fill();
         const hg = ctx.createLinearGradient(0, -1.25, 0, -0.4); hg.addColorStop(0, 'rgba(255,255,255,0.4)'); hg.addColorStop(1, 'rgba(0,0,0,0.15)'); ctx.fillStyle = hg; ctx.fill();
         ctx.fillStyle = '#ffd9b0'; ctx.beginPath(); ctx.arc(-0.1, -1.55, 0.28, 0, 7); ctx.fill();
@@ -2615,7 +2624,7 @@ Lab.register((() => {
         ctx.restore();
       }
       const i = Math.min(Math.floor(sIdx), pred.end);
-      Lab.draw.pill(ctx, `${(pred.v[i] * 3.6).toFixed(0)} km/h    ${pred.g[i].toFixed(1)} g`, 80, H - 20, { font: '800 12.5px ui-rounded, system-ui, sans-serif', h: 24 });
+      Lab.draw.pill(ctx, `${(pred.v[i] * 3.6).toFixed(0)} km/h    ${pred.g[i].toFixed(1)} g`, 80, H - 20, { font: '800 12.5px Archivo, system-ui, sans-serif', h: 24 });
     }
   };
 
@@ -2655,13 +2664,13 @@ Lab.register((() => {
 Lab.register((() => {
   const G0 = 9.80665, RE = 6371e3, MU = G0 * RE * RE, H_SCALE = 8500, AREA = 1.2;
   const PARTS = {
-    tankS:  { name: 'Small tank',  short: 'Tank S', kind: 'tank', dry: 350, fuel: 1500, cost: 300, h: 1.2, color: '#d8dce8' },
-    tankM:  { name: 'Medium tank', short: 'Tank M', kind: 'tank', dry: 600, fuel: 3400, cost: 600, h: 2.2, color: '#d8dce8' },
-    tankL:  { name: 'Large tank',  short: 'Tank L', kind: 'tank', dry: 1100, fuel: 7500, cost: 1100, h: 4.0, color: '#d8dce8' },
-    sprint: { name: 'Sprinter engine', short: 'Sprinter', kind: 'engine', dry: 600, thrust: 85e3, ispSL: 220, ispV: 260, cost: 1200, h: 1.1, color: '#9aa0b8' },
-    work:   { name: 'Workhorse engine', short: 'Workhorse', kind: 'engine', dry: 2000, thrust: 400e3, ispSL: 240, ispV: 280, cost: 3200, h: 1.5, color: '#7d849e' },
-    vac:    { name: 'Vacuum engine', short: 'Vacuum', kind: 'engine', dry: 700, thrust: 130e3, ispSL: 120, ispV: 340, cost: 2600, h: 1.3, color: '#b0a0d8' },
-    dec:    { name: 'Decoupler', short: 'Decoupler', kind: 'dec', dry: 100, cost: 250, h: 0.35, color: '#ffb347' }
+    tankS:  { name: 'Small tank',  short: 'Tank S', kind: 'tank', dry: 350, fuel: 1500, cost: 300, h: 1.2, color: '#dae1e6' },
+    tankM:  { name: 'Medium tank', short: 'Tank M', kind: 'tank', dry: 600, fuel: 3400, cost: 600, h: 2.2, color: '#dae1e6' },
+    tankL:  { name: 'Large tank',  short: 'Tank L', kind: 'tank', dry: 1100, fuel: 7500, cost: 1100, h: 4.0, color: '#dae1e6' },
+    sprint: { name: 'Sprinter engine', short: 'Sprinter', kind: 'engine', dry: 600, thrust: 85e3, ispSL: 220, ispV: 260, cost: 1200, h: 1.1, color: '#9eaab3' },
+    work:   { name: 'Workhorse engine', short: 'Workhorse', kind: 'engine', dry: 2000, thrust: 400e3, ispSL: 240, ispV: 280, cost: 3200, h: 1.5, color: '#828f99' },
+    vac:    { name: 'Vacuum engine', short: 'Vacuum', kind: 'engine', dry: 700, thrust: 130e3, ispSL: 120, ispV: 340, cost: 2600, h: 1.3, color: '#a8bfd0' },
+    dec:    { name: 'Decoupler', short: 'Decoupler', kind: 'dec', dry: 100, cost: 250, h: 0.35, color: '#f2bd3d' }
   };
   const CAPSULE = { dry: 1500, cost: 1500, h: 1.6 };
   const NOSE = { dry: 50, cost: 200 }, FINS = { dry: 100, cost: 150 };
@@ -2675,7 +2684,7 @@ Lab.register((() => {
   ];
 
   const M = {
-    id: 'rockets', name: 'Rockets', icon: '🚀', aspect: 0.72, phoneAspect: 1.05, minH: 320, maxH: 580, levels: LEVELS,
+    id: 'rockets', name: 'Rockets', aspect: 0.72, phoneAspect: 1.05, minH: 320, maxH: 580, levels: LEVELS,
     lesson: `Rockets push by throwing mass out of the nozzle. The <b>rocket equation</b>, Δv = Isp · g₀ · ln(m_full / m_empty), says how much speed a stage can add: it depends on engine efficiency (<b>Isp</b>) and the <b>mass ratio</b>, but only logarithmically — doubling the fuel does not double the Δv.
       <b>Staging</b> beats this by dropping empty tanks and engines so later stages do not have to carry dead weight. At liftoff, thrust must beat weight (<b>TWR &gt; 1</b>), and low in the atmosphere drag and gravity losses eat into your Δv.
       Engines tuned for vacuum have long nozzles: very efficient in space, but they lose most of their push at sea-level pressure.`
@@ -2884,7 +2893,7 @@ Lab.register((() => {
   }
 
   // ---------- drawing ----------
-  const STAGE_COLS = ['#00d6aa', '#7b6fff', '#ff5e94', '#ffb347'];
+  const STAGE_COLS = ['#3077a6', '#3c7fb5', '#d9553f', '#f2bd3d'];
   function cyl(ctx, x, w, base, light) { // horizontal shading for a cylinder
     const g = ctx.createLinearGradient(x, 0, x + w, 0);
     g.addColorStop(0, shadeC(base, -0.35)); g.addColorStop(0.38, light ? shadeC(base, 0.35) : base); g.addColorStop(0.55, base); g.addColorStop(1, shadeC(base, -0.45));
@@ -2901,18 +2910,18 @@ Lab.register((() => {
     for (let i = st.length - 1; i >= 0; i--) {
       const p = PARTS[st[i]], ph = p.h * unit, y0 = y - ph;
       if (p.kind === 'tank') {
-        ctx.fillStyle = cyl(ctx, cx - w / 2, w, '#e4e7f2', true); Lab.draw.rr(ctx, cx - w / 2, y0, w, ph, Math.min(4, unit * 0.15)); ctx.fill();
+        ctx.fillStyle = cyl(ctx, cx - w / 2, w, '#e6ecf0', true); Lab.draw.rr(ctx, cx - w / 2, y0, w, ph, Math.min(4, unit * 0.15)); ctx.fill();
         ctx.fillStyle = STAGE_COLS[stageIdx % 4]; ctx.globalAlpha = 0.9; ctx.fillRect(cx - w / 2, y0 + ph * 0.1, w, Math.max(2, unit * 0.1)); ctx.globalAlpha = 1;
         ctx.fillStyle = 'rgba(0,0,0,0.1)'; for (let s = y0 + ph * 0.33; s < y - 3; s += ph * 0.33) ctx.fillRect(cx - w / 2, s, w, 1);
       } else if (p.kind === 'engine') {
-        ctx.fillStyle = cyl(ctx, cx - w * 0.36, w * 0.72, '#8d93ab', false); ctx.fillRect(cx - w * 0.36, y0, w * 0.72, ph * 0.38);
+        ctx.fillStyle = cyl(ctx, cx - w * 0.36, w * 0.72, '#929da6', false); ctx.fillRect(cx - w * 0.36, y0, w * 0.72, ph * 0.38);
         const bell = st[i] === 'vac' ? 0.62 : st[i] === 'work' ? 0.56 : 0.46;
         ctx.beginPath(); ctx.moveTo(cx - w * 0.2, y0 + ph * 0.38); ctx.lineTo(cx + w * 0.2, y0 + ph * 0.38);
         ctx.quadraticCurveTo(cx + w * bell * 0.6, y0 + ph * 0.7, cx + w * bell / 1.05, y); ctx.lineTo(cx - w * bell / 1.05, y);
         ctx.quadraticCurveTo(cx - w * bell * 0.6, y0 + ph * 0.7, cx - w * 0.2, y0 + ph * 0.38); ctx.closePath();
-        ctx.fillStyle = cyl(ctx, cx - w * bell, w * bell * 2, st[i] === 'vac' ? '#8a78c8' : '#4a4c5e', false); ctx.fill();
+        ctx.fillStyle = cyl(ctx, cx - w * bell, w * bell * 2, st[i] === 'vac' ? '#84a4bc' : '#4f5559', false); ctx.fill();
       } else if (p.kind === 'dec') {
-        ctx.fillStyle = cyl(ctx, cx - w / 2, w, '#ffb347', true); ctx.fillRect(cx - w * 0.5, y0, w, ph);
+        ctx.fillStyle = cyl(ctx, cx - w / 2, w, '#f2bd3d', true); ctx.fillRect(cx - w * 0.5, y0, w, ph);
         ctx.fillStyle = 'rgba(0,0,0,0.4)'; for (let s = cx - w / 2 + 2; s < cx + w / 2; s += 6) ctx.fillRect(s, y0, 2.5, ph);
         stageIdx++;
       }
@@ -2924,13 +2933,13 @@ Lab.register((() => {
     // capsule
     const ch = CAPSULE.h * unit;
     ctx.beginPath(); ctx.moveTo(cx - w / 2, y); ctx.lineTo(cx + w / 2, y); ctx.lineTo(cx + w * 0.22, y - ch); ctx.lineTo(cx - w * 0.22, y - ch); ctx.closePath();
-    ctx.fillStyle = cyl(ctx, cx - w / 2, w, '#f2f3fa', true); ctx.fill();
+    ctx.fillStyle = cyl(ctx, cx - w / 2, w, '#f3f6f9', true); ctx.fill();
     ctx.fillStyle = '#5ab0ff'; ctx.beginPath(); ctx.arc(cx, y - ch * 0.45, w * 0.13, 0, 7); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.arc(cx - w * 0.04, y - ch * 0.49, w * 0.04, 0, 7); ctx.fill();
     if (lv.payload) { ctx.fillStyle = C.accent; ctx.fillRect(cx - w / 2, y - 3, w, 3); }
-    if (o.nose) { ctx.beginPath(); ctx.moveTo(cx - w * 0.22, y - ch); ctx.lineTo(cx + w * 0.22, y - ch); ctx.quadraticCurveTo(cx + w * 0.12, y - ch - unit * 0.6, cx, y - ch - unit * 0.95); ctx.quadraticCurveTo(cx - w * 0.12, y - ch - unit * 0.6, cx - w * 0.22, y - ch); ctx.fillStyle = cyl(ctx, cx - w * 0.22, w * 0.44, '#ff5e94', true); ctx.fill(); }
+    if (o.nose) { ctx.beginPath(); ctx.moveTo(cx - w * 0.22, y - ch); ctx.lineTo(cx + w * 0.22, y - ch); ctx.quadraticCurveTo(cx + w * 0.12, y - ch - unit * 0.6, cx, y - ch - unit * 0.95); ctx.quadraticCurveTo(cx - w * 0.12, y - ch - unit * 0.6, cx - w * 0.22, y - ch); ctx.fillStyle = cyl(ctx, cx - w * 0.22, w * 0.44, '#d9553f', true); ctx.fill(); }
     if (o.fins && st.length && opt.finsOn !== false) {
-      ctx.fillStyle = '#ff5e94'; const fy = bottomY - unit * 0.2;
+      ctx.fillStyle = '#d9553f'; const fy = bottomY - unit * 0.2;
       [-1, 1].forEach(d => { ctx.beginPath(); ctx.moveTo(cx + d * w / 2, fy - unit * 1.5); ctx.quadraticCurveTo(cx + d * (w / 2 + unit * 0.6), fy - unit * 0.4, cx + d * (w / 2 + unit * 0.6), fy + unit * 0.15); ctx.lineTo(cx + d * w / 2, fy); ctx.closePath(); ctx.fill(); });
     }
     return boxes;
@@ -2942,19 +2951,19 @@ Lab.register((() => {
     if (flight) return drawFlight(ctx, W, H);
     // hangar with drafting grid
     const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, L ? '#eef2fb' : '#0e0f2c'); bg.addColorStop(1, L ? '#dfe5f2' : '#1a1640');
+    bg.addColorStop(0, L ? '#eef2fb' : '#161e24'); bg.addColorStop(1, L ? '#dfe5f2' : '#212c36');
     ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = L ? 'rgba(60,80,160,0.08)' : 'rgba(123,111,255,0.08)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = L ? 'rgba(85,113,135,0.08)' : 'rgba(133,190,233,0.08)'; ctx.lineWidth = 1;
     for (let x = 0; x < W; x += 20) { ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); ctx.stroke(); }
     for (let y = 0; y < H; y += 20) { ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); ctx.stroke(); }
     const leftW = Math.min(W * 0.4, 230), padY = H - 24;
     // launch tower
-    ctx.strokeStyle = L ? 'rgba(80,80,120,0.35)' : 'rgba(170,170,220,0.22)'; ctx.lineWidth = 1.5;
+    ctx.strokeStyle = L ? 'rgba(90,101,110,0.35)' : 'rgba(178,197,212,0.22)'; ctx.lineWidth = 1.5;
     const tx = leftW * 0.14, top = 52;
     ctx.beginPath(); ctx.moveTo(tx, padY); ctx.lineTo(tx, top); ctx.moveTo(tx + 10, padY); ctx.lineTo(tx + 10, top); ctx.stroke();
     for (let y = padY; y > top; y -= 14) { ctx.beginPath(); ctx.moveTo(tx, y); ctx.lineTo(tx + 10, y - 14); ctx.stroke(); }
     // pad
-    const pg = ctx.createLinearGradient(0, padY, 0, padY + 12); pg.addColorStop(0, L ? '#b8bdd0' : '#3a3a64'); pg.addColorStop(1, L ? '#9aa0b8' : '#25254a');
+    const pg = ctx.createLinearGradient(0, padY, 0, padY + 12); pg.addColorStop(0, L ? '#bcc5cc' : '#44505a'); pg.addColorStop(1, L ? '#9eaab3' : '#2e3941');
     ctx.fillStyle = pg; Lab.draw.rr(ctx, leftW * 0.08, padY, leftW * 0.84, 10, 4); ctx.fill();
     const hUnits = rocketHeight(stack, opts);
     const unit = Math.min(40, leftW / 4.2, (padY - 56) / Math.max(6, hUnits));
@@ -2965,17 +2974,17 @@ Lab.register((() => {
     const x0 = leftW + 4, cw = Math.min(W - x0 - 10, 380);
     let y = Math.max(50, M.ui.hudEl.offsetHeight + 22);
     const cardH = Math.min(H - y - 12, 90 + A.stages.length * 46 + 30);
-    ctx.fillStyle = L ? 'rgba(255,255,255,0.82)' : 'rgba(20,20,52,0.82)'; Lab.draw.rr(ctx, x0, y, cw, cardH, 16); ctx.fill();
+    ctx.fillStyle = L ? 'rgba(255,255,255,0.82)' : 'rgba(28,37,44,0.82)'; Lab.draw.rr(ctx, x0, y, cw, cardH, 16); ctx.fill();
     ctx.strokeStyle = L ? 'rgba(0,0,0,0.06)' : 'rgba(255,255,255,0.06)'; ctx.stroke();
-    const px = x0 + 12, iw = cw - 24, fs = W < 420 ? 11.5 : 12.5, font = w => `${w} ${fs}px ui-rounded, system-ui, sans-serif`;
+    const px = x0 + 12, iw = cw - 24, fs = W < 420 ? 11.5 : 12.5, font = w => `${w} ${fs}px Archivo, system-ui, sans-serif`;
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     y += 24;
     ctx.fillStyle = C.dim; ctx.font = font(700); ctx.fillText('Total Δv', px, y);
-    ctx.fillStyle = C.text; ctx.font = `800 ${fs + 9}px ui-rounded, system-ui, sans-serif`; ctx.fillText(`${Math.round(A.dvTot).toLocaleString()} m/s`, px, y + 24);
+    ctx.fillStyle = C.text; ctx.font = `800 ${fs + 9}px Archivo, system-ui, sans-serif`; ctx.fillText(`${Math.round(A.dvTot).toLocaleString()} m/s`, px, y + 24);
     y += 36;
     // stacked Δv bar vs. rough requirement
     const need = needDvNum(), scale = iw / Math.max(need * 1.25, A.dvTot * 1.05, 1);
-    ctx.fillStyle = L ? '#e6e8f2' : '#2a2a5a'; Lab.draw.rr(ctx, px, y, iw, 10, 5); ctx.fill();
+    ctx.fillStyle = L ? '#e8edf0' : '#36444e'; Lab.draw.rr(ctx, px, y, iw, 10, 5); ctx.fill();
     ctx.save(); Lab.draw.rr(ctx, px, y, iw, 10, 5); ctx.clip();
     let bx = px; A.stages.forEach((s, i) => { const bw = s.dv * scale; ctx.fillStyle = STAGE_COLS[i % 4]; ctx.fillRect(bx, y, bw, 10); bx += bw; });
     ctx.restore();
@@ -2994,13 +3003,13 @@ Lab.register((() => {
       y += 18;
       const twrBad = s.twr && s.twr <= 1;
       ctx.fillText(`${Math.round(s.dv)} m/s`, px, y);
-      ctx.fillStyle = twrBad ? '#ff4d6d' : C.dim; ctx.fillText(`TWR ${s.twr ? s.twr.toFixed(2) : 'none'}`, px + iw * 0.42, y);
+      ctx.fillStyle = twrBad ? '#e67966' : C.dim; ctx.fillText(`TWR ${s.twr ? s.twr.toFixed(2) : 'none'}`, px + iw * 0.42, y);
       ctx.fillStyle = C.dim; ctx.textAlign = 'right'; ctx.fillText(s.burn ? `${Math.round(s.burn)} s` : '', px + iw, y); ctx.textAlign = 'left';
       if (!s.mdot && s.fuel) { y += 16; ctx.fillStyle = '#ff9a3b'; ctx.fillText('Needs an engine', px, y); }
       else if (s.mdot && !s.fuel) { y += 16; ctx.fillStyle = '#ff9a3b'; ctx.fillText('Needs a fuel tank', px, y); }
       y += 26;
     });
-    if (sel >= 0) Lab.draw.pill(ctx, `${PARTS[stack[sel]].name} selected`, leftW / 2 + 6, 58, { bg: L ? '#ffe1ea' : 'rgba(200,40,90,0.88)', color: L ? '#b0103a' : '#fff' });
+    if (sel >= 0) Lab.draw.pill(ctx, `${PARTS[stack[sel]].name} selected`, leftW / 2 + 6, 58, { bg: L ? '#fbe8e5' : 'rgba(200,64,40,0.88)', color: L ? '#a5301b' : '#fff' });
   };
   function needDvNum() {
     if (lv.target === Infinity) return 11500;
@@ -3032,21 +3041,21 @@ Lab.register((() => {
     [1500, 3200, 5200, 8000, 11000].forEach((alt, i) => {
       const y = rocketY - (alt - h) * pxPerM; if (y < -40 || y > H + 40) return;
       const x = (i * 173 + 60) % (W + 80) - 40;
-      ctx.fillStyle = L ? 'rgba(255,255,255,0.9)' : 'rgba(200,210,255,0.22)';
+      ctx.fillStyle = L ? 'rgba(255,255,255,0.9)' : 'rgba(208,230,247,0.22)';
       [[0, 0, 26], [24, -8, 20], [46, 2, 22], [-22, 4, 16]].forEach(([dx, dy, r]) => { ctx.beginPath(); ctx.arc(x + dx, y + dy, r, 0, 7); ctx.fill(); });
     });
     // altitude ticks
-    ctx.fillStyle = L ? 'rgba(20,20,60,0.65)' : 'rgba(255,255,255,0.65)'; ctx.font = '700 10px ui-rounded, system-ui'; ctx.textAlign = 'left';
+    ctx.fillStyle = L ? 'rgba(30,41,50,0.65)' : 'rgba(255,255,255,0.65)'; ctx.font = '700 10px Archivo, system-ui'; ctx.textAlign = 'left';
     for (let a = Math.floor((h - rocketY / pxPerM) / step) * step; a < h + H / pxPerM; a += step) {
       if (a < 0) continue; const y = rocketY - (a - h) * pxPerM; if (y < 0 || y > H) continue;
       ctx.fillRect(0, y, 10, 1.5); ctx.fillText(fmtAlt(a), 14, y + 3.5);
     }
-    if (isFinite(lv.target)) { const ty = rocketY - (lv.target - h) * pxPerM; if (ty > 0 && ty < H) { ctx.strokeStyle = C.accent3; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(0, ty); ctx.lineTo(W, ty); ctx.stroke(); ctx.setLineDash([]); Lab.draw.pill(ctx, `Target ${fmtAlt(lv.target)}`, W - 64, ty - 14, { bg: 'rgba(0,140,110,0.9)', color: '#fff' }); } }
+    if (isFinite(lv.target)) { const ty = rocketY - (lv.target - h) * pxPerM; if (ty > 0 && ty < H) { ctx.strokeStyle = C.accent3; ctx.lineWidth = 1.5; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(0, ty); ctx.lineTo(W, ty); ctx.stroke(); ctx.setLineDash([]); Lab.draw.pill(ctx, `Target ${fmtAlt(lv.target)}`, W - 64, ty - 14, { bg: 'rgba(32,78,109,0.9)', color: '#fff' }); } }
     const gy = rocketY + h * pxPerM + 10;
-    if (gy < H) { ctx.fillStyle = L ? '#7bb661' : '#1f4a38'; ctx.fillRect(0, gy, W, H - gy); }
+    if (gy < H) { ctx.fillStyle = L ? '#9aa374' : '#1f394a'; ctx.fillRect(0, gy, W, H - gy); }
     // exhaust particles and spent stages
     const unit = Math.min(14, (H * 0.4) / Math.max(6, rocketHeight(stackFromStage(st.k), opts)));
-    flight.parts.forEach(p => { ctx.globalAlpha = Math.max(0, p.life) * 0.8; ctx.fillStyle = p.life > 0.6 ? '#fff1b8' : p.life > 0.3 ? '#ffb347' : (L ? 'rgba(160,160,170,0.8)' : 'rgba(200,200,220,0.6)'); ctx.beginPath(); ctx.arc(W / 2 + p.x, rocketY + 4 + p.y, p.r * (1.6 - p.life), 0, 7); ctx.fill(); });
+    flight.parts.forEach(p => { ctx.globalAlpha = Math.max(0, p.life) * 0.8; ctx.fillStyle = p.life > 0.6 ? '#fff1b8' : p.life > 0.3 ? '#f2bd3d' : (L ? 'rgba(162,165,168,0.8)' : 'rgba(203,211,217,0.6)'); ctx.beginPath(); ctx.arc(W / 2 + p.x, rocketY + 4 + p.y, p.r * (1.6 - p.life), 0, 7); ctx.fill(); });
     ctx.globalAlpha = 1;
     flight.debris.forEach(d => { ctx.save(); ctx.translate(W / 2 + d.x, rocketY + d.y); ctx.rotate(d.rot); drawRocket(ctx, 0, 0, unit, d.parts, { nose: false, fins: d.fins }, { finsOn: d.fins, noCapsule: true }); ctx.restore(); });
     const remaining = stackFromStage(st.k), by = rocketY + 4;
@@ -3058,9 +3067,9 @@ Lab.register((() => {
     }
     drawRocket(ctx, W / 2, by, unit, remaining, opts, { finsOn: st.k === 0 });
     // readout
-    Lab.draw.pill(ctx, fmtAlt(h), W - 56, 54, { font: '800 16px ui-rounded, system-ui, sans-serif', h: 28 });
-    Lab.draw.pill(ctx, `${Math.round(st.v)} m/s, stage ${st.k + 1}`, W - 72, 86, { font: '700 11.5px ui-rounded, system-ui, sans-serif' });
-    Lab.draw.pill(ctx, `T+${Math.round(st.t)} s`, W - 40, 112, { font: '700 11.5px ui-rounded, system-ui, sans-serif' });
+    Lab.draw.pill(ctx, fmtAlt(h), W - 56, 54, { font: '800 16px Archivo, system-ui, sans-serif', h: 28 });
+    Lab.draw.pill(ctx, `${Math.round(st.v)} m/s, stage ${st.k + 1}`, W - 72, 86, { font: '700 11.5px Archivo, system-ui, sans-serif' });
+    Lab.draw.pill(ctx, `T+${Math.round(st.t)} s`, W - 40, 112, { font: '700 11.5px Archivo, system-ui, sans-serif' });
   }
   function stackFromStage(k) {
     if (!k) return stack;
@@ -3133,7 +3142,7 @@ Lab.register((() => {
   ];
 
   const M = {
-    id: 'catapult', name: 'Catapult', icon: '🏰', aspect: 0.56, phoneAspect: 0.78, minH: 260, maxH: 520, levels: LEVELS,
+    id: 'catapult', name: 'Catapult', aspect: 0.56, phoneAspect: 0.78, minH: 260, maxH: 520, levels: LEVELS,
     lesson: `A counterweight catapult is a lever: a heavy weight on the short arm falls, swinging the long arm up fast. The <b>potential energy</b> of the falling counterweight becomes kinetic energy, shared between the counterweight, the arm and the stone — so a lighter arm and a longer throwing side put more of it into the stone.
       The pivot position is a trade-off: a longer throwing arm moves the stone faster for the same rotation, but gives the counterweight less <b>leverage</b>.
       In a vacuum, 45° throws farthest. With <b>air drag</b> (force ∝ speed²) the best angle is usually lower, and into a headwind lower still. The beam must also survive the bending moment of the counterweight: <b>moment = weight × distance</b>.`
@@ -3276,8 +3285,8 @@ Lab.register((() => {
     const r = shot.path.result, tb = targetBox();
     history.unshift(shot.path.pts); if (history.length > 4) history.pop();
     if (r.hit) {
-      for (let i = 0; i < 40; i++) particles.push({ x: r.x, y: r.y, vx: (Math.random() - 0.5) * 30, vy: Math.random() * 25, life: 1, col: Math.random() < 0.5 ? '#ffb347' : '#9a8a7a' });
-      M.ui.banner('💥 Direct hit!', 'good', 1500);
+      for (let i = 0; i < 40; i++) particles.push({ x: r.x, y: r.y, vx: (Math.random() - 0.5) * 30, vy: Math.random() * 25, life: 1, col: Math.random() < 0.5 ? '#f2bd3d' : '#9a8a7a' });
+      M.ui.banner('Direct hit!', 'good', 1500);
     } else {
       for (let i = 0; i < 14; i++) particles.push({ x: r.x, y: r.y, vx: (Math.random() - 0.5) * 12, vy: Math.random() * 8, life: 0.8, col: '#8a7a6a' });
       const cx = (tb.x0 + tb.x1) / 2;
@@ -3304,33 +3313,33 @@ Lab.register((() => {
     const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
     const sky = ctx.createLinearGradient(0, 0, 0, H);
     if (L) { sky.addColorStop(0, '#8fc4ff'); sky.addColorStop(0.7, '#e2f0ff'); sky.addColorStop(1, '#fff0dc'); }
-    else { sky.addColorStop(0, '#0c0d2c'); sky.addColorStop(0.6, '#24195a'); sky.addColorStop(1, '#4e2a62'); }
+    else { sky.addColorStop(0, '#141d24'); sky.addColorStop(0.6, '#293c4a'); sky.addColorStop(1, '#384854'); }
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
     const sunX = W * 0.78 - cam.x0 * s * 0.05;
     const sg = ctx.createRadialGradient(sunX, H * 0.22, 0, sunX, H * 0.22, 80);
     sg.addColorStop(0, L ? 'rgba(255,246,214,1)' : 'rgba(255,214,170,0.85)'); sg.addColorStop(0.25, L ? 'rgba(255,236,190,0.45)' : 'rgba(255,140,150,0.25)'); sg.addColorStop(1, 'rgba(255,200,160,0)');
     ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
     if (!L) { ctx.fillStyle = '#fff'; for (let i = 0; i < 36; i++) { ctx.globalAlpha = 0.15 + 0.4 * (0.5 + 0.5 * Math.sin(time + i * 1.9)); ctx.fillRect(((i * 91.7 - cam.x0 * s * 0.02) % W + W) % W, (i * 43.1) % (H * 0.45), 1.5, 1.5); } ctx.globalAlpha = 1; }
-    Lab.draw.hills(ctx, W, view.oy - 40, 26, 2.7, L ? '#b9d0ed' : '#2b2160', cam.x0 * s * 0.15);
-    Lab.draw.hills(ctx, W, view.oy - 14, 16, 6.1, L ? '#a0c3a0' : '#2c3a5e', cam.x0 * s * 0.35);
+    Lab.draw.hills(ctx, W, view.oy - 40, 26, 2.7, L ? '#b9d0ed' : '#314350', cam.x0 * s * 0.15);
+    Lab.draw.hills(ctx, W, view.oy - 14, 16, 6.1, L ? '#b7bba8' : '#394752', cam.x0 * s * 0.35);
     // ground
     const gg = ctx.createLinearGradient(0, view.oy - 20 * s, 0, H);
-    gg.addColorStop(0, L ? '#8acb6c' : '#2f6c50'); gg.addColorStop(1, L ? '#5d9c47' : '#173d33');
+    gg.addColorStop(0, L ? '#abb681' : '#2f546c'); gg.addColorStop(1, L ? '#80895a' : '#172e3d');
     ctx.fillStyle = gg; ctx.beginPath(); ctx.moveTo(-10, H + 10);
     lv.ground.forEach(([x, y]) => { const [px, py] = toS(x, y); ctx.lineTo(px, py); });
     ctx.lineTo(W + 10, toS(999, lv.ground[lv.ground.length - 1][1])[1]); ctx.lineTo(W + 10, H + 10); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = L ? '#a8e28a' : '#4fa07c'; ctx.lineWidth = 2.5;
+    ctx.strokeStyle = L ? '#c5ce9e' : '#4f80a0'; ctx.lineWidth = 2.5;
     ctx.beginPath(); lv.ground.forEach(([x, y], i) => { const [px, py] = toS(x, y); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke();
     // distance posts
     for (let x = 20; x < lv.target.x + 20; x += 20) {
       const [px, py] = toS(x, groundAt(x)); if (px < -20 || px > W + 20) continue;
       ctx.strokeStyle = L ? 'rgba(60,50,30,0.5)' : 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2; line(px, py, px, py - 12);
-      Lab.draw.pill(ctx, x + ' m', px, py - 22, { font: '700 10px ui-rounded, system-ui, sans-serif', h: 16 });
+      Lab.draw.pill(ctx, x + ' m', px, py - 22, { font: '700 10px Archivo, system-ui, sans-serif', h: 16 });
     }
     // walls
     lv.walls.forEach(w => {
       const gy = groundAt(w.x), [x0, y0] = toS(w.x, gy + w.h), [x1, y1] = toS(w.x + w.w, gy);
-      const wg = ctx.createLinearGradient(x0, 0, x1, 0); wg.addColorStop(0, L ? '#a89c8c' : '#5e546e'); wg.addColorStop(0.5, L ? '#c4b8a6' : '#776b88'); wg.addColorStop(1, L ? '#958a7a' : '#4c4460');
+      const wg = ctx.createLinearGradient(x0, 0, x1, 0); wg.addColorStop(0, L ? '#a89c8c' : '#5a6267'); wg.addColorStop(0.5, L ? '#c4b8a6' : '#6f7b84'); wg.addColorStop(1, L ? '#958a7a' : '#4b5359');
       ctx.fillStyle = wg; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
       ctx.strokeStyle = 'rgba(0,0,0,0.18)'; ctx.lineWidth = 1;
       for (let yy = y0, k = 0; yy < y1; yy += Math.max(5, s * 0.9), k++) { line(x0, yy, x1, yy); line(x0 + ((k % 2) ? (x1 - x0) / 2 : 0), yy, x0 + ((k % 2) ? (x1 - x0) / 2 : 0), yy + Math.max(5, s * 0.9)); }
@@ -3344,20 +3353,20 @@ Lab.register((() => {
       ctx.strokeStyle = 'rgba(0,0,0,0.16)'; ctx.lineWidth = 1;
       for (let yy = y0 + h / 6, k = 0; yy < y1; yy += h / 6, k++) line(x0, yy, x1, yy);
       ctx.fillStyle = kg; for (let k = 0; k < 4; k++) ctx.fillRect(x0 + k * w / 3.5, y0 - Math.max(4, h * 0.14), w / 7, Math.max(4, h * 0.14));
-      ctx.fillStyle = '#2a1f2e'; Lab.draw.rr(ctx, x0 + w / 2 - w * 0.12, y1 - h * 0.45, w * 0.24, h * 0.45, w * 0.12); ctx.fill();
-      ctx.strokeStyle = L ? '#3a3040' : '#e8e0f0'; ctx.lineWidth = 1.5; line(x0 + w / 2, y0 - 4, x0 + w / 2, y0 - 26);
+      ctx.fillStyle = '#23272a'; Lab.draw.rr(ctx, x0 + w / 2 - w * 0.12, y1 - h * 0.45, w * 0.24, h * 0.45, w * 0.12); ctx.fill();
+      ctx.strokeStyle = L ? '#34393c' : '#e2e9ee'; ctx.lineWidth = 1.5; line(x0 + w / 2, y0 - 4, x0 + w / 2, y0 - 26);
       const wv = Math.sin(time * 4) * 2.5, fl = 14 + (lv.wind || 1) * 0.5;
       ctx.fillStyle = C.accent2; ctx.beginPath(); ctx.moveTo(x0 + w / 2, y0 - 26); ctx.quadraticCurveTo(x0 + w / 2 + fl / 2, y0 - 26 + wv, x0 + w / 2 + fl, y0 - 21 - wv); ctx.lineTo(x0 + w / 2, y0 - 16); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = C.accent3; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.globalAlpha = 0.6 + 0.3 * Math.sin(time * 3);
       Lab.draw.rr(ctx, x0 - 3, y0 - 8, w + 6, h + 8, 6); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
       if (x0 + w / 2 > W - 6 || x0 + w / 2 < 6) { // target off screen
         const ax = Lab.clamp(x0 + w / 2, 60, W - 60);
-        Lab.draw.pill(ctx, `Target ${lv.target.x} m ›`, ax, Math.min(y0 - 30, H - 40), { bg: 'rgba(0,140,110,0.92)', color: '#fff', font: '800 11.5px ui-rounded, system-ui, sans-serif', h: 22 });
+        Lab.draw.pill(ctx, `Target ${lv.target.x} m ›`, ax, Math.min(y0 - 30, H - 40), { bg: 'rgba(32,78,109,0.92)', color: '#fff', font: '800 11.5px Archivo, system-ui, sans-serif', h: 22 });
       }
     }
     // previous shots
     history.forEach((pts, i) => {
-      ctx.strokeStyle = L ? `rgba(60,60,130,${0.4 - i * 0.08})` : `rgba(210,210,255,${0.4 - i * 0.08})`; ctx.lineWidth = 1.5; ctx.setLineDash([4, 5]);
+      ctx.strokeStyle = L ? `rgba(78,97,112,${0.4 - i * 0.08})` : `rgba(217,235,248,${0.4 - i * 0.08})`; ctx.lineWidth = 1.5; ctx.setLineDash([4, 5]);
       ctx.beginPath(); pts.forEach(([x, y], k) => { const [px, py] = toS(x, y); k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke(); ctx.setLineDash([]);
       const [lx, ly] = toS(pts[pts.length - 1][0], pts[pts.length - 1][1]);
       ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(lx, ly, 3.5, 0, 7); ctx.fill();
@@ -3395,11 +3404,11 @@ Lab.register((() => {
     const C = Lab.C, L = C.light, full = fieldWidth(), x0 = -14;
     const mw = Math.min(220, W - 24), mx = (W - mw) / 2, my = H - 16, sc = mw / full;
     const X = x => mx + (x - x0) * sc;
-    ctx.fillStyle = L ? 'rgba(255,255,255,0.82)' : 'rgba(8,9,30,0.66)'; Lab.draw.rr(ctx, mx - 6, my - 7, mw + 12, 14, 7); ctx.fill();
+    ctx.fillStyle = L ? 'rgba(255,255,255,0.82)' : 'rgba(13,20,24,0.66)'; Lab.draw.rr(ctx, mx - 6, my - 7, mw + 12, 14, 7); ctx.fill();
     ctx.fillStyle = L ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.14)'; ctx.fillRect(mx, my - 0.5, mw, 1);
     ctx.strokeStyle = C.accent; ctx.lineWidth = 1.5; Lab.draw.rr(ctx, X(cam.x0), my - 5, cam.w * sc, 10, 3); ctx.stroke();
     ctx.fillStyle = C.text; ctx.fillRect(X(0) - 1.5, my - 4, 3, 8);
-    lv.walls.forEach(w => { ctx.fillStyle = L ? '#8a7e6e' : '#a89cc0'; ctx.fillRect(X(w.x), my - 4, Math.max(2, w.w * sc), 8); });
+    lv.walls.forEach(w => { ctx.fillStyle = L ? '#8a7e6e' : '#a1b0bb'; ctx.fillRect(X(w.x), my - 4, Math.max(2, w.w * sc), 8); });
     ctx.fillStyle = C.accent3; ctx.fillRect(X(lv.target.x - lv.target.w / 2), my - 4, lv.target.w * sc, 8);
     history.forEach(pts => { const [lx] = pts[pts.length - 1]; ctx.fillStyle = C.accent2; ctx.beginPath(); ctx.arc(X(lx), my, 2.2, 0, 7); ctx.fill(); });
   }
@@ -3431,11 +3440,11 @@ Lab.register((() => {
     if (p.mat === 'steel') { ctx.strokeStyle = '#4a5468'; ctx.lineWidth = Math.max(1.5, aw * 0.35); for (let k = 0.25; k < 1; k += 0.25) { const bx = px + (tx - px) * k, byy = py + (ty - py) * k; ctx.beginPath(); ctx.arc(bx, byy, aw * 0.55, 0, 7); ctx.stroke(); } }
     // counterweight box with iron bands
     const cs = Math.max(8, Math.cbrt(p.Mw) * s * 0.11);
-    ctx.strokeStyle = '#3a3a48'; ctx.lineWidth = 1.5; line(cx, cy, cx, cy + cs * 0.25);
-    const cg = ctx.createLinearGradient(cx - cs / 2, 0, cx + cs / 2, 0); cg.addColorStop(0, '#5a5a6e'); cg.addColorStop(0.5, '#8a8aa0'); cg.addColorStop(1, '#4a4a5c');
+    ctx.strokeStyle = '#3d4144'; ctx.lineWidth = 1.5; line(cx, cy, cx, cy + cs * 0.25);
+    const cg = ctx.createLinearGradient(cx - cs / 2, 0, cx + cs / 2, 0); cg.addColorStop(0, '#5f6569'); cg.addColorStop(0.5, '#8d969d'); cg.addColorStop(1, '#4e5458');
     ctx.fillStyle = cg; Lab.draw.rr(ctx, cx - cs / 2, cy + cs * 0.25, cs, cs, Math.max(2, cs * 0.12)); ctx.fill();
-    ctx.fillStyle = '#2e2e3a'; ctx.fillRect(cx - cs / 2, cy + cs * 0.45, cs, Math.max(1.5, cs * 0.08)); ctx.fillRect(cx - cs / 2, cy + cs * 1.0, cs, Math.max(1.5, cs * 0.08));
-    if (cs > 22) { ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.max(8, cs * 0.28)}px ui-rounded, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.Mw >= 1000 ? (p.Mw / 1000).toFixed(1) + 't' : p.Mw, cx, cy + cs * 0.75); }
+    ctx.fillStyle = '#313437'; ctx.fillRect(cx - cs / 2, cy + cs * 0.45, cs, Math.max(1.5, cs * 0.08)); ctx.fillRect(cx - cs / 2, cy + cs * 1.0, cs, Math.max(1.5, cs * 0.08));
+    if (cs > 22) { ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.max(8, cs * 0.28)}px Archivo, system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(p.Mw >= 1000 ? (p.Mw / 1000).toFixed(1) + 't' : p.Mw, cx, cy + cs * 0.75); }
     ctx.fillStyle = '#e8e0d0'; ctx.beginPath(); ctx.arc(px, py, Math.max(2.5, s * 0.2), 0, 7); ctx.fill();
     ctx.fillStyle = '#3a2a20'; ctx.beginPath(); ctx.arc(px, py, Math.max(1, s * 0.08), 0, 7); ctx.fill();
     if (!shot || state === 'swing') {

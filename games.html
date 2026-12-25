@@ -7,7 +7,8 @@
 <meta name="description" content="Play free online puzzle and strategy games including Sudoku, Minesweeper, and more. No downloads or accounts needed.">
 <link rel="canonical" href="https://thefreefix.com/games.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Free Online Games - TheFreeFix.com">
 <meta property="og:description" content="Play free online puzzle and strategy games including Sudoku, Minesweeper, and more.">
@@ -63,163 +64,97 @@
 </script>
 <link rel="stylesheet" href="theme.css">
 <style>
-  .listing-page {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding-bottom: 32px;
-  }
-  .listing-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
-    max-width: 700px;
-    width: 100%;
-    padding: 0 16px;
-  }
-  .listing-card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    box-shadow: var(--shadow);
-  }
-  .listing-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px var(--accent);
-  }
-  .listing-card .card-icon { font-size: 48px; line-height: 1; }
-  .listing-card .card-name { font-size: 18px; font-weight: 700; }
-  .listing-card .card-desc { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
-  .listing-card.coming-soon { opacity: 0.4; pointer-events: none; }
-  .listing-card.coming-soon .card-name::after {
-    content: ' (Soon)';
-    font-size: 10px;
-    color: var(--accent2);
-    font-weight: 600;
-  }
+  .game-tiles { grid-template-columns: 1fr 1fr; gap: 20px 14px; }
+  .game-tile .t-name { font-size: 16px; }
+  .game-tile.wide { grid-column: 1 / -1; }
+  @media (min-width: 640px) { .game-tiles { grid-template-columns: repeat(4, 1fr); gap: 28px 20px; } .game-tile.wide svg { aspect-ratio: 5; } }
 </style>
 </head>
 <body>
-  <div class="listing-page">
-    <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html" aria-current="page">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+  </div>
 
-    <header class="game-header">
-      <div class="header-left">
-        <a href="index.html" class="back-btn" title="Back to home" aria-label="Back to home">&#x2190;</a>
-        <h1 class="logo">Games</h1>
-      </div>
-      <div class="header-btns">
-        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
-      </div>
-    </header>
-
-    <div style="height:16px"></div>
-
-    <!-- Ad Slot 1: Top Banner -->
-    <div class="ad-slot ad-content"></div>
-    <div style="height:16px"></div>
-
-    <main>
-    <div class="listing-grid">
-      <a href="sudoku.html" class="listing-card">
-        <div class="card-icon">&#x1f9e9;</div>
-        <div class="card-name">Sudoku</div>
-        <div class="card-desc">Classic number puzzle with 4 difficulty levels</div>
+  <main class="hub">
+    <h1>Games</h1>
+    <div class="game-tiles">
+      <a href="sudoku.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#sudoku"/></svg>
+        <span class="t-name">Sudoku</span>
+        <span class="t-desc">Four levels, notes and hints</span>
       </a>
-
-      <a href="minesweeper.html" class="listing-card">
-        <div class="card-icon">&#x1f4a3;</div>
-        <div class="card-name">Minesweeper</div>
-        <div class="card-desc">Clear the minefield without detonating</div>
+      <a href="minesweeper.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#minesweeper"/></svg>
+        <span class="t-name">Minesweeper</span>
+        <span class="t-desc">Clear the field without hitting a mine</span>
       </a>
-
-      <a href="2048.html" class="listing-card">
-        <div class="card-icon">&#x1f522;</div>
-        <div class="card-name">2048</div>
-        <div class="card-desc">Slide and merge tiles to reach 2048</div>
+      <a href="solitaire.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#solitaire"/></svg>
+        <span class="t-name">Solitaire</span>
+        <span class="t-desc">Klondike, Spider and FreeCell</span>
       </a>
-
-      <a href="word-leap.html" class="listing-card">
-        <div class="card-icon">&#x1f520;</div>
-        <div class="card-name">Word Leap</div>
-        <div class="card-desc">Guess the 5-letter word in 6 tries</div>
+      <a href="2048.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#2048"/></svg>
+        <span class="t-name">2048</span>
+        <span class="t-desc">Slide and merge tiles to reach 2048</span>
       </a>
-
-      <a href="block-drop.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="bd1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="bd2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#ff5e94"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient><linearGradient id="bd3" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#00e6b8"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs><rect x="3" y="2" width="12" height="12" rx="2" fill="url(#bd1)"/><rect x="17" y="2" width="12" height="12" rx="2" fill="url(#bd1)"/><rect x="17" y="16" width="12" height="12" rx="2" fill="url(#bd1)"/><rect x="3" y="30" width="12" height="12" rx="2" fill="url(#bd2)"/><rect x="17" y="30" width="12" height="12" rx="2" fill="url(#bd2)"/><rect x="31" y="30" width="12" height="12" rx="2" fill="url(#bd2)"/><rect x="31" y="16" width="12" height="12" rx="2" fill="url(#bd3)"/><rect x="31" y="2" width="12" height="12" rx="2" fill="url(#bd3)"/></svg></div>
-        <div class="card-name">Block Drop</div>
-        <div class="card-desc">Stack, rotate, and clear falling blocks</div>
+      <a href="word-leap.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#word-leap"/></svg>
+        <span class="t-name">Word Leap</span>
+        <span class="t-desc">Guess the five-letter word in six tries</span>
       </a>
-
-      <a href="chess-puzzles.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="cp1" x1="12" y1="0" x2="36" y2="48"><stop stop-color="#f0c040"/><stop offset="1" stop-color="#d4a017"/></linearGradient></defs><path d="M24 6c-2 0-3.5 1.5-3.5 3.5 0 .8.3 1.5.7 2.1L16 18l4 1-3 5h-3l-2 8v4h24v-4l-2-8h-3l-3-5 4-1-5.2-6.4c.4-.6.7-1.3.7-2.1C27.5 7.5 26 6 24 6z" fill="url(#cp1)"/><rect x="14" y="38" width="20" height="4" rx="1" fill="url(#cp1)" opacity="0.7"/></svg></div>
-        <div class="card-name">Chess Puzzles</div>
-        <div class="card-desc">Solve 20,000 tactical chess puzzles</div>
+      <a href="chess-puzzles.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#chess-puzzles"/></svg>
+        <span class="t-name">Chess Puzzles</span>
+        <span class="t-desc">20,000 tactics, beginner to master</span>
       </a>
-
-      <a href="memory-match.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="mm1" x1="0" y1="0" x2="40" y2="48"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#ff5e94"/></linearGradient><linearGradient id="mm2" x1="8" y1="0" x2="48" y2="48"><stop stop-color="#ff5e94"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><rect x="2" y="6" width="22" height="30" rx="3" fill="url(#mm1)" transform="rotate(-8 13 21)"/><text x="13" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="white" transform="rotate(-8 13 21)">?</text><rect x="24" y="6" width="22" height="30" rx="3" fill="url(#mm2)" transform="rotate(8 35 21)"/><text x="35" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="white" transform="rotate(8 35 21)">?</text></svg></div>
-        <div class="card-name">Memory Match</div>
-        <div class="card-desc">Flip cards and find matching pairs</div>
+      <a href="nonograms.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#nonograms"/></svg>
+        <span class="t-name">Nonograms</span>
+        <span class="t-desc">Fill the grid from number clues</span>
       </a>
-
-      <a href="solitaire.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="so1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#1a8c5e"/><stop offset="1" stop-color="#00e6b8"/></linearGradient><linearGradient id="so2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#cc2244"/><stop offset="1" stop-color="#ff5e94"/></linearGradient></defs><rect x="4" y="4" width="20" height="28" rx="3" fill="url(#so1)" transform="rotate(-12 14 18)"/><text x="14" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="white" transform="rotate(-12 14 18)">&#9824;</text><rect x="16" y="6" width="20" height="28" rx="3" fill="url(#so2)" transform="rotate(0 26 20)"/><text x="26" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="white">&#9829;</text><rect x="26" y="8" width="20" height="28" rx="3" fill="url(#so1)" transform="rotate(10 36 22)"/><text x="36" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="white" transform="rotate(10 36 22)">&#9830;</text></svg></div>
-        <div class="card-name">Solitaire</div>
-        <div class="card-desc">Klondike, Spider, and FreeCell card games</div>
+      <a href="block-drop.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#block-drop"/></svg>
+        <span class="t-name">Block Drop</span>
+        <span class="t-desc">Stack, rotate and clear falling blocks</span>
       </a>
-
-      <a href="nonograms.html" class="listing-card">
-        <div class="card-icon">&#x1f5bc;&#xfe0f;</div>
-        <div class="card-name">Nonograms</div>
-        <div class="card-desc">Solve picture logic puzzles with number clues</div>
+      <a href="bubble-shooter.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#bubble-shooter"/></svg>
+        <span class="t-name">Bubble Shooter</span>
+        <span class="t-desc">Aim and match three or more</span>
       </a>
-
-      <a href="brick-smash.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="bb1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#ff5e94"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient><linearGradient id="bb2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="bb3" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#00e6b8"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs><rect x="2" y="4" width="13" height="6" rx="2" fill="url(#bb1)"/><rect x="17" y="4" width="13" height="6" rx="2" fill="url(#bb2)"/><rect x="32" y="4" width="13" height="6" rx="2" fill="url(#bb3)"/><rect x="2" y="12" width="13" height="6" rx="2" fill="url(#bb2)"/><rect x="17" y="12" width="13" height="6" rx="2" fill="url(#bb3)"/><rect x="32" y="12" width="13" height="6" rx="2" fill="url(#bb1)"/><circle cx="24" cy="30" r="4" fill="white"/><rect x="14" y="40" width="20" height="5" rx="2.5" fill="url(#bb2)"/></svg></div>
-        <div class="card-name">Brick Smash</div>
-        <div class="card-desc">Smash bricks with a bouncing ball</div>
+      <a href="brick-smash.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#brick-smash"/></svg>
+        <span class="t-name">Brick Smash</span>
+        <span class="t-desc">Clear the wall with a bouncing ball</span>
       </a>
-
-      <a href="bubble-shooter.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="bs1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="bs2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#ff5e94"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient><linearGradient id="bs3" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#00e6b8"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs><circle cx="16" cy="12" r="8" fill="url(#bs1)"/><circle cx="32" cy="12" r="8" fill="url(#bs2)"/><circle cx="24" cy="26" r="8" fill="url(#bs3)"/><circle cx="8" cy="26" r="8" fill="url(#bs2)"/><circle cx="40" cy="26" r="8" fill="url(#bs1)"/><polygon points="24,46 20,38 28,38" fill="url(#bs1)" opacity="0.6"/></svg></div>
-        <div class="card-name">Bubble Shooter</div>
-        <div class="card-desc">Aim, shoot, and match 3+ bubbles to pop them</div>
+      <a href="pipe-dream.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#pipe-dream"/></svg>
+        <span class="t-name">Pipe Dream</span>
+        <span class="t-desc">Lay pipe before the water arrives</span>
       </a>
-
-      <a href="pipe-dream.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="pd1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="pd2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#00e6b8"/><stop offset="1" stop-color="#5eead4"/></linearGradient><linearGradient id="pd3" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#ff5e94"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><rect x="24" y="3" width="13" height="10" rx="2" fill="url(#pd3)"/><rect x="27" y="3" width="10" height="13" rx="2" fill="url(#pd3)"/><rect x="24" y="6" width="10" height="4" rx="1" fill="url(#pd2)" opacity="0.85"/><rect x="30" y="8" width="4" height="8" rx="1" fill="url(#pd2)" opacity="0.85"/><rect x="27" y="16" width="10" height="13" rx="2" fill="url(#pd1)"/><rect x="24" y="19" width="13" height="10" rx="2" fill="url(#pd1)"/><rect x="30" y="16" width="4" height="8" rx="1" fill="url(#pd2)" opacity="0.85"/><rect x="24" y="22" width="10" height="4" rx="1" fill="url(#pd2)" opacity="0.85"/><rect x="11" y="19" width="13" height="10" rx="2" fill="url(#pd1)"/><rect x="11" y="19" width="10" height="13" rx="2" fill="url(#pd1)"/><rect x="14" y="22" width="10" height="4" rx="1" fill="url(#pd2)" opacity="0.85"/><rect x="14" y="24" width="4" height="8" rx="1" fill="url(#pd2)" opacity="0.85"/><rect x="11" y="32" width="10" height="13" rx="2" fill="url(#pd3)"/><rect x="11" y="35" width="13" height="10" rx="2" fill="url(#pd3)"/><rect x="14" y="32" width="4" height="8" rx="1" fill="url(#pd2)" opacity="0.85"/><rect x="14" y="38" width="10" height="4" rx="1" fill="url(#pd2)" opacity="0.85"/></svg></div>
-        <div class="card-name">Pipe Dream</div>
-        <div class="card-desc">Connect pipes before water flows through</div>
+      <a href="memory-match.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#memory-match"/></svg>
+        <span class="t-name">Memory Match</span>
+        <span class="t-desc">Flip cards and find the pairs</span>
       </a>
-
-      <a href="engineering-lab.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none"><defs><linearGradient id="el1" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="el2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#00e6b8"/><stop offset="1" stop-color="#5eead4"/></linearGradient><linearGradient id="el3" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#ff5e94"/><stop offset="1" stop-color="#ff8fb4"/></linearGradient></defs><rect x="3" y="30" width="42" height="4" rx="2" fill="url(#el1)"/><path d="M6 30 L15 18 L24 30 L33 18 L42 30 M15 18 L33 18" stroke="url(#el2)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="15" cy="18" r="2.5" fill="url(#el3)"/><circle cx="33" cy="18" r="2.5" fill="url(#el3)"/><circle cx="24" cy="30" r="2.5" fill="url(#el3)"/><path d="M24 4 l2.2 3.6 4.1-0.4 -1.4 3.9 3 2.9 -4 1 -0.3 4.1 -3.6-2.2 -3.6 2.2 -0.3-4.1 -4-1 3-2.9 -1.4-3.9 4.1 0.4z" fill="url(#el1)" opacity="0.85"/><circle cx="24" cy="10.5" r="2" fill="#0a0a1a" opacity="0.6"/><rect x="5" y="36" width="5" height="9" rx="1" fill="url(#el1)" opacity="0.7"/><rect x="38" y="36" width="5" height="9" rx="1" fill="url(#el1)" opacity="0.7"/></svg></div>
-        <div class="card-name">Engineering Lab</div>
-        <div class="card-desc">Bridges, circuits, gears, coasters, rockets &amp; catapults</div>
+      <a href="engineering-lab.html" class="game-tile wide">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="icons.svg#engineering-lab-wide"/></svg>
+        <span class="t-name">Engineering Lab</span>
+        <span class="t-desc">Build bridges, circuits, gears, coasters, rockets and catapults</span>
       </a>
     </div>
-    </main>
+  </main>
 
-    <div style="height:16px"></div>
+  <!-- Ad slot, hidden while ads are off -->
+  <div class="ad-slot ad-bottom"></div>
 
-    <!-- Ad Slot 2: Bottom Banner -->
-    <div class="ad-slot ad-bottom"></div>
-    </div>
-
-    <footer class="site-footer">
+  <footer class="site-footer">
       <nav aria-label="Footer">
       <a href="about.html">About</a>
       <span class="footer-sep">&middot;</span>
@@ -232,7 +167,6 @@
       <a href="https://x.com/TheFreeFix" target="_blank" rel="noopener">X</a>
       </nav>
     </footer>
-  </div>
 
   <script src="theme.js"></script>
   <script>GameTheme.init();</script>

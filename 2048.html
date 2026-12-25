@@ -7,7 +7,8 @@
 <meta name="description" content="Play 2048 online for free. Slide and merge tiles to reach 2048. No downloads, no accounts — just play in your browser.">
 <link rel="canonical" href="https://thefreefix.com/2048.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="2048 - Free Online Puzzle Game | TheFreeFix.com">
 <meta property="og:description" content="Play 2048 online for free. Slide and merge tiles to reach 2048.">
@@ -141,73 +142,22 @@
 
   /* Tile sizes — calculated by JS based on container */
   /* Tile value colors */
-  .tile[data-value="2"] {
-    background: #8b7fdf;
-    color: #fff;
-  }
-  .tile[data-value="4"] {
-    background: #7b6fff;
-    color: #fff;
-  }
-  .tile[data-value="8"] {
-    background: #ff8c5a;
-    color: #fff;
-  }
-  .tile[data-value="16"] {
-    background: #ff6b3d;
-    color: #fff;
-  }
-  .tile[data-value="32"] {
-    background: #ff5e94;
-    color: #fff;
-  }
-  .tile[data-value="64"] {
-    background: #e04580;
-    color: #fff;
-  }
-  .tile[data-value="128"] {
-    background: linear-gradient(135deg, #7b6fff, #ff5e94);
-    color: #fff;
-    box-shadow: 0 0 20px rgba(123, 111, 255, 0.4);
-  }
-  .tile[data-value="256"] {
-    background: linear-gradient(135deg, #ff5e94, #00e6b8);
-    color: #fff;
-    box-shadow: 0 0 24px rgba(255, 94, 148, 0.4);
-  }
-  .tile[data-value="512"] {
-    background: linear-gradient(135deg, #00e6b8, #7b6fff);
-    color: #fff;
-    box-shadow: 0 0 28px rgba(0, 230, 184, 0.4);
-  }
-  .tile[data-value="1024"] {
-    background: linear-gradient(135deg, #ffb347, #ff6b6b);
-    color: #fff;
-    box-shadow: 0 0 32px rgba(255, 179, 71, 0.5);
-  }
-  .tile[data-value="2048"] {
-    background: linear-gradient(135deg, #ffb347, #ff5e94, #7b6fff);
-    color: #fff;
-    box-shadow: 0 0 40px rgba(255, 179, 71, 0.6);
-    font-weight: 900;
-  }
+  .tile[data-value="2"] { background: #d5dade; color: #1c1f22; }
+  .tile[data-value="4"] { background: #b4c3ce; color: #1c1f22; }
+  .tile[data-value="8"] { background: #8cc0e0; color: #1c1f22; }
+  .tile[data-value="16"] { background: #5a9fcb; color: #1c1f22; }
+  .tile[data-value="32"] { background: #2f6f9f; color: #fff; }
+  .tile[data-value="64"] { background: #1f4f78; color: #fff; }
+  .tile[data-value="128"] { background: #f0a08c; color: #1c1f22; }
+  .tile[data-value="256"] { background: #e0705a; color: #1c1f22; }
+  .tile[data-value="512"] { background: #b83f2b; color: #fff; }
+  .tile[data-value="1024"] { background: #e58f3c; color: #1c1f22; }
+  .tile[data-value="2048"] { background: #f2bd3d; color: #1c1f22; }
   /* Super tiles (beyond 2048) */
-  .tile.super {
-    background: linear-gradient(135deg, #7b6fff, #ff5e94, #00e6b8, #ffb347);
-    color: #fff;
-    box-shadow: 0 0 48px rgba(123, 111, 255, 0.6);
-    font-weight: 900;
-  }
+  .tile.super { background: #ffffff; color: #1c1f22; box-shadow: inset 0 0 0 4px #f2bd3d; }
 
-  /* Light mode tile adjustments */
-  [data-theme="light"] .tile[data-value="2"] {
-    background: #b0a6f0;
-    color: #fff;
-  }
-  [data-theme="light"] .tile[data-value="4"] {
-    background: #9a8ce8;
-    color: #fff;
-  }
+  [data-theme="light"] .tile[data-value="2"] { background: #c3cbd1; }
+  [data-theme="light"] .tile[data-value="4"] { background: #a3b5c2; }
 
   /* ===========================
      SCORE DISPLAY
@@ -221,11 +171,9 @@
     min-width: 72px;
   }
   .score-chip .label {
-    font-size: 9px;
+    font-size: 11px;
     color: var(--text-dim);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
   }
   .score-chip .value {
     font-size: 18px;
@@ -234,10 +182,7 @@
     font-variant-numeric: tabular-nums;
   }
   .score-chip .value.accent {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--text);
   }
 
   /* Score add animation */
@@ -265,17 +210,13 @@
     justify-content: center;
     flex-direction: column;
     gap: 16px;
-    backdrop-filter: blur(4px);
     animation: fadeIn 0.3s ease;
   }
   .game-message.active { display: flex; }
   .game-message h2 {
     font-size: 32px;
     font-weight: 800;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--text);
   }
   .game-message p {
     color: var(--text-dim);
@@ -352,7 +293,13 @@
 </head>
 <body>
   <div class="game-page">
-    <a href="index.html" class="site-brand">TheFreeFix.com</a>
+    <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
     <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -365,8 +312,8 @@
       </div>
       <div class="header-btns">
         <a href="2048-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
-        <button class="icon-btn" id="newGameBtn" title="New game">&#x1f504;</button>
-        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+        <button class="icon-btn" id="newGameBtn" title="New game"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
       </div>
     </header>
     <p class="page-subtitle">Slide and merge numbered tiles to reach 2048. Free, keyboard or swipe controls, saves your best score locally.</p>
@@ -447,15 +394,15 @@
     <h2>More games like this</h2>
     <div class="related-grid">
       <a href="block-drop.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f7e6;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#block-drop"/></svg></span>
         <span class="r-name">Block Drop</span>
       </a>
       <a href="word-leap.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f520;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#word-leap"/></svg></span>
         <span class="r-name">Word Leap</span>
       </a>
       <a href="sudoku.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f9e9;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#sudoku"/></svg></span>
         <span class="r-name">Sudoku</span>
       </a>
     </div>

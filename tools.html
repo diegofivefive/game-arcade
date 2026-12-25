@@ -7,7 +7,8 @@
 <meta name="description" content="Free online tools and calculators. QR codes, word counter, PDF tools, color palettes, image compression, and more. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/tools.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Free Online Tools & Calculators - TheFreeFix.com">
 <meta property="og:description" content="Free online tools and calculators. Handy utilities with no downloads or sign-ups needed.">
@@ -65,175 +66,119 @@
 }
 </script>
 <link rel="stylesheet" href="theme.css">
-<style>
-  .listing-page {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding-bottom: 32px;
-  }
-  .listing-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 16px;
-    max-width: 700px;
-    width: 100%;
-    padding: 0 16px;
-  }
-  .listing-card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-lg);
-    padding: 24px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    box-shadow: var(--shadow);
-  }
-  .listing-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--accent);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px var(--accent);
-  }
-  .listing-card .card-icon { font-size: 48px; line-height: 1; }
-  .listing-card .card-name { font-size: 18px; font-weight: 700; }
-  .listing-card .card-desc { font-size: 12px; color: var(--text-dim); line-height: 1.4; }
-</style>
 </head>
 <body>
-  <div class="listing-page">
-    <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html" aria-current="page">Tools</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+  </div>
 
-    <header class="game-header">
-      <div class="header-left">
-        <a href="index.html" class="back-btn" title="Back to home" aria-label="Back to home">&#x2190;</a>
-        <h1 class="logo">Tools</h1>
-      </div>
-      <div class="header-btns">
-        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
-      </div>
-    </header>
-
-    <div style="height:16px"></div>
-
-    <!-- Ad Slot 1: Top Banner -->
-    <div class="ad-slot ad-content"></div>
-    <div style="height:16px"></div>
-
-    <main>
-    <div class="listing-grid">
-      <a href="qr-code-generator.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="qrG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#ff5e94"/></linearGradient></defs><rect x="4" y="4" width="16" height="16" rx="2" stroke="url(#qrG)" stroke-width="3" fill="none"/><rect x="8" y="8" width="8" height="8" rx="1" fill="url(#qrG)"/><rect x="28" y="4" width="16" height="16" rx="2" stroke="url(#qrG)" stroke-width="3" fill="none"/><rect x="32" y="8" width="8" height="8" rx="1" fill="url(#qrG)"/><rect x="4" y="28" width="16" height="16" rx="2" stroke="url(#qrG)" stroke-width="3" fill="none"/><rect x="8" y="32" width="8" height="8" rx="1" fill="url(#qrG)"/><rect x="28" y="28" width="4" height="4" rx="0.5" fill="url(#qrG)"/><rect x="36" y="28" width="4" height="4" rx="0.5" fill="url(#qrG)"/><rect x="28" y="36" width="4" height="4" rx="0.5" fill="url(#qrG)"/><rect x="36" y="36" width="8" height="8" rx="0.5" fill="url(#qrG)"/><rect x="28" y="44" width="4" height="0" rx="0.5" fill="url(#qrG)"/><rect x="24" y="4" width="2" height="4" rx="0.5" fill="url(#qrG)"/><rect x="24" y="12" width="2" height="4" rx="0.5" fill="url(#qrG)"/><rect x="4" y="24" width="4" height="2" rx="0.5" fill="url(#qrG)"/><rect x="12" y="24" width="4" height="2" rx="0.5" fill="url(#qrG)"/><rect x="24" y="24" width="4" height="2" rx="0.5" fill="url(#qrG)"/><rect x="32" y="32" width="2" height="2" rx="0.5" fill="url(#qrG)"/></svg></div>
-        <div class="card-name">QR Code Generator & Reader</div>
-        <div class="card-desc">Generate and read QR codes for URLs, text, and more</div>
-      </a>
-
-      <a href="word-counter.html" class="listing-card">
-        <div class="card-icon">&#x1f4dd;</div>
-        <div class="card-name">Word Counter</div>
-        <div class="card-desc">Count words, characters, sentences, and more</div>
-      </a>
-
-      <a href="pdf-merge-split.html" class="listing-card">
-        <div class="card-icon">&#x1f4c4;</div>
-        <div class="card-name">PDF Merge &amp; Split</div>
-        <div class="card-desc">Merge multiple PDFs or split pages — all in your browser</div>
-      </a>
-
-      <a href="color-palette-generator.html" class="listing-card">
-        <div class="card-icon">&#x1f3a8;</div>
-        <div class="card-name">Color Palette</div>
-        <div class="card-desc">Generate beautiful color palettes for your designs</div>
-      </a>
-
-      <a href="image-compressor.html" class="listing-card">
-        <div class="card-icon">&#x1f5bc;&#xfe0f;</div>
-        <div class="card-name">Image Compressor</div>
-        <div class="card-desc">Compress JPEG, PNG, and WebP images in your browser</div>
-      </a>
-
-      <a href="json-formatter.html" class="listing-card">
-        <div class="card-icon">&#x1f4cb;</div>
-        <div class="card-name">JSON Formatter</div>
-        <div class="card-desc">Format, validate, and minify JSON instantly</div>
-      </a>
-
-      <a href="currency-converter.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ccG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#ff5e94"/></linearGradient></defs><circle cx="18" cy="18" r="13" stroke="url(#ccG)" stroke-width="2.5" fill="none"/><text x="18" y="23" text-anchor="middle" fill="url(#ccG)" font-size="16" font-weight="700" font-family="system-ui,sans-serif">$</text><circle cx="30" cy="30" r="13" stroke="url(#ccG)" stroke-width="2.5" fill="none"/><text x="30" y="35" text-anchor="middle" fill="url(#ccG)" font-size="16" font-weight="700" font-family="system-ui,sans-serif">&euro;</text><path d="M38 10l3-3m0 0l3 3m-3-3v8" stroke="url(#ccG)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 38l-3 3m0 0l-3-3m3 3v-8" stroke="url(#ccG)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="card-name">Currency Converter</div>
-        <div class="card-desc">Convert between 30+ currencies with daily rates</div>
-      </a>
-
-      <a href="document-templates.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="dtG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#ff5e94"/></linearGradient></defs><rect x="8" y="4" width="26" height="36" rx="2" stroke="url(#dtG)" stroke-width="2.5" fill="none"/><line x1="14" y1="14" x2="28" y2="14" stroke="url(#dtG)" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="20" x2="28" y2="20" stroke="url(#dtG)" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="26" x2="22" y2="26" stroke="url(#dtG)" stroke-width="2" stroke-linecap="round"/><circle cx="34" cy="34" r="10" fill="var(--bg, #0a0a1a)" stroke="url(#dtG)" stroke-width="2.5"/><path d="M34 29v5l3 3" stroke="url(#dtG)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="card-name">Document Templates</div>
-        <div class="card-desc">Generate professional PDFs from 20+ templates</div>
-      </a>
-
-      <a href="pomodoro-timer.html" class="listing-card">
-        <div class="card-icon">&#x1f345;</div>
-        <div class="card-name">Pomodoro Timer</div>
-        <div class="card-desc">Stay focused with customizable work and break intervals</div>
-      </a>
-
-      <a href="password-generator.html" class="listing-card">
-        <div class="card-icon">&#x1f512;</div>
-        <div class="card-name">Password Generator</div>
-        <div class="card-desc">Generate strong, secure passwords instantly</div>
-      </a>
-
-      <a href="unit-converter.html" class="listing-card">
-        <div class="card-icon">&#x1f4d0;</div>
-        <div class="card-name">Unit Converter</div>
-        <div class="card-desc">Convert length, weight, temperature, and more</div>
-      </a>
-
-      <a href="excuse-generator.html" class="listing-card">
-        <div class="card-icon">&#x1f921;</div>
-        <div class="card-name">Excuse Generator</div>
-        <div class="card-desc">Generate hilarious excuses from plausible to unhinged</div>
-      </a>
-
-      <a href="metadata-stripper.html" class="listing-card">
-        <div class="card-icon">&#x1f6e1;&#xfe0f;</div>
-        <div class="card-name">Metadata Stripper</div>
-        <div class="card-desc">Remove EXIF data from images before sharing</div>
-      </a>
-
-      <a href="regex-tester.html" class="listing-card">
-        <div class="card-icon">&#x1f50d;</div>
-        <div class="card-name">Regex Tester</div>
-        <div class="card-desc">Test and debug regular expressions in real time</div>
-      </a>
-
-      <a href="ascii-art-generator.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="aaG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#ff5e94"/></linearGradient></defs><rect x="4" y="4" width="40" height="40" rx="4" stroke="url(#aaG)" stroke-width="2.5" fill="none"/><text x="24" y="15" text-anchor="middle" fill="url(#aaG)" font-size="7" font-family="Consolas,monospace" font-weight="700" letter-spacing="0.5">.:#:.</text><text x="24" y="22" text-anchor="middle" fill="url(#aaG)" font-size="7" font-family="Consolas,monospace" font-weight="700" letter-spacing="0.5">:@@@:</text><text x="24" y="29" text-anchor="middle" fill="url(#aaG)" font-size="7" font-family="Consolas,monospace" font-weight="700" letter-spacing="0.5">#@@@#</text><text x="24" y="36" text-anchor="middle" fill="url(#aaG)" font-size="7" font-family="Consolas,monospace" font-weight="700" letter-spacing="0.5">:@@@:</text><text x="24" y="43" text-anchor="middle" fill="url(#aaG)" font-size="7" font-family="Consolas,monospace" font-weight="700" letter-spacing="0.5">.:#:.</text></svg></div>
-        <div class="card-name">ASCII Text Art Generator</div>
-        <div class="card-desc">Turn images into text-based ASCII art in your browser</div>
-      </a>
-
-      <a href="barcode-generator.html" class="listing-card">
-        <div class="card-icon"><svg aria-hidden="true" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bcG" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7b6fff"/><stop offset="1" stop-color="#ff5e94"/></linearGradient></defs><rect x="6" y="8" width="2.5" height="32" rx="0.5" fill="url(#bcG)"/><rect x="11" y="8" width="1.5" height="32" rx="0.3" fill="url(#bcG)"/><rect x="15" y="8" width="3" height="32" rx="0.5" fill="url(#bcG)"/><rect x="20.5" y="8" width="1.5" height="32" rx="0.3" fill="url(#bcG)"/><rect x="24" y="8" width="2.5" height="32" rx="0.5" fill="url(#bcG)"/><rect x="29" y="8" width="1.5" height="32" rx="0.3" fill="url(#bcG)"/><rect x="32.5" y="8" width="3" height="32" rx="0.5" fill="url(#bcG)"/><rect x="38" y="8" width="1.5" height="32" rx="0.3" fill="url(#bcG)"/><rect x="41.5" y="8" width="2" height="32" rx="0.3" fill="url(#bcG)"/></svg></div>
-        <div class="card-name">Barcode Generator</div>
-        <div class="card-desc">Create & read barcodes — Code 128, UPC-A, EAN-13, Code 39</div>
-      </a>
+  <main class="hub">
+    <h1>Tools</h1>
+    <div class="tool-groups">
+      <section>
+        <h2>Files and documents</h2>
+        <a href="document-templates.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#document-templates"/></svg>
+          <span class="t-name">Document Templates</span>
+          <span class="t-desc">Invoices, leases and letters as PDFs</span>
+        </a>
+        <a href="pdf-merge-split.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#pdf-merge-split"/></svg>
+          <span class="t-name">PDF Merge &amp; Split</span>
+          <span class="t-desc">Combine PDFs or pull pages out</span>
+        </a>
+        <a href="image-compressor.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#image-compressor"/></svg>
+          <span class="t-name">Image Compressor</span>
+          <span class="t-desc">Shrink JPEG, PNG and WebP files</span>
+        </a>
+        <a href="metadata-stripper.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#metadata-stripper"/></svg>
+          <span class="t-name">Metadata Stripper</span>
+          <span class="t-desc">Remove location and camera data from photos</span>
+        </a>
+      </section>
+      <section>
+        <h2>Generators</h2>
+        <a href="qr-code-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#qr-code-generator"/></svg>
+          <span class="t-name">QR Codes</span>
+          <span class="t-desc">Make them, or read one from a photo</span>
+        </a>
+        <a href="barcode-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#barcode-generator"/></svg>
+          <span class="t-name">Barcodes</span>
+          <span class="t-desc">Code 128, UPC-A, EAN-13 and Code 39</span>
+        </a>
+        <a href="password-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#password-generator"/></svg>
+          <span class="t-name">Password Generator</span>
+          <span class="t-desc">Strong random passwords</span>
+        </a>
+        <a href="color-palette-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#color-palette-generator"/></svg>
+          <span class="t-name">Color Palettes</span>
+          <span class="t-desc">Build a palette and export it to CSS</span>
+        </a>
+      </section>
+      <section>
+        <h2>Text and code</h2>
+        <a href="word-counter.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#word-counter"/></svg>
+          <span class="t-name">Word Counter</span>
+          <span class="t-desc">Words, characters and reading time</span>
+        </a>
+        <a href="json-formatter.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#json-formatter"/></svg>
+          <span class="t-name">JSON Formatter</span>
+          <span class="t-desc">Format, validate and minify</span>
+        </a>
+        <a href="regex-tester.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#regex-tester"/></svg>
+          <span class="t-name">Regex Tester</span>
+          <span class="t-desc">Test a pattern and see it explained</span>
+        </a>
+        <a href="ascii-art-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#ascii-art-generator"/></svg>
+          <span class="t-name">ASCII Art</span>
+          <span class="t-desc">Turn an image into text</span>
+        </a>
+      </section>
+      <section>
+        <h2>Everyday</h2>
+        <a href="currency-converter.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#currency-converter"/></svg>
+          <span class="t-name">Currency Converter</span>
+          <span class="t-desc">30+ currencies at daily rates</span>
+        </a>
+        <a href="unit-converter.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#unit-converter"/></svg>
+          <span class="t-name">Unit Converter</span>
+          <span class="t-desc">Length, weight, temperature and more</span>
+        </a>
+        <a href="pomodoro-timer.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#pomodoro-timer"/></svg>
+          <span class="t-name">Pomodoro Timer</span>
+          <span class="t-desc">Work and break intervals</span>
+        </a>
+        <a href="excuse-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#excuse-generator"/></svg>
+          <span class="t-name">Excuse Generator</span>
+          <span class="t-desc">Plausible to unhinged</span>
+        </a>
+      </section>
     </div>
-    </main>
+  </main>
 
-    <div style="height:16px"></div>
+  <!-- Ad slot, hidden while ads are off -->
+  <div class="ad-slot ad-bottom"></div>
 
-    <!-- Ad Slot 2: Bottom Banner -->
-    <div class="ad-slot ad-bottom"></div>
-    </div>
-
-    <footer class="site-footer">
+  <footer class="site-footer">
       <nav aria-label="Footer">
       <a href="about.html">About</a>
       <span class="footer-sep">&middot;</span>
@@ -246,7 +191,6 @@
       <a href="https://x.com/TheFreeFix" target="_blank" rel="noopener">X</a>
       </nav>
     </footer>
-  </div>
 
   <script src="theme.js"></script>
   <script>GameTheme.init();</script>

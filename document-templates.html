@@ -7,7 +7,8 @@
 <meta name="description" content="Free document templates — invoices, resumes, NDAs, leases, letters, and more. Fill in your details and download as PDF, Word, or text. No sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/document-templates.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <meta property="og:title" content="Free Document Templates - PDF, Word &amp; Text">
 <meta property="og:description" content="Free document templates. Fill in your details and download as PDF, Word, or text. Invoices, resumes, NDAs, leases, and more.">
 <meta property="og:type" content="website">
@@ -68,7 +69,7 @@
   .template-desc { font-size: 13px; color: var(--text-dim); margin: 6px 0 0; line-height: 1.4; }
 
   .template-form { width: 100%; display: flex; flex-direction: column; gap: 6px; }
-  .form-heading { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--card-border); }
+  .form-heading { font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--card-border); }
   .form-group { display: flex; flex-direction: column; gap: 3px; }
   .form-row { display: flex; gap: 8px; }
   .form-row .form-group { flex: 1; min-width: 0; }
@@ -95,11 +96,11 @@
   .filename-row input:focus { border-color: var(--accent); }
   .action-btns { display: flex; gap: 10px; width: 100%; align-items: stretch; }
   .share-btn { width: 48px; min-width: 48px; padding: 0; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--btn-bg); color: var(--text); font-size: 20px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
-  .share-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .share-btn:hover { border-color: var(--accent); color: var(--accent); }
   .share-btn:active { transform: translateY(0); }
   .share-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .download-btn { flex: 1; padding: 14px; border: none; border-radius: var(--radius-sm); background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.2s; }
-  .download-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .download-btn { flex: 1; padding: 14px; border: none; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.2s; }
+  .download-btn:hover { opacity: 0.9; }
   .download-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
   .reset-btn { padding: 14px 20px; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--btn-bg); color: var(--text-dim); font-size: 14px; font-family: inherit; cursor: pointer; transition: all 0.2s; }
   .reset-btn:hover { border-color: var(--accent2); color: var(--accent2); }
@@ -112,7 +113,7 @@
   @media (max-width: 400px) { .tool-content { padding: 0 12px; } }
 
   .template-browse { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--card-border); }
-  .browse-heading { font-size: 15px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin: 0 0 14px; }
+  .browse-heading { font-size: 15px; font-weight: 700; color: var(--accent); margin: 0 0 14px; }
   .browse-grid { display: flex; flex-wrap: wrap; gap: 8px; }
   .browse-link {
     padding: 6px 14px;
@@ -129,7 +130,13 @@
 </head>
 <body>
 <div class="game-page">
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
   <div class="ad-slot ad-content"></div>
   <main>
   <header class="game-header">
@@ -139,7 +146,7 @@
     </div>
     <div class="header-btns">
       <a href="document-templates-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Fill in details and download professional PDFs from 20+ free templates &mdash; invoices, leases, resumes, and more.</p>
@@ -199,15 +206,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="pdf-merge-split.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4c4;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#pdf-merge-split"/></svg></span>
         <span class="r-name">PDF Merge & Split</span>
       </a>
       <a href="word-counter.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4dd;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#word-counter"/></svg></span>
         <span class="r-name">Word Counter</span>
       </a>
       <a href="image-compressor.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f5bc;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#image-compressor"/></svg></span>
         <span class="r-name">Image Compressor</span>
       </a>
     </div>
@@ -1049,7 +1056,7 @@ function getFieldLabel(tmpl, fieldId) {
 function htmlCSS() {
   let c = '<style>';
   c += 'body{font-family:Calibri,Arial,sans-serif;max-width:700px;margin:40px auto;padding:0 20px;color:#000;line-height:1.5;font-size:10pt}';
-  c += 'h1{text-align:center;font-size:20pt;font-weight:bold;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:16px;letter-spacing:1px}';
+  c += 'h1{text-align:center;font-size:20pt;font-weight:bold;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:16px;}';
   c += 'h3{font-size:12pt;font-weight:bold;color:#000;padding-bottom:3px;margin:16px 0 6px}';
   c += 'table{width:100%;border-collapse:collapse;margin:10px 0}';
   c += 'th,td{border:1px solid #bbb;padding:6px 8px;text-align:left;font-size:9pt}';

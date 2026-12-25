@@ -7,7 +7,8 @@
 <meta name="description" content="How to play Engineering Lab: build truss bridges, wire LED circuits, design gear trains, shape roller coasters, stage rockets and tune catapults. Rules, tips and the real physics behind each lab.">
 <link rel="canonical" href="https://thefreefix.com/engineering-lab-info.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="How to Play Engineering Lab - TheFreeFix.com">
 <meta property="og:description" content="Rules, tips and the real physics behind the six Engineering Lab puzzles: bridges, circuits, gears, coasters, rockets and catapults.">
@@ -100,7 +101,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -112,7 +119,7 @@
         <h1 class="logo">Engineering Lab</h1>
       </div>
       <div class="header-btns">
-        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
       </div>
     </header>
 
@@ -122,15 +129,15 @@
       <h2>How to Play</h2>
       <p>Engineering Lab is six engineering puzzle games on one page. Pick a lab from the tabs, choose a level and read its objective. Then build a design, test it, and refine it. Each lab has six levels. Earning at least one star unlocks the next level, and your designs are saved automatically.</p>
 
-      <h3>🌉 Bridges</h3>
+      <h3>Bridges</h3>
       <ul>
         <li><strong>Build</strong> &mdash; Drag from one joint to another to place a member. On a touchscreen you can also tap two points in turn. Grey blocks are fixed anchors. Pinch with two fingers, or use the + and − buttons, to zoom in on big spans.</li>
         <li><strong>Materials</strong> &mdash; Road (the truck drives on it), Wood (cheap, weaker), Steel (strong, expensive) and Cable (very strong, but only resists pulling).</li>
-        <li><strong>Test</strong> &mdash; A truck drives across. Members glow from green to red as force builds, and they snap in tension or buckle in compression when overloaded.</li>
+        <li><strong>Test</strong> &mdash; A truck drives across. Members shift from blue to red as force builds, and they snap in tension or buckle in compression when overloaded.</li>
         <li><strong>Tip</strong> &mdash; Triangles are rigid; squares fold. Keep compression members short, because a member twice as long buckles at roughly a quarter of the force.</li>
       </ul>
 
-      <h3>⚡ Circuits</h3>
+      <h3>Circuits</h3>
       <ul>
         <li><strong>Place</strong> &mdash; Choose Wire or Resistor (pick a value) and tap or drag along the breadboard slots. Tapping the same part again removes it.</li>
         <li><strong>Goal</strong> &mdash; Every LED must carry 8&ndash;20 mA and every bulb 120&ndash;250 mA. The circuit is solved live, with current flowing as moving dots.</li>
@@ -138,7 +145,7 @@
         <li><strong>Tip</strong> &mdash; Resistor = (battery volts &minus; LED volts) &divide; current. Red LEDs drop about 1.8 V, green 2.1 V and blue 3.0 V.</li>
       </ul>
 
-      <h3>⚙️ Gears</h3>
+      <h3>Gears</h3>
       <ul>
         <li><strong>Place</strong> &mdash; Pick a gear size (8&ndash;32 teeth) and tap a peg. Gears mesh when their edges just touch, and each mesh reverses direction.</li>
         <li><strong>Compound gears</strong> &mdash; Switch to the Back layer to stack a second gear on the same shaft. Gears on a shaft turn together, so their ratios multiply.</li>
@@ -146,15 +153,15 @@
         <li><strong>Tip</strong> &mdash; Idler gears change direction but never speed. If a loop of gears jams, it has an odd number of meshes.</li>
       </ul>
 
-      <h3>🎢 Coasters</h3>
+      <h3>Coasters</h3>
       <ul>
         <li><strong>Shape the track</strong> &mdash; Drag the white points. Tap empty sky to add a point, or use Delete to remove one. Pinch or use + and − to zoom in for fine shaping.</li>
-        <li><strong>Preview</strong> &mdash; Before you ride, the track is coloured by predicted g-force: orange is high, red breaks a limit, and purple means riders float.</li>
+        <li><strong>Preview</strong> &mdash; Before you ride, the track is coloured by predicted g-force: orange is high, red breaks a limit, and blue means riders float.</li>
         <li><strong>Limits</strong> &mdash; Riders must stay between &minus;1.5 g and 6.5 g, and the train must never stall. Some levels need rings, loops or clearance over terrain.</li>
         <li><strong>Tip</strong> &mdash; Spread points around a curve for a wide radius. Friction steals energy, so each hill must be lower than the last.</li>
       </ul>
 
-      <h3>🚀 Rockets</h3>
+      <h3>Rockets</h3>
       <ul>
         <li><strong>Stack parts</strong> &mdash; Add tanks, engines and decouplers below the capsule. Tap a part to select it, then move or remove it with ▲ ▼ ✕.</li>
         <li><strong>Read the flight plan</strong> &mdash; Each stage shows its Δv (how much speed it can add), its TWR (thrust-to-weight ratio) and its burn time.</li>
@@ -162,7 +169,7 @@
         <li><strong>Tip</strong> &mdash; Decouplers split the rocket into stages so you drop empty weight. Flying straight up, slow burns waste fuel fighting gravity, so keep TWR healthy.</li>
       </ul>
 
-      <h3>🏰 Catapult</h3>
+      <h3>Catapult</h3>
       <ul>
         <li><strong>Tune</strong> &mdash; Set arm length, pivot ratio, counterweight, release angle and arm material, then press Fire.</li>
         <li><strong>Arm stress</strong> &mdash; If the counterweight's moment exceeds the beam's limit, the arm snaps and the shot is wasted. Watch the gauge.</li>

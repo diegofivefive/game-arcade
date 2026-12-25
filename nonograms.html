@@ -7,7 +7,8 @@
 <meta name="description" content="Play Nonograms (Picross) puzzles online for free. Four difficulty levels with auto-check, timer, and stats tracking. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/nonograms.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Nonograms - Play Free Online">
 <meta property="og:description" content="Play Nonograms (Picross) puzzles online for free. Four difficulty levels with auto-check, timer, and stats tracking.">
@@ -80,6 +81,7 @@
     justify-content: center;
   }
   .face-btn {
+    color: var(--text);
     background: var(--btn-bg);
     border: 1px solid var(--card-border);
     border-radius: var(--radius-md);
@@ -141,7 +143,7 @@
     line-height: 1.3;
   }
   .col-clue.active {
-    background: rgba(123,111,255,0.12);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
     border-radius: 4px 4px 0 0;
   }
 
@@ -161,7 +163,7 @@
     white-space: nowrap;
   }
   .row-clue.active {
-    background: rgba(123,111,255,0.12);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
     border-radius: 4px 0 0 4px;
   }
 
@@ -191,7 +193,7 @@
   }
   .nono-cell.filled {
     background: var(--accent);
-    border-color: rgba(123,111,255,0.5);
+    border-color: color-mix(in srgb, var(--accent) 50%, transparent);
   }
   .nono-cell.marked {
     background: var(--cell-bg);
@@ -204,13 +206,13 @@
     line-height: 1;
   }
   .nono-cell.error {
-    background: var(--cell-error, #ff3355) !important;
-    border-color: var(--cell-error, #ff3355) !important;
+    background: var(--cell-error) !important;
+    border-color: var(--cell-error) !important;
     animation: shake 0.3s ease;
   }
   .nono-cell.row-highlight,
   .nono-cell.col-highlight {
-    background: var(--cell-highlight, #242458);
+    background: var(--cell-highlight);
   }
   .nono-cell.filled.row-highlight,
   .nono-cell.filled.col-highlight {
@@ -237,7 +239,7 @@
 
   /* Win modal extras */
   .best-badge {
-    color: var(--accent3, #00e6b8);
+    color: var(--accent3);
     font-weight: 800;
     font-size: 15px;
     margin-bottom: 8px;
@@ -254,12 +256,12 @@
     padding: 10px;
     text-align: center;
   }
-  .stats-card .s-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+  .stats-card .s-label { font-size: 11px; color: var(--text-dim); }
   .stats-card .s-value { font-size: 20px; font-weight: 800; margin-top: 2px; }
 
   /* Responsive */
   @media (max-width: 400px) {
-    .col-clue, .row-clue { font-size: 9px; }
+    .col-clue, .row-clue { font-size: 11px; }
     .nonogram-container { padding: 4px; }
     .controls { gap: 8px; }
     .tool-bar { gap: 6px; }
@@ -270,7 +272,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -283,8 +291,8 @@
     </div>
     <div class="header-btns">
       <a href="nonograms-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
-      <button class="icon-btn" id="statsBtn" title="Statistics" aria-label="Statistics">&#x1f4ca;</button>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="statsBtn" title="Statistics" aria-label="Statistics"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-stats"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Solve picture logic puzzles using number clues along each row and column. Multiple grid sizes from 5x5 to 15x15.</p>
@@ -302,7 +310,7 @@
         <div class="label">Time</div>
         <div class="value timer-display" id="timer">00:00</div>
       </div>
-      <button class="face-btn" id="newGameBtn" title="New puzzle">&#x1f600;</button>
+      <button class="face-btn" id="newGameBtn" title="New puzzle"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-restart"/></svg></button>
       <div class="stat-chip">
         <div class="label">Progress</div>
         <div class="value" id="progress">0%</div>
@@ -322,8 +330,8 @@
   <!-- Toolbar -->
   <div class="tool-bar">
     <button class="tool-btn" id="undoBtn"><span class="tool-icon">&#x21a9;</span>Undo</button>
-    <button class="tool-btn" id="checkBtn"><span class="tool-icon">&#x2714;</span>Check</button>
-    <button class="tool-btn" id="clearBtn"><span class="tool-icon">&#x1f5d1;</span>Clear</button>
+    <button class="tool-btn" id="checkBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-check"/></svg></span>Check</button>
+    <button class="tool-btn" id="clearBtn"><span class="tool-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-trash"/></svg></span>Clear</button>
   </div>
 
   <!-- Win Modal -->
@@ -344,7 +352,7 @@
   <div class="modal-overlay" id="statsModal">
     <div class="modal">
       <button class="modal-close" onclick="Modal.hide('statsModal')">&times;</button>
-      <div style="font-size:18px;font-weight:800;margin-bottom:12px">&#x1f4ca; Statistics</div>
+      <div style="font-size:18px;font-weight:800;margin-bottom:12px">Statistics</div>
       <div id="statsContent"></div>
       <button class="modal-btn secondary" onclick="Modal.hide('statsModal')">Close</button>
     </div>
@@ -360,15 +368,15 @@
     <h2>More games like this</h2>
     <div class="related-grid">
       <a href="sudoku.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f9e9;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#sudoku"/></svg></span>
         <span class="r-name">Sudoku</span>
       </a>
       <a href="minesweeper.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4a3;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#minesweeper"/></svg></span>
         <span class="r-name">Minesweeper</span>
       </a>
       <a href="chess-puzzles.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x265f;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#chess-puzzles"/></svg></span>
         <span class="r-name">Chess Puzzles</span>
       </a>
     </div>
@@ -530,7 +538,7 @@ class NonogramGame {
     this.calcCellSize();
     this.renderBoard();
     this.updateProgress();
-    document.getElementById('newGameBtn').textContent = '\u{1F600}';
+    document.getElementById('newGameBtn').innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-restart"/></svg>';
   }
 
   // ---- Cell Size ----
@@ -814,7 +822,7 @@ class NonogramGame {
     this.timer.stop();
     this.stats.addWin();
     const isNewBest = this.stats.setBestTime(this.difficulty, this.timer.time);
-    document.getElementById('newGameBtn').textContent = '\u{1F60E}';
+    document.getElementById('newGameBtn').innerHTML = '<svg class="ico" aria-hidden="true"><use href="icons.svg#i-restart"/></svg>';
 
     setTimeout(() => {
       Confetti.launch();
@@ -838,7 +846,7 @@ class NonogramGame {
       }
     }
     if (errors === 0 && this.gameState === 'playing') {
-      // Brief green flash on the check button
+      // Brief flash on the check button
       const btn = document.getElementById('checkBtn');
       btn.style.color = 'var(--accent3)';
       setTimeout(() => btn.style.color = '', 800);
@@ -921,7 +929,7 @@ class NonogramGame {
 
     const best = this.stats.getBestTime(this.difficulty);
     document.getElementById('bestBadge').innerHTML = isNewBest
-      ? '<div class="best-badge">&#x1f3c6; New Best!</div>'
+      ? '<div class="best-badge">New Best!</div>'
       : best !== null
         ? '<div style="font-size:12px;color:var(--text-dim);margin-bottom:8px">Best: ' + this.formatTime(best) + '</div>'
         : '';

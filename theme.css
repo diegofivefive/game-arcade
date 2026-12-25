@@ -6,7 +6,10 @@
  * Dark mode (default) — add data-theme="light" to <html> for light mode.
  *
  * Available CSS classes:
- *   Layout:    .game-page, .site-brand, .game-header, .header-left, .header-btns
+ *   Site bar:  .site-bar > .site-brand + .site-nav
+ *   Hub:       .hub, .game-tiles > .game-tile, .tool-groups > .tool-row
+ *   Icons:     .ico (sprite in icons.svg)
+ *   Layout:    .game-page, .game-header, .header-left, .header-btns
  *   Buttons:   .icon-btn, .tool-btn, .tool-btn.active, .tool-btn .tool-icon
  *   Chips:     .toggle-chip, .toggle-chip.on, .toggle-chip .dot
  *   Cards:     .card, .stat-chip, .stat-chip .label, .stat-chip .value
@@ -19,69 +22,81 @@
    CSS VARIABLES — DARK MODE
    =========================== */
 :root {
-  --bg: #0a0a1a;
-  --bg2: #111128;
-  --card: #161633;
-  --card-border: #2c2c58;
-  --text: #f0f0ff;
-  --text-dim: #7e7ea8;
-  --accent: #7b6fff;
-  --accent-glow: rgba(123,111,255,0.35);
-  --accent2: #ff5e94;
-  --accent3: #00e6b8;
-  --cell-bg: #1a1a3c;
-  --cell-hover: #26264e;
-  --cell-selected: #3b3b80;
-  --cell-highlight: #242458;
-  --cell-same-num: #2e2e6a;
+  color-scheme: dark;
+  --brand: #f2bd3d;
+  --brand-ink: #1c1f22;
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bg: #1c1f22;
+  --bg2: #23272b;
+  --card: #282d32;
+  --card-border: #3d444b;
+  --text: #f0f1f1;
+  --text-dim: #a9b0b6;
+  --accent: #f2bd3d;
+  --on-accent: #1c1f22;
+  --accent-glow: transparent;
+  --accent2: #f08069;
+  --accent3: #8cc0e0;
+  --cell-bg: #2a2f34;
+  --cell-hover: #394047;
+  --cell-selected: #5c4d22;
+  --cell-highlight: #343a40;
+  --cell-same-num: #4a4227;
   --cell-given: #ffffff;
-  --cell-user: #9b8fff;
-  --cell-error: #ff3355;
-  --cell-correct: #00e6b8;
-  --note-color: #8888cc;
-  --box-border: #5555a0;
-  --cell-border: #2a2a55;
-  --btn-bg: #222250;
-  --btn-hover: #333370;
-  --shadow: 0 8px 32px rgba(0,0,0,0.5);
-  --modal-overlay: rgba(0,0,0,0.75);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --transition: 0.2s ease;
+  --cell-user: #f2bd3d;
+  --cell-error: #ff7a66;
+  --cell-correct: #8cc0e0;
+  --note-color: #a9b0b6;
+  --box-border: #7b848c;
+  --cell-border: #434a51;
+  --btn-bg: #333a40;
+  --btn-hover: #414950;
+  --shadow: none;
+  --modal-overlay: rgba(12,14,16,0.75);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --transition: 0.15s ease;
 }
 
 /* ===========================
    CSS VARIABLES — LIGHT MODE
    =========================== */
 [data-theme="light"] {
-  --bg: #e4e8f4;
-  --bg2: #d8dcea;
+  color-scheme: light;
+  --bg: #eceef0;
+  --bg2: #dfe3e6;
   --card: #ffffff;
-  --card-border: #c0c5d8;
-  --text: #1a1a3a;
-  --text-dim: #6a6a8e;
-  --accent: #5a4fd0;
-  --accent-glow: rgba(90,79,208,0.25);
-  --accent2: #e04580;
-  --accent3: #00b892;
-  --cell-bg: #eef0f8;
-  --cell-hover: #e0e3f0;
-  --cell-selected: #c5c8ff;
-  --cell-highlight: #dcdff5;
-  --cell-same-num: #cdd0f8;
-  --cell-given: #1a1a3a;
-  --cell-user: #5a4fd0;
-  --cell-error: #d02040;
-  --cell-correct: #00a882;
-  --note-color: #6a6aa0;
-  --box-border: #8088aa;
-  --cell-border: #c8cce0;
-  --btn-bg: #e4e8f4;
-  --btn-hover: #d0d4e4;
-  --shadow: 0 8px 32px rgba(0,0,0,0.1);
-  --modal-overlay: rgba(0,0,0,0.4);
+  --card-border: #c9cfd4;
+  --text: #1c1f22;
+  --text-dim: #565e65;
+  --accent: #1f5480;
+  --on-accent: #ffffff;
+  --accent2: #b23a25;
+  --accent3: #2a6c9c;
+  --cell-bg: #f7f8f9;
+  --cell-hover: #e3e7ea;
+  --cell-selected: #f6d98c;
+  --cell-highlight: #e6eaed;
+  --cell-same-num: #f7e7bb;
+  --cell-given: #1c1f22;
+  --cell-user: #1f5480;
+  --cell-error: #b8301b;
+  --cell-correct: #2a6c9c;
+  --note-color: #565e65;
+  --box-border: #59626b;
+  --cell-border: #c4cbd1;
+  --btn-bg: #e2e6e9;
+  --btn-hover: #d3d9dd;
+  --modal-overlay: rgba(28,31,34,0.45);
+}
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
 /* ===========================
@@ -91,15 +106,17 @@
 
 html {
   overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
 }
+button, input, select, textarea { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-family: var(--font);
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  transition: background 0.4s, color 0.4s;
-  overflow-x: hidden;
+    overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   touch-action: manipulation;
   overscroll-behavior: none;
@@ -133,23 +150,103 @@ main {
 }
 
 /* ===========================
-   SITE BRAND (top of every page)
+   SITE BAR (top of every page)
    =========================== */
-.site-brand {
-  display: block;
-  text-align: center;
-  padding: 12px 16px 0;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  transition: opacity var(--transition);
+.site-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--card-border);
 }
-.site-brand:hover { opacity: 0.7; }
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-right: auto;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.site-brand::before {
+  content: '';
+  width: 24px; height: 24px;
+  background: url('favicon.svg') center / contain no-repeat;
+}
+.site-nav { display: flex; }
+.site-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 10px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+.site-nav a:hover, .site-nav a[aria-current] { color: var(--text); }
+.site-nav a[aria-current] { box-shadow: inset 0 -2px var(--accent); }
+
+/* Icons from the shared sprite: <svg class="ico"><use href="icons.svg#i-stats"/></svg> */
+.ico { width: 1.25em; height: 1.25em; display: inline-block; vertical-align: -0.25em; flex: none; }
+.icon-btn svg { width: 20px; height: 20px; }
+
+/* ===========================
+   GAME TILES + TOOL ROWS (home and listing pages)
+   =========================== */
+.hub { display: block; width: 100%; max-width: 940px; margin: 0 auto; padding: 0 16px 24px; }
+.hub-head { display: flex; align-items: baseline; justify-content: space-between; margin: 28px 0 12px; }
+.hub h1 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 18px 0 14px; text-wrap: balance; }
+.hub h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+.hub-head a { color: var(--accent); font-size: 15px; font-weight: 600; padding: 8px 0 8px 12px; text-underline-offset: 3px; }
+.hub-note { color: var(--text-dim); font-size: 14px; line-height: 1.55; max-width: 62ch; margin-top: 28px; }
+.hub-note a { color: inherit; }
+
+.game-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px; }
+.game-tile { color: var(--text); text-decoration: none; min-width: 0; -webkit-tap-highlight-color: transparent; }
+.game-tile svg { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+.game-tile .t-name { display: block; margin-top: 7px; font-size: 14px; line-height: 1.2; font-weight: 600; }
+.game-tile .t-desc { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: var(--text-dim); }
+.game-tile:hover .t-name { text-decoration: underline; text-underline-offset: 3px; }
+.game-tile:active svg { transform: scale(0.97); }
+.game-tile.wide { grid-column: span 3; }
+.game-tile.wide svg { aspect-ratio: 3.2; }
+
+.tool-groups { display: grid; gap: 24px; }
+.tool-groups h2 { font-size: 14px; font-weight: 600; color: var(--text-dim); margin-bottom: 4px; }
+.tool-row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  column-gap: 14px;
+  align-items: center;
+  min-height: 48px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--card-border);
+  color: var(--text);
+  text-decoration: none;
+}
+.tool-row svg { width: 24px; height: 24px; color: var(--accent); }
+.tool-row .t-name { font-size: 16px; font-weight: 600; line-height: 1.25; }
+.tool-row .t-desc { grid-column: 2; font-size: 14px; line-height: 1.35; color: var(--text-dim); }
+.tool-row:hover .t-name { text-decoration: underline; text-underline-offset: 3px; }
+/* Home page on phones: two columns, names only */
+.tools-compact .tool-groups { gap: 0 18px; grid-template-columns: 1fr 1fr; }
+.tools-compact .tool-row { column-gap: 10px; min-height: 52px; }
+.tools-compact .tool-row svg { width: 22px; height: 22px; }
+.tools-compact .tool-row .t-name { font-size: 15px; }
+
+@media (min-width: 640px) {
+  .hub { padding: 0 24px 32px; }
+  .hub h1 { font-size: 28px; margin: 28px 0 20px; }
+  .game-tiles { grid-template-columns: repeat(5, 1fr); gap: 20px 16px; }
+  .game-tile .t-name { font-size: 15px; }
+  .tool-groups { grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+  .tools-compact .tool-groups { grid-template-columns: repeat(4, 1fr); gap: 0 24px; }
+}
 
 /* ===========================
    HEADER
@@ -180,52 +277,40 @@ main {
 .back-btn::before {
   content: '';
   width: 12px; height: 12px;
-  border-left: 3px solid var(--accent);
-  border-bottom: 3px solid var(--accent2);
+  border-left: 2.5px solid var(--text);
+  border-bottom: 2.5px solid var(--text);
   transform: rotate(45deg);
   margin-left: 3px;
 }
 .back-btn:hover { opacity: 0.65; }
 .game-header .logo {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--text);
   text-decoration: none;
   margin: 0;
 }
 .header-btns { display: flex; gap: 6px; }
 
 /* ===========================
-   INFO BUTTON (gradient "i")
+   INFO BUTTON ("?": the markup's "i" is kept for old pages)
    =========================== */
 .info-btn {
-  width: 36px; height: 36px;
-  border: 1.5px solid var(--accent);
+  width: 40px; height: 40px;
+  border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
-  background: transparent;
+  background: var(--card);
+  color: var(--text);
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  font-family: 'Georgia', 'Times New Roman', serif;
-  font-size: 18px;
-  font-weight: 700;
-  font-style: italic;
-  background-image: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  transition: all var(--transition);
+  font-size: 0;
   cursor: pointer;
 }
-.info-btn:hover {
-  border-color: var(--accent2);
-  transform: translateY(-1px);
-}
+.info-btn::before { content: '?'; font-size: 18px; font-weight: 700; }
+.info-btn:hover { background: var(--btn-hover); }
 
 /* ===========================
    INFO PAGE CONTENT
@@ -240,26 +325,24 @@ main {
   font-size: 18px;
   font-weight: 800;
   margin: 24px 0 12px;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--text);
 }
 .info-content h2:first-child { margin-top: 0; }
 .info-content p {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--text);
   margin-bottom: 12px;
 }
 .info-content ul, .info-content ol {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--text);
   margin: 0 0 12px 20px;
 }
 .info-content li { margin-bottom: 6px; }
-.info-content strong { color: var(--accent); }
+.info-content strong { color: var(--text); font-weight: 650; }
+.info-content a:not([class]) { color: var(--accent); text-underline-offset: 3px; }
 .info-content .info-card {
   background: var(--card);
   border: 1px solid var(--card-border);
@@ -275,8 +358,6 @@ main {
   font-size: 13px;
   font-weight: 700;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
   margin-bottom: 16px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--card-border);
@@ -286,7 +367,7 @@ main {
    ICON BUTTON (small square)
    =========================== */
 .icon-btn {
-  width: 36px; height: 36px;
+  width: 40px; height: 40px;
   border: none;
   border-radius: var(--radius-md);
   background: var(--card);
@@ -299,7 +380,7 @@ main {
   transition: all var(--transition);
   border: 1px solid var(--card-border);
 }
-.icon-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+.icon-btn:hover { background: var(--btn-hover); }
 
 /* ===========================
    PILL SELECTOR (difficulty, modes)
@@ -316,17 +397,16 @@ main {
   border: none;
   background: transparent;
   color: var(--text-dim);
-  padding: 5px 12px;
+  padding: 7px 12px;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   transition: all var(--transition);
 }
 .pill-btn.active {
   background: var(--accent);
-  color: #fff;
-  box-shadow: 0 2px 12px var(--accent-glow);
+  color: var(--on-accent);
 }
 .pill-btn:hover:not(.active) { color: var(--text); }
 
@@ -338,7 +418,6 @@ main {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--text);
-  letter-spacing: 1px;
   transition: opacity 0.3s;
 }
 .timer-display.hidden-timer { opacity: 0.15; }
@@ -360,11 +439,9 @@ main {
   text-align: center;
 }
 .stat-chip .label {
-  font-size: 9px;
+  font-size: 11px;
   color: var(--text-dim);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-weight: 500;
 }
 .stat-chip .value {
   font-size: 14px;
@@ -393,8 +470,8 @@ main {
   min-width: 58px;
 }
 .tool-btn .tool-icon { font-size: 18px; }
-.tool-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
-.tool-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tool-btn:hover { background: var(--btn-hover); }
+.tool-btn.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 /* ===========================
    TOGGLE CHIP (settings)
@@ -406,9 +483,9 @@ main {
   background: var(--card);
   border: 1px solid var(--card-border);
   border-radius: 20px;
-  padding: 4px 12px;
+  padding: 7px 12px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text-dim);
   transition: all var(--transition);
@@ -418,7 +495,7 @@ main {
 .toggle-chip.on {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 .toggle-chip .dot {
   width: 7px; height: 7px;
@@ -426,7 +503,7 @@ main {
   background: var(--text-dim);
   transition: background var(--transition);
 }
-.toggle-chip.on .dot { background: #fff; }
+.toggle-chip.on .dot { background: var(--on-accent); }
 
 /* ===========================
    NUMBER PAD (for number-based games)
@@ -449,7 +526,7 @@ main {
   border: 1px solid var(--card-border);
   position: relative;
 }
-.num-btn:hover { background: var(--btn-hover); transform: translateY(-2px); }
+.num-btn:hover { background: var(--btn-hover); }
 .num-btn:active { transform: translateY(0); }
 .num-btn.completed { opacity: 0.25; pointer-events: none; }
 .num-btn .count {
@@ -471,7 +548,6 @@ main {
   align-items: center;
   justify-content: center;
   z-index: 100;
-  backdrop-filter: blur(6px);
   animation: fadeIn 0.2s ease;
 }
 .modal-overlay.visible { display: flex; }
@@ -514,16 +590,13 @@ main {
 .modal .time-result {
   font-size: 38px;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--accent), var(--accent2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--text);
   margin: 10px 0;
 }
 .modal .best-badge {
   display: inline-block;
-  background: linear-gradient(135deg, #ffb347, #ff6b6b);
-  color: #fff;
+  background: var(--brand);
+  color: var(--brand-ink);
   padding: 4px 14px;
   border-radius: 20px;
   font-size: 12px;
@@ -540,8 +613,8 @@ main {
   transition: all 0.15s;
   margin: 4px;
 }
-.modal-btn.primary { background: var(--accent); color: #fff; }
-.modal-btn.primary:hover { filter: brightness(1.15); transform: translateY(-1px); }
+.modal-btn.primary { background: var(--accent); color: var(--on-accent); }
+.modal-btn.primary:hover { filter: brightness(1.15); }
 .modal-btn.secondary { background: var(--btn-bg); color: var(--text); }
 .modal-btn.secondary:hover { background: var(--btn-hover); }
 
@@ -559,7 +632,7 @@ main {
   border-radius: var(--radius-md);
   padding: 12px;
 }
-.stats-card .s-label { font-size: 10px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; }
+.stats-card .s-label { font-size: 12px; color: var(--text-dim); font-weight: 600; }
 .stats-card .s-value { font-size: 20px; font-weight: 800; margin-top: 3px; }
 
 /* ===========================
@@ -596,8 +669,6 @@ main {
   font-weight: 600;
   color: var(--text-dim);
   opacity: 0.5;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
   pointer-events: none;
   z-index: 1;
 }
@@ -627,11 +698,13 @@ main {
 .site-footer {
   width: 100%;
   text-align: center;
-  padding: 24px 16px 20px;
-  font-size: 12px;
+  padding: 24px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  font-size: 14px;
   color: var(--text-dim);
 }
 .site-footer a {
+  display: inline-block;
+  padding: 8px 0;
   color: var(--text-dim);
   text-decoration: none;
   transition: color var(--transition);
@@ -651,10 +724,12 @@ main {
   margin: 0 auto 8px;
   padding: 0 16px;
   color: var(--text-dim);
-  font-size: 13px;
-  line-height: 1.5;
-  text-align: center;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: left;
+  text-wrap: pretty;
 }
+@media (min-width: 700px) { .page-subtitle { text-align: center; } }
 
 /* ===========================
    GLOSSARY (definition list used on technical info pages)
@@ -698,8 +773,6 @@ main {
 .related-links h2 {
   font-size: 12px;
   color: var(--text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
   margin: 0 0 12px;
   text-align: center;
   font-weight: 700;
@@ -726,14 +799,12 @@ main {
 }
 .related-card:hover {
   border-color: var(--accent);
-  transform: translateY(-2px);
+ 
 }
-.related-card .r-icon {
-  font-size: 22px;
-  line-height: 1;
-}
+.related-card .r-icon svg { display: block; width: 56px; height: 56px; border-radius: var(--radius-sm); }
+.related-card .r-icon svg.line { width: 26px; height: 26px; margin: 4px 0; border-radius: 0; color: var(--accent); }
 .related-card .r-name {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   text-align: center;
   line-height: 1.2;
@@ -785,9 +856,9 @@ main {
    RESPONSIVE
    =========================== */
 @media (max-width: 400px) {
-  .pill-btn { padding: 4px 8px; font-size: 11px; }
+  .pill-btn { padding: 7px 9px; font-size: 12px; }
   .tool-btn { padding: 6px 10px; min-width: 50px; font-size: 10px; }
-  .toggle-chip { padding: 3px 8px; font-size: 10px; }
+  .toggle-chip { padding: 6px 9px; font-size: 11px; }
 }
 
 @media (max-height: 700px) and (orientation: portrait) {
@@ -847,7 +918,6 @@ main {
 .key-takeaways {
   background: var(--card);
   border: 1px solid var(--card-border);
-  border-left: 4px solid var(--accent);
   border-radius: var(--radius-md);
   padding: 16px 20px;
   margin: 28px 0 16px;
@@ -855,9 +925,7 @@ main {
 .key-takeaways h2 {
   margin: 0 0 8px;
   font-size: 16px;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  color: var(--text);
 }
 .key-takeaways ul {
   margin: 0;
@@ -887,4 +955,8 @@ main {
   font-size: 13px;
   color: var(--text-dim);
   font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

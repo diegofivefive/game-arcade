@@ -7,7 +7,8 @@
 <meta name="description" content="Remove EXIF data and metadata from images before sharing. Strip GPS location, camera info, and personal data from JPEG, PNG, and WebP files. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/metadata-stripper.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Metadata Stripper - Free Online Tool">
 <meta property="og:description" content="Remove EXIF data and metadata from images before sharing. Strip GPS location, camera info, and personal data from JPEG, PNG, and WebP files.">
@@ -85,7 +86,7 @@
   }
   .drop-zone:hover, .drop-zone.dragover {
     border-color: var(--accent);
-    background: rgba(123, 111, 255, 0.06);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
     box-shadow: 0 0 20px var(--accent-glow);
   }
   .drop-zone input[type="file"] {
@@ -126,12 +127,12 @@
   .batch-btn:hover { background: var(--btn-hover); border-color: var(--accent); }
   .batch-btn.primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
   }
   .batch-btn.primary:hover { opacity: 0.85; }
   .batch-btn.danger { color: var(--accent2); border-color: var(--accent2); }
-  .batch-btn.danger:hover { background: rgba(255, 94, 148, 0.1); }
+  .batch-btn.danger:hover { background: color-mix(in srgb, var(--accent2) 10%, transparent); }
   .batch-btn:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
 
   /* ── File List ── */
@@ -195,7 +196,7 @@
     margin-top: 4px;
   }
   .meta-tag {
-    font-size: 10px;
+    font-size: 11px;
     padding: 2px 7px;
     border-radius: 10px;
     background: var(--btn-bg);
@@ -203,12 +204,12 @@
     border: 1px solid var(--card-border);
   }
   .meta-tag.warn {
-    background: rgba(255, 94, 148, 0.1);
+    background: color-mix(in srgb, var(--accent2) 10%, transparent);
     color: var(--accent2);
     border-color: var(--accent2);
   }
   .meta-tag.safe {
-    background: rgba(0, 230, 184, 0.1);
+    background: color-mix(in srgb, var(--accent3) 10%, transparent);
     color: var(--accent3);
     border-color: var(--accent3);
   }
@@ -255,13 +256,13 @@
   .file-actions button:hover { background: var(--btn-hover); border-color: var(--accent); }
   .file-actions .dl-btn {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
   }
   .file-actions .dl-btn:hover { opacity: 0.85; }
   .file-actions .share-btn {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
   }
   .file-actions .share-btn:hover { opacity: 0.85; }
@@ -345,7 +346,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -358,7 +365,7 @@
       </div>
       <div class="header-btns">
         <a href="metadata-stripper-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+        <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
       </div>
     </header>
     <p class="page-subtitle">Remove EXIF and metadata from JPEG, PNG, and other images before sharing &mdash; your files never leave your browser.</p>
@@ -368,10 +375,10 @@
       <!-- Drop Zone -->
       <div class="drop-zone" id="dropZone">
         <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple>
-        <div class="drop-icon">&#x1f5bc;&#xfe0f;</div>
+        <div class="drop-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-image"/></svg></div>
         <div class="drop-title">Drop images here or click to browse</div>
         <div class="drop-hint">JPEG, PNG, WebP &mdash; batch supported (up to 50 files)</div>
-        <div class="drop-hint" style="margin-top:4px; opacity:0.7;">&#x1f512; 100% browser-based &mdash; your images never leave your device</div>
+        <div class="drop-hint" style="margin-top:4px; opacity:0.7;"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-lock"/></svg> 100% browser-based &mdash; your images never leave your device</div>
       </div>
 
       <!-- Batch Controls -->
@@ -380,15 +387,15 @@
           <b id="fileCount">0</b> image<span id="filePlural">s</span> &middot; <span id="metaFound">0 with metadata</span>
         </div>
         <div class="batch-actions">
-          <button class="batch-btn primary" id="btnStripAll">&#x1f9f9; Strip All</button>
-          <button class="batch-btn" id="btnDownloadAll">&#x2b07; Download All</button>
+          <button class="batch-btn primary" id="btnStripAll"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-clean"/></svg> Strip All</button>
+          <button class="batch-btn" id="btnDownloadAll"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-download"/></svg> Download All</button>
           <button class="batch-btn danger" id="btnClearAll">&#x2715; Clear</button>
         </div>
       </div>
 
       <!-- Savings Summary -->
       <div class="savings-bar" id="savingsBar">
-        <div>&#x2705; Metadata removed &mdash; <b id="savingsTotal">0 KB</b> of hidden data stripped</div>
+        <div>Metadata removed &mdash; <b id="savingsTotal">0 KB</b> of hidden data stripped</div>
         <div class="savings-detail" id="savingsDetail"></div>
       </div>
 
@@ -406,15 +413,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="image-compressor.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f5bc;&#xfe0f;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#image-compressor"/></svg></span>
         <span class="r-name">Image Compressor</span>
       </a>
       <a href="pdf-merge-split.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4c4;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#pdf-merge-split"/></svg></span>
         <span class="r-name">PDF Merge & Split</span>
       </a>
       <a href="color-palette-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f3a8;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#color-palette-generator"/></svg></span>
         <span class="r-name">Color Palette</span>
       </a>
     </div>
@@ -785,7 +792,7 @@ function renderFileCard(entry) {
   // Build metadata tags
   let tags = '';
   if (meta) {
-    if (hasGPS) tags += '<span class="meta-tag warn">&#x1f4cd; GPS Location</span>';
+    if (hasGPS) tags += '<span class="meta-tag warn"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-pin"/></svg> GPS Location</span>';
     if (meta.exif.Make || meta.exif.Model) tags += `<span class="meta-tag">${escH(meta.exif.Make || '')} ${escH(meta.exif.Model || '')}`.trim() + '</span>';
     if (meta.exif.Software) tags += `<span class="meta-tag">${escH(meta.exif.Software)}</span>`;
     if (meta.exif.DateTimeOriginal || meta.exif.DateTime) tags += `<span class="meta-tag">${escH(meta.exif.DateTimeOriginal || meta.exif.DateTime)}</span>`;
@@ -810,10 +817,10 @@ function renderFileCard(entry) {
   // Actions
   let actions = '<button class="remove-btn" title="Remove">&times;</button>';
   if (entry.stripped) {
-    actions += '<button class="dl-btn">&#x2b07; Save</button>';
-    actions += '<button class="share-btn">&#x1f4e4; Share</button>';
+    actions += '<button class="dl-btn"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-download"/></svg> Save</button>';
+    actions += '<button class="share-btn"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-share"/></svg> Share</button>';
   } else if (hasMeta) {
-    actions += '<button class="strip-btn">&#x1f9f9; Strip</button>';
+    actions += '<button class="strip-btn"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-clean"/></svg> Strip</button>';
   }
 
   // Metadata detail rows

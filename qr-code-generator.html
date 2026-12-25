@@ -7,7 +7,8 @@
 <meta name="description" content="Generate and read QR codes for free. Create QR codes for URLs, text, WiFi, vCards, and events. Scan QR codes from images or camera to reveal their content. No downloads needed.">
 <link rel="canonical" href="https://thefreefix.com/qr-code-generator.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="QR Code Generator & Reader - Free Online Tool">
 <meta property="og:description" content="Generate and read QR codes for free. Create codes for URLs, text, WiFi, and more. Scan QR codes from images or camera.">
@@ -149,10 +150,8 @@
     gap: 4px;
   }
   .control-group label {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     color: var(--text-dim);
   }
 
@@ -185,7 +184,7 @@
     border-radius: var(--radius-md); background: var(--btn-bg); color: var(--text);
     cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center;
   }
-  .share-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .share-btn:hover { border-color: var(--accent); color: var(--accent); }
   .share-btn:disabled { opacity: 0.4; pointer-events: none; }
   .share-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .download-btn {
@@ -195,7 +194,7 @@
     border: none;
     border-radius: var(--radius-md);
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     padding: 10px 20px;
     font-size: 14px;
     font-weight: 700;
@@ -212,7 +211,7 @@
   }
   .download-btn:hover {
     filter: brightness(1.15);
-    transform: translateY(-1px);
+   
   }
   .download-btn:disabled {
     opacity: 0.4;
@@ -250,7 +249,7 @@
   }
   .reader-pill-btn.active {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
   }
 
@@ -269,10 +268,8 @@
   .qr-form-row > .qr-field { flex: 1; min-width: 0; }
   .qr-field label {
     display: block;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     color: var(--text-dim);
     margin-bottom: 4px;
   }
@@ -327,7 +324,7 @@
   .reader-drop-zone:hover,
   .reader-drop-zone.dragover {
     border-color: var(--accent);
-    background: rgba(123,111,255,0.06);
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
   }
   .reader-drop-icon { color: var(--text-dim); margin-bottom: 8px; }
   .reader-drop-text { font-size: 14px; color: var(--text); margin: 0 0 4px; }
@@ -377,7 +374,6 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    backdrop-filter: blur(4px);
   }
   .reader-camera-stop:hover { background: rgba(0,0,0,0.85); }
 
@@ -391,10 +387,8 @@
   }
   .reader-result-label {
     display: block;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
     color: var(--text-dim);
     margin-bottom: 8px;
   }
@@ -436,7 +430,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -449,7 +449,7 @@
     </div>
     <div class="header-btns">
       <a href="qr-code-generator-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Generate QR codes for URLs, text, contact cards, and Wi-Fi credentials, or read codes from your camera &mdash; all in-browser.</p>
@@ -636,8 +636,8 @@
 
       <div class="download-group">
         <button class="share-btn" id="shareBtn" disabled title="Share QR code"><svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
-        <button class="download-btn" id="downloadBtn" disabled>&#x2B07; PNG</button>
-        <button class="download-btn download-btn--secondary" id="downloadSvgBtn" disabled>&#x2B07; SVG</button>
+        <button class="download-btn" id="downloadBtn" disabled><svg class="ico" aria-hidden="true"><use href="icons.svg#i-download"/></svg> PNG</button>
+        <button class="download-btn download-btn--secondary" id="downloadSvgBtn" disabled><svg class="ico" aria-hidden="true"><use href="icons.svg#i-download"/></svg> SVG</button>
       </div>
     </div>
   </div>
@@ -651,15 +651,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="barcode-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4ca;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#barcode-generator"/></svg></span>
         <span class="r-name">Barcode Generator</span>
       </a>
       <a href="password-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f512;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#password-generator"/></svg></span>
         <span class="r-name">Password Generator</span>
       </a>
       <a href="ascii-art-generator.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f523;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#ascii-art-generator"/></svg></span>
         <span class="r-name">ASCII Art</span>
       </a>
     </div>

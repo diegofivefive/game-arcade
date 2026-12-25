@@ -7,7 +7,8 @@
 <meta name="description" content="Free online Pomodoro Timer for focused productivity. Customizable work and break intervals, session tracking, stats, and browser notifications. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/pomodoro-timer.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Pomodoro Timer - Free Online Tool">
 <meta property="og:description" content="Free online Pomodoro Timer for focused productivity. Customizable work and break intervals, session tracking, stats, and browser notifications.">
@@ -135,8 +136,6 @@
     font-weight: 600;
     color: var(--text-dim);
     margin-top: 4px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
   }
 
   /* Session dots */
@@ -158,7 +157,7 @@
   .session-dot.active {
     background: var(--accent);
     transform: scale(1.3);
-    box-shadow: 0 0 8px rgba(123,111,255,0.35);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 35%, transparent);
   }
 
   /* Controls */
@@ -183,13 +182,13 @@
   }
   .ctrl-btn:hover {
     background: var(--btn-hover);
-    transform: translateY(-2px);
+   
   }
   .ctrl-btn.primary {
     width: 64px;
     height: 64px;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border-color: var(--accent);
     font-size: 24px;
   }
@@ -250,9 +249,7 @@
     text-align: center;
   }
   .stats-modal-card .s-label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: 11px;
     color: var(--text-dim);
     font-weight: 600;
   }
@@ -288,7 +285,7 @@
     border: 1px solid var(--card-border);
     border-radius: 4px;
     padding: 1px 5px;
-    font-size: 10px;
+    font-size: 11px;
     font-family: inherit;
     font-weight: 600;
     color: var(--text);
@@ -306,7 +303,13 @@
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -319,9 +322,9 @@
     </div>
     <div class="header-btns">
       <a href="pomodoro-timer-info.html" class="info-btn" title="How to use" aria-label="How to use">i</a>
-      <button class="icon-btn" id="statsBtn" title="Statistics">&#x1f4ca;</button>
-      <button class="icon-btn" id="settingsBtn" title="Settings">&#x2699;&#xfe0f;</button>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="statsBtn" title="Statistics"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-stats"/></svg></button>
+      <button class="icon-btn" id="settingsBtn" title="Settings"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-settings"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Stay focused with customizable Pomodoro work and break intervals, sound alerts, and session counts.</p>
@@ -468,15 +471,15 @@
     <h2>Related tools</h2>
     <div class="related-grid">
       <a href="unit-converter.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4d0;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#unit-converter"/></svg></span>
         <span class="r-name">Unit Converter</span>
       </a>
       <a href="currency-converter.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4b1;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#currency-converter"/></svg></span>
         <span class="r-name">Currency Converter</span>
       </a>
       <a href="word-counter.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f4dd;</span>
+        <span class="r-icon" aria-hidden="true"><svg class="line" aria-hidden="true"><use href="icons.svg#word-counter"/></svg></span>
         <span class="r-name">Word Counter</span>
       </a>
     </div>
@@ -801,18 +804,18 @@ const Pomo = {
       // Background circle
       ctx.beginPath();
       ctx.arc(cx, cy, r + 2, 0, Math.PI * 2);
-      ctx.fillStyle = '#0a0a1a';
+      ctx.fillStyle = '#1c1f22';
       ctx.fill();
 
       // Track
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = '#2c2c58';
+      ctx.strokeStyle = '#3d444b';
       ctx.lineWidth = 3;
       ctx.stroke();
 
       // Progress arc
-      var color = this.sessionType === 'work' ? '#7b6fff' : '#00e6b8';
+      var color = this.sessionType === 'work' ? '#f2bd3d' : '#8cc0e0';
       ctx.beginPath();
       ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * fraction));
       ctx.strokeStyle = color;
@@ -822,7 +825,7 @@ const Pomo = {
 
       // Time text
       var mins = Math.ceil(this.totalSeconds / 60);
-      ctx.fillStyle = '#f0f0ff';
+      ctx.fillStyle = '#f0f1f1';
       ctx.font = 'bold 11px system-ui,sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';

@@ -7,7 +7,8 @@
 <meta name="description" content="Play Brick Smash online for free. Smash bricks with a bouncing ball, collect power-ups, and clear all levels. No downloads or sign-ups needed.">
 <link rel="canonical" href="https://thefreefix.com/brick-smash.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="Brick Smash - Play Free Online">
 <meta property="og:description" content="Play Brick Smash online for free. Smash bricks with a bouncing ball, collect power-ups, and clear all levels.">
@@ -89,11 +90,9 @@
     text-align: center;
   }
   .panel-box .p-label {
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
   }
   .panel-box .p-value {
     font-size: 18px;
@@ -135,10 +134,7 @@
     font-size: 22px;
     font-weight: 800;
     margin-bottom: 8px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--text);
   }
   .overlay-content p {
     font-size: 13px;
@@ -151,8 +147,8 @@
     margin-bottom: 4px;
   }
   .play-btn {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: #fff;
+    background: var(--accent);
+    color: var(--on-accent);
     border: none;
     border-radius: var(--radius-md);
     padding: 10px 28px;
@@ -164,7 +160,7 @@
   }
   .play-btn:hover {
     transform: scale(1.05);
-    box-shadow: 0 4px 20px rgba(123,111,255,0.4);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--accent) 40%, transparent);
   }
 
   /* Responsive */
@@ -172,14 +168,20 @@
     .game-area { gap: 6px; padding: 4px 4px 0; }
     .side-panel { width: 54px; }
     .panel-box .p-value { font-size: 15px; }
-    .panel-box .p-label { font-size: 8px; }
+    .panel-box .p-label { font-size: 10px; }
   }
 </style>
 </head>
 <body>
 <div class="game-page">
 
-  <a href="index.html" class="site-brand">TheFreeFix.com</a>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
 
   <!-- Ad Slot 1: Top Banner -->
     <div class="ad-slot ad-content"></div>
@@ -192,8 +194,8 @@
     </div>
     <div class="header-btns">
       <a href="brick-smash-info.html" class="info-btn" title="How to play" aria-label="How to play">i</a>
-      <button class="icon-btn" id="pauseBtn" title="Pause">&#x23F8;</button>
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
+      <button class="icon-btn" id="pauseBtn" title="Pause"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-pause"/></svg></button>
+      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
     </div>
   </header>
     <p class="page-subtitle">Smash bricks with a bouncing ball across multiple levels. Mouse or touch control, free in your browser.</p>
@@ -271,15 +273,15 @@
     <h2>More games like this</h2>
     <div class="related-grid">
       <a href="bubble-shooter.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f7e3;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#bubble-shooter"/></svg></span>
         <span class="r-name">Bubble Shooter</span>
       </a>
       <a href="block-drop.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f7e6;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#block-drop"/></svg></span>
         <span class="r-name">Block Drop</span>
       </a>
       <a href="pipe-dream.html" class="related-card">
-        <span class="r-icon" aria-hidden="true">&#x1f6b0;</span>
+        <span class="r-icon" aria-hidden="true"><svg aria-hidden="true"><use href="icons.svg#pipe-dream"/></svg></span>
         <span class="r-name">Pipe Dream</span>
       </a>
     </div>
@@ -315,7 +317,7 @@
 
 // --- Constants ---
 const BRICK_COLS = 10;
-const ROW_COLORS = ['#ff5e94','#ff8f5e','#ffc35e','#a8e05e','#5eff8f','#5ec3ff','#7b6fff','#c35eff'];
+const ROW_COLORS = ['#d9553f','#e58f3c','#f2bd3d','#eef0f1','#8cc0e0','#3c7fb5','#7f8a93','#b0452f'];
 
 // --- Level Layouts ---
 const LEVELS = [
@@ -332,12 +334,12 @@ const LEVELS = [
 ];
 
 const POWERUP_TYPES = [
-  { id: 'wide',   label: 'W',  color: '#00e6b8', weight: 4 },
-  { id: 'multi',  label: 'M',  color: '#7b6fff', weight: 3 },
-  { id: 'life',   label: '+1', color: '#ff5e94', weight: 2 },
-  { id: 'slow',   label: 'S',  color: '#5ec3ff', weight: 3 },
-  { id: 'fire',   label: 'F',  color: '#ff8f5e', weight: 2 },
-  { id: 'sticky', label: 'C',  color: '#ffc35e', weight: 2 },
+  { id: 'wide',   label: 'W',  color: '#8cc0e0', weight: 4 },
+  { id: 'multi',  label: 'M',  color: '#3c7fb5', weight: 3 },
+  { id: 'life',   label: '+1', color: '#d9553f', weight: 2 },
+  { id: 'slow',   label: 'S',  color: '#7f8a93', weight: 3 },
+  { id: 'fire',   label: 'F',  color: '#e58f3c', weight: 2 },
+  { id: 'sticky', label: 'C',  color: '#f2bd3d', weight: 2 },
 ];
 
 // --- Sizing (recalculated) ---
@@ -828,18 +830,18 @@ function draw() {
       const sz = BALL_R * (i / b.trail.length);
       ctx.beginPath();
       ctx.arc(t.x, t.y, sz, 0, Math.PI * 2);
-      ctx.fillStyle = b.fire ? 'rgba(255,143,94,' + alpha + ')' : 'rgba(123,111,255,' + alpha + ')';
+      ctx.fillStyle = b.fire ? 'rgba(255,143,94,' + alpha + ')' : 'rgba(140,192,224,' + alpha + ')';
       ctx.fill();
     }
   }
 
   // Balls
   for (const b of balls) {
-    ctx.shadowColor = b.fire ? '#ff8f5e' : '#7b6fff';
+    ctx.shadowColor = b.fire ? '#e58f3c' : '#8cc0e0';
     ctx.shadowBlur = b.fire ? 14 : 8;
     ctx.beginPath();
     ctx.arc(b.x, b.y, BALL_R, 0, Math.PI * 2);
-    ctx.fillStyle = b.fire ? '#ffb85e' : '#f0f0ff';
+    ctx.fillStyle = b.fire ? '#ffb85e' : '#eef0f1';
     ctx.fill();
     ctx.shadowBlur = 0;
   }
@@ -847,8 +849,8 @@ function draw() {
   // Paddle
   const pL = paddle.x - paddle.w / 2;
   const grad = ctx.createLinearGradient(pL, PADDLE_Y, pL + paddle.w, PADDLE_Y);
-  grad.addColorStop(0, '#7b6fff');
-  grad.addColorStop(1, '#ff5e94');
+  grad.addColorStop(0, '#f2bd3d');
+  grad.addColorStop(1, '#f2bd3d');
   ctx.fillStyle = grad;
   roundRect(ctx, pL, PADDLE_Y, paddle.w, PADDLE_H, PADDLE_H / 2);
   ctx.fill();

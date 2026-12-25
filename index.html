@@ -7,7 +7,8 @@
 <meta name="description" content="Play free online games like Sudoku and Minesweeper, and use handy tools and calculators. No downloads, no sign-ups — just play.">
 <link rel="canonical" href="https://thefreefix.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0a1a">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1c1f22">
 <!-- Open Graph -->
 <meta property="og:title" content="TheFreeFix.com - Free Online Games & Tools">
 <meta property="og:description" content="Play free online games like Sudoku and Minesweeper, and use handy tools and calculators. No downloads, no sign-ups.">
@@ -69,134 +70,155 @@
 ]
 </script>
 <link rel="stylesheet" href="theme.css">
-<style>
-  .hub-page {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 32px 16px;
-    gap: 24px;
-  }
-  .hub-logo {
-    font-size: 32px;
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2), var(--accent3));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    text-align: center;
-    margin: 0;
-  }
-  .hub-sub {
-    color: var(--text-dim);
-    font-size: 13px;
-    font-weight: 500;
-    text-align: center;
-    margin-top: 4px;
-  }
-  .theme-toggle {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-  }
-  .hub-cards {
-    display: flex;
-    gap: 20px;
-    max-width: 500px;
-    width: 100%;
-  }
-  .hub-card {
-    flex: 1;
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-xl);
-    padding: 36px 24px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-decoration: none;
-    color: var(--text);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    box-shadow: var(--shadow);
-  }
-  .hub-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--accent);
-    box-shadow: 0 16px 48px rgba(0,0,0,0.3), 0 0 0 1px var(--accent);
-  }
-  .hub-card .card-icon {
-    font-size: 56px;
-    line-height: 1;
-  }
-  .hub-card .card-title {
-    font-size: 22px;
-    font-weight: 800;
-  }
-  .hub-card .card-desc {
-    font-size: 12px;
-    color: var(--text-dim);
-    line-height: 1.4;
-  }
-  .footer {
-    color: var(--text-dim);
-    font-size: 11px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .footer a { color: var(--text-dim); text-decoration: none; }
-  .footer a:hover { color: var(--text); }
-  @media (max-width: 480px) {
-    .hub-cards { flex-direction: column; }
-    .hub-card { padding: 28px 20px; }
-  }
-</style>
 </head>
 <body>
-  <div class="hub-page">
-    <div class="theme-toggle">
-      <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">&#x1f319;</button>
-    </div>
+  <div class="site-bar">
+    <a href="index.html" class="site-brand">TheFreeFix</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="games.html">Games</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"></button>
+  </div>
 
-    <div>
-      <h1 class="hub-logo">TheFreeFix.com</h1>
-      <div class="hub-sub">Free games and tools</div>
-    </div>
-
-    <!-- Ad Slot 1: Top Banner -->
-    <div class="ad-slot ad-content"></div>
-
-    <div class="hub-cards">
-      <a href="games.html" class="hub-card">
-        <div class="card-icon">&#x1f3ae;</div>
-        <div class="card-title">Games</div>
-        <div class="card-desc">Puzzles, strategy, and classic games</div>
+  <main class="hub">
+    <h1>Free games and tools, right in your browser</h1>
+    <div class="game-tiles">
+      <a href="sudoku.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#sudoku"/></svg>
+        <span class="t-name">Sudoku</span>
       </a>
-
-      <a href="tools.html" class="hub-card">
-        <div class="card-icon">&#x1f6e0;&#xfe0f;</div>
-        <div class="card-title">Tools</div>
-        <div class="card-desc">Handy utilities and calculators</div>
+      <a href="minesweeper.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#minesweeper"/></svg>
+        <span class="t-name">Minesweeper</span>
+      </a>
+      <a href="solitaire.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#solitaire"/></svg>
+        <span class="t-name">Solitaire</span>
+      </a>
+      <a href="2048.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#2048"/></svg>
+        <span class="t-name">2048</span>
+      </a>
+      <a href="word-leap.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#word-leap"/></svg>
+        <span class="t-name">Word Leap</span>
+      </a>
+      <a href="chess-puzzles.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#chess-puzzles"/></svg>
+        <span class="t-name">Chess Puzzles</span>
+      </a>
+      <a href="nonograms.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#nonograms"/></svg>
+        <span class="t-name">Nonograms</span>
+      </a>
+      <a href="block-drop.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#block-drop"/></svg>
+        <span class="t-name">Block Drop</span>
+      </a>
+      <a href="bubble-shooter.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#bubble-shooter"/></svg>
+        <span class="t-name">Bubble Shooter</span>
+      </a>
+      <a href="brick-smash.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#brick-smash"/></svg>
+        <span class="t-name">Brick Smash</span>
+      </a>
+      <a href="pipe-dream.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#pipe-dream"/></svg>
+        <span class="t-name">Pipe Dream</span>
+      </a>
+      <a href="memory-match.html" class="game-tile">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="icons.svg#memory-match"/></svg>
+        <span class="t-name">Memory Match</span>
+      </a>
+      <a href="engineering-lab.html" class="game-tile wide">
+        <svg viewBox="0 0 400 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="icons.svg#engineering-lab-wide"/></svg>
+        <span class="t-name">Engineering Lab</span>
+        <span class="t-desc">Build bridges, circuits, gears, coasters, rockets and catapults</span>
       </a>
     </div>
 
-    <div class="footer">
-      <span>Free browser-based games and tools — no downloads, no sign-ups, no paywalls. Play Sudoku, Minesweeper, 2048, Solitaire, and more, or use handy utilities like QR Code Generator, Word Counter, and PDF tools. Everything runs right in your browser and works offline.</span>
-      <span><a href="privacy.html">Privacy Policy</a></span>
+    <div class="hub-head">
+      <h2>Tools</h2>
+      <a href="tools.html">What each one does</a>
+    </div>
+    <div class="tools-compact">
+    <div class="tool-groups">
+        <a href="document-templates.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#document-templates"/></svg>
+          <span class="t-name">Document Templates</span>
+        </a>
+        <a href="pdf-merge-split.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#pdf-merge-split"/></svg>
+          <span class="t-name">PDF Merge &amp; Split</span>
+        </a>
+        <a href="image-compressor.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#image-compressor"/></svg>
+          <span class="t-name">Image Compressor</span>
+        </a>
+        <a href="metadata-stripper.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#metadata-stripper"/></svg>
+          <span class="t-name">Metadata Stripper</span>
+        </a>
+        <a href="qr-code-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#qr-code-generator"/></svg>
+          <span class="t-name">QR Codes</span>
+        </a>
+        <a href="barcode-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#barcode-generator"/></svg>
+          <span class="t-name">Barcodes</span>
+        </a>
+        <a href="password-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#password-generator"/></svg>
+          <span class="t-name">Password Generator</span>
+        </a>
+        <a href="color-palette-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#color-palette-generator"/></svg>
+          <span class="t-name">Color Palettes</span>
+        </a>
+        <a href="word-counter.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#word-counter"/></svg>
+          <span class="t-name">Word Counter</span>
+        </a>
+        <a href="json-formatter.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#json-formatter"/></svg>
+          <span class="t-name">JSON Formatter</span>
+        </a>
+        <a href="regex-tester.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#regex-tester"/></svg>
+          <span class="t-name">Regex Tester</span>
+        </a>
+        <a href="ascii-art-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#ascii-art-generator"/></svg>
+          <span class="t-name">ASCII Art</span>
+        </a>
+        <a href="currency-converter.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#currency-converter"/></svg>
+          <span class="t-name">Currency Converter</span>
+        </a>
+        <a href="unit-converter.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#unit-converter"/></svg>
+          <span class="t-name">Unit Converter</span>
+        </a>
+        <a href="pomodoro-timer.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#pomodoro-timer"/></svg>
+          <span class="t-name">Pomodoro Timer</span>
+        </a>
+        <a href="excuse-generator.html" class="tool-row">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="icons.svg#excuse-generator"/></svg>
+          <span class="t-name">Excuse Generator</span>
+        </a>
+    </div>
     </div>
 
-    <!-- Ad Slot 2: Bottom Banner -->
-    <div class="ad-slot ad-bottom"></div>
-    </div>
+    <p class="hub-note">No sign-up and nothing to install. Your scores and settings are saved on your own device.</p>
+  </main>
 
-    <footer class="site-footer">
+  <!-- Ad slot, hidden while ads are off -->
+  <div class="ad-slot ad-bottom"></div>
+
+  <footer class="site-footer">
       <nav aria-label="Footer">
       <a href="about.html">About</a>
       <span class="footer-sep">&middot;</span>
@@ -209,7 +231,6 @@
       <a href="https://x.com/TheFreeFix" target="_blank" rel="noopener">X</a>
       </nav>
     </footer>
-  </div>
 
   <script src="theme.js"></script>
   <script>GameTheme.init();</script>
