@@ -33,6 +33,7 @@ const SiteAds = {
 
   init() {
     if (!this.enabled) return;
+    document.documentElement.classList.add('ads-on');
     const slots = [...document.querySelectorAll('.ad-slot')];
     // Adsterra uses a global `atOptions` — stagger slots so each invoke.js
     // reads its own config before the next slot overwrites it

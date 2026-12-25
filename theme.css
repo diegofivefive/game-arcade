@@ -105,6 +105,16 @@ body {
   overscroll-behavior: none;
 }
 
+/* iOS Safari zooms the page when a focused field has text under 16px.
+   !important because each page sets its own field sizes. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 /* ===========================
    PAGE LAYOUT
    =========================== */
@@ -565,15 +575,17 @@ main {
 /* ===========================
    AD SLOTS
    =========================== */
+/* Hidden, and takes no space, until SiteAds.enabled is true (theme.js adds .ads-on to <html>) */
 .ad-slot {
   width: 100%;
   margin: 0 auto;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   position: relative;
 }
+.ads-on .ad-slot { display: flex; }
 .ad-slot::before {
   content: 'Advertisement';
   position: absolute;

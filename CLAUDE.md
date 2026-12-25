@@ -99,3 +99,4 @@
 - Account: `ca-pub-7700405385978151`
 - ads.txt in repo root
 - 2 placeholder slots per page: `.ad-slot.ad-content` (top) + `.ad-slot.ad-bottom` (bottom)
+- Slots are hidden and take no space while `SiteAds.enabled` is false in `theme.js`; setting it to true shows them again
