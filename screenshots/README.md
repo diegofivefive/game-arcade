@@ -9,9 +9,9 @@ Original screenshots used as E-E-A-T "Experience" signals on info pages. Each `<
 
 | File | Used on | Suggested shot |
 |---|---|---|
-| sudoku.webp | sudoku-info.html | Dark mode, partially solved Medium puzzle, one cell selected, pencil-mark notes visible |
-| minesweeper.webp | minesweeper-info.html | Intermediate board mid-game with flags placed, timer running |
-| 2048.webp | 2048-info.html | Mid-game showing corner-stacking strategy, 1024 tile anchored top-left |
+| sudoku-board.webp | sudoku-info.html | Dark mode, partially solved Medium puzzle, one cell selected, pencil-mark notes visible |
+| minesweeper-board.webp | minesweeper-info.html | Intermediate board mid-game with flags placed, timer running |
+| 2048-board.webp | 2048-info.html | Mid-game showing corner-stacking strategy, 1024 tile anchored top-left |
 | word-leap.webp | word-leap-info.html | Mid-puzzle showing the letter-chain progression |
 | block-drop.webp | block-drop-info.html | Active game with ghost piece, next-piece queue, and hold slot visible |
 | chess-puzzles.webp | chess-puzzles-info.html | Tactical puzzle position with the prompt overlay |
@@ -43,4 +43,4 @@ Original screenshots used as E-E-A-T "Experience" signals on info pages. Each `<
 | ascii-art-generator.webp | ascii-art-generator-info.html | Text rendered in a chunky ASCII font preview |
 | barcode-generator.webp | barcode-generator-info.html | Generated Code 128 barcode with the format selector visible |
 
-Drop any file in here with the matching name and it appears on the page automatically. No code changes needed.
+Drop any file in here with the matching name and it appears on the page automatically. If its size changes, update `width` and `height` on the `<img>` too.
