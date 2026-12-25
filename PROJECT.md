@@ -13,6 +13,8 @@ TheFreeFix.com is a free online games and tools website. No accounts, no downloa
 - **Hosting**: GitHub Pages (static site, deploys from `main` branch, ~40s)
 - **Domain**: thefreefix.com — DNS managed by Cloudflare (proxied), CNAME file in repo root
 - **SSL**: Handled by Cloudflare
+- **Analytics**: Cloudflare Web Analytics, injected automatically by the Cloudflare proxy. Do not add the script to the pages; only one beacon per page is supported.
+- **Search data**: Google Search Console, domain property `thefreefix.com`
 - **Dev USB**: `F:\freefixDEV`
 
 ## Goals
