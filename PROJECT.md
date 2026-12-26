@@ -156,7 +156,7 @@ thefreefix.com/                    ← Home page (all games as picture tiles, al
 5. **Block Drop** — Falling-blocks puzzle. Stack, rotate, clear lines. Touch and keyboard controls.
 6. **Chess Puzzles** — 20,000 tactical puzzles from real Lichess games. Four difficulty levels (beginner to master).
 7. **Memory Match** — Card-matching memory game across multiple difficulty levels.
-8. **Solitaire Collection** — Three variants: Klondike, Spider, FreeCell.
+8. **Solitaire Collection** — Three variants: Klondike, Spider, FreeCell. Cards are original inline SVG drawings (no third-party deck): jumbo rank and suit side by side so overlapped cards stay readable, one large pip or court figure on phones, full pip layouts from 76px card width. Long columns tighten to stay on screen.
 9. **Nonograms** — Picross picture logic puzzles. Four difficulty levels (5x5 to 20x20), auto-cross completed clues, error checking, undo, timer, stats, keyboard support.
 10. **Brick Smash** — Breakout-style arcade. Canvas-based, requestAnimationFrame loop. Mouse/touch/keyboard. 3 brick types, 3 power-ups, 10 handcrafted levels + procedural generation for 11+. Particle effects, ball glow trail.
 11. **Bubble Shooter** — Aim-and-match arcade puzzle. Canvas-based, hex grid. Match 3+ to pop. Disconnected clusters fall for bonus. Ceiling descends every N shots. 6 colors introduced progressively, combo scoring, glossy rendering. Mouse/touch/keyboard with trajectory preview.
