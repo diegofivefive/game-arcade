@@ -109,32 +109,26 @@
     display: flex; flex-direction: column; will-change: transform;
     -webkit-tap-highlight-color: transparent;
   }
-  .card.face-up { background: #fff; border: 1px solid #55595d; }
+  .card.face-up {
+    background: #fff; border: 1px solid #bbb;
+    color: #222;
+  }
   .card.face-down {
-    border: 1px solid #55595d; cursor: default;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 141' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpattern id='p' width='14' height='14' patternUnits='userSpaceOnUse' patternTransform='translate(50 70.5) rotate(45)'%3E%3Cpath d='M0 0H14M0 0V14' stroke='white' stroke-width='3'/%3E%3Ccircle cx='7' cy='7' r='2.4' fill='white'/%3E%3C/pattern%3E%3C/defs%3E%3Crect x='7' y='7' width='86' height='127' rx='4' fill='%231f5480'/%3E%3Crect x='12' y='12' width='76' height='117' rx='2' fill='url(%23p)' stroke='white' stroke-width='2.5'/%3E%3Ccircle cx='50' cy='70.5' r='21' fill='%231f5480' stroke='white' stroke-width='3'/%3E%3Cpath d='M50 54.5L54 66.5L66 70.5L54 74.5L50 86.5L46 74.5L34 70.5L46 66.5Z' fill='white'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    background: #3c7fb5;
+    border: 1px solid #1f4f78;
+    cursor: default;
   }
-  .card.red { color: #c4161c; --robe: #c4161c; --sash: #1f5480; }
-  .card.black { color: #111; --robe: #1f5480; --sash: #c4161c; }
-  .card svg { fill: currentColor; display: block; overflow: visible; }
-
-  /* Corner index: rank and suit side by side, so both show when cards overlap */
-  .card .idx {
-    position: absolute; top: calc(var(--cw, 58px) * 0.05); left: calc(var(--cw, 58px) * 0.06); right: calc(var(--cw, 58px) * 0.05);
-    display: flex; align-items: center; justify-content: space-between;
-    height: calc(var(--cw, 58px) * 0.32); font-size: calc(var(--cw, 58px) * 0.44); font-weight: 800; line-height: 1; letter-spacing: -0.07em;
+  .card.face-down::after {
+    content: ''; position: absolute; inset: 3px; border-radius: 3px;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,0.06) 4px, rgba(255,255,255,0.06) 8px);
   }
-  .card .idx svg { width: calc(var(--cw, 58px) * 0.34); height: calc(var(--cw, 58px) * 0.34); flex: none; }
-  .card .face { position: absolute; left: 0; right: 0; top: calc(var(--cw, 58px) * 0.42); bottom: 0; }
-  .card .big-pip { position: absolute; top: 47%; left: 50%; width: calc(var(--cw, 58px) * 0.7); height: calc(var(--cw, 58px) * 0.7); transform: translate(-50%, -50%); }
-  .card .court { position: absolute; left: 50%; bottom: 0; width: 94%; height: 100%; transform: translateX(-50%); }
-
-  /* Wide cards (tablet and desktop) have room for the full set of pips */
-  .big-cards .idx { font-size: calc(var(--cw) * 0.27); height: calc(var(--cw) * 0.22); justify-content: flex-start; gap: calc(var(--cw) * 0.07); }
-  .big-cards .idx svg { width: calc(var(--cw) * 0.2); height: calc(var(--cw) * 0.2); }
-  .big-cards .face { top: calc(var(--cw) * 0.33); }
-  .big-cards .pip { position: absolute; width: calc(var(--cw) * 0.21); height: calc(var(--cw) * 0.21); transform: translate(-50%, -50%); }
-  .big-cards .pip.inv { transform: translate(-50%, -50%) rotate(180deg); }
+  .card.red { color: #c43a26; }
+  .card.black { color: #222; }
+  .card .rank-top { position: absolute; top: 3px; left: 5px; font-size: calc(var(--cw, 58px) * 0.24); font-weight: 700; line-height: 1; }
+  .card .suit-top { position: absolute; top: calc(3px + var(--cw, 58px) * 0.24); left: 5px; font-size: calc(var(--cw, 58px) * 0.22); line-height: 1; }
+  .card .center-suit { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: calc(var(--cw, 58px) * 0.45); line-height: 1; }
+  .card .rank-bot { position: absolute; bottom: 3px; right: 5px; font-size: calc(var(--cw, 58px) * 0.24); font-weight: 700; line-height: 1; transform: rotate(180deg); }
   .card.dragging { z-index: 1000 !important; box-shadow: 0 8px 24px rgba(0,0,0,0.4); pointer-events: none; }
   .card.hint-glow {
     box-shadow: 0 0 12px 4px var(--accent3) !important;
@@ -223,16 +217,6 @@
 </style>
 </head>
 <body>
-<!-- Card artwork, drawn for this site -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="s-hearts" viewBox="0 0 20 20"><path d="M10 19C7 14.5 .5 11 .5 6C.5 3 2.7 1 5.3 1C7.5 1 9.2 2.3 10 4.300C10.8 2.3 12.5 1 14.7 1C17.3 1 19.5 3 19.5 6C19.5 11 13 14.5 10 19Z"/></symbol>
-  <symbol id="s-diamonds" viewBox="0 0 20 20"><path d="M10 .3C12 4 14.5 7 17.5 10C14.5 13 12 16 10 19.700C8 16 5.5 13 2.5 10C5.5 7 8 4 10 .3Z"/></symbol>
-  <symbol id="s-clubs" viewBox="-1.5 -.5 23 21"><path d="M10 .5A4.6 4.6 0 0 1 13.6 7.900A4.7 4.7 0 1 1 11.3 13.800C11.6 16.5 12.5 18 14.5 19.500H5.500C7.5 18 8.4 16.5 8.7 13.800A4.7 4.7 0 1 1 6.4 7.900A4.6 4.6 0 0 1 10 .5Z"/></symbol>
-  <symbol id="s-spades" viewBox="0 0 20 20"><path d="M10 .3C12.5 5 19.5 7.5 19.5 12.300C19.5 15 17.5 16.7 15.2 16.700C13.5 16.7 12.1 15.9 11.2 14.500C11.5 17 12.5 18.4 14.5 19.700H5.500C7.5 18.4 8.5 17 8.8 14.500C7.9 15.9 6.5 16.7 4.8 16.700C2.5 16.7 .5 15 .5 12.300C.5 7.5 7.5 5 10 .3Z"/></symbol>
-  <symbol id="c-K" viewBox="0 0 64 60"><g stroke="#161616" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 60C3 47 10 41 20 38H44C54 41 61 47 62 60Z" fill="var(--robe)"/><path d="M22 38L32 60L42 38Z" fill="#f2bd3d"/><path d="M14 40L27 60H18L7 45ZM50 40L37 60H46L57 45Z" fill="#fff"/><path d="M14.5 46.5V49M19.5 53V55.500M49.5 46.500V49M44.5 53V55.5" stroke-width="2"/><path d="M22 14C15 15 14 21 16 25C13 28 14 34 19 35L23 33ZM42 14C49 15 50 21 48 25C51 28 50 34 45 35L41 33Z" fill="#f2bd3d"/><path d="M22 14H42V26C42 32 37 36 32 36S22 32 22 26Z" fill="#fff"/><path d="M25 19.5H29M35 19.5H39" stroke-width="1.8"/><circle cx="27.2" cy="22.6" r="1.3" fill="#161616" stroke="none"/><circle cx="36.8" cy="22.6" r="1.3" fill="#161616" stroke="none"/><path d="M32 21V27H30" fill="none"/><path d="M21 26C22 33 23 40 28 44L32 40L36 44C41 40 42 33 43 26C40 31 37 30 32 29C27 30 24 31 21 26Z" fill="#f2bd3d"/><path d="M29.5 33H34.5" stroke="#c4161c" stroke-width="2"/><path d="M20 14L16 3L25 8L32 1L39 8L48 3L44 14Z" fill="#f2bd3d"/><path d="M20 11.500H44V16H20Z" fill="var(--sash)"/></g></symbol>
-  <symbol id="c-Q" viewBox="0 0 64 60"><g stroke="#161616" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 60C5 48 12 42 22 39H42C52 42 59 48 60 60Z" fill="var(--robe)"/><path d="M20 15C12 19 13 30 11 43C17 47 23 45 25 41V20ZM44 15C52 19 51 30 53 43C47 47 41 45 39 41V20Z" fill="#f2bd3d"/><path d="M27 33H37V42L32 47L27 42Z" fill="#fff"/><path d="M22 14H42V26C42 32 37 36 32 36S22 32 22 26Z" fill="#fff"/><path d="M25 19.5H29M35 19.5H39" stroke-width="1.8"/><circle cx="27.2" cy="22.6" r="1.3" fill="#161616" stroke="none"/><circle cx="36.8" cy="22.6" r="1.3" fill="#161616" stroke="none"/><path d="M32 21V27H30" fill="none"/><path d="M29.5 30.500C31 32 33 32 34.5 30.500Z" fill="#c4161c" stroke="#c4161c"/><path d="M20 41C24 50 40 50 44 41L48 43C44 57 20 57 16 43Z" fill="#fff"/><path d="M22 47.500V49.500M27 50.500V52.500M32 51.500V53.500M37 50.500V52.500M42 47.500V49.5" stroke-width="2"/><path d="M21 19C24 14 28 14 32 14S40 14 43 19V12H21Z" fill="var(--sash)"/><path d="M22 13L19 4L26 8L32 2L38 8L45 4L42 13Z" fill="#f2bd3d"/></g></symbol>
-  <symbol id="c-J" viewBox="0 0 64 60"><g stroke="#161616" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 60C5 48 12 42 22 39H42C52 42 59 48 60 60Z" fill="var(--robe)"/><path d="M4 60C5 48 12 42 22 39L32 60Z" fill="#f2bd3d"/><path d="M13 45L19 60M8 50L11 60" fill="none" stroke="var(--sash)" stroke-width="2.5"/><path d="M27 33H37V42H27Z" fill="#fff"/><path d="M20 14C16 20 18 28 15 34C19 38 24 36 25 33V18ZM44 14C48 20 46 28 49 34C45 38 40 36 39 33V18Z" fill="#f2bd3d"/><path d="M22 14H42V26C42 32 37 36 32 36S22 32 22 26Z" fill="#fff"/><path d="M25 19.5H29M35 19.5H39" stroke-width="1.8"/><circle cx="27.2" cy="22.6" r="1.3" fill="#161616" stroke="none"/><circle cx="36.8" cy="22.6" r="1.3" fill="#161616" stroke="none"/><path d="M32 21V27H30" fill="none"/><path d="M29.5 30.500H34.5" stroke="#c4161c" stroke-width="2"/><path d="M20 39L32 46L44 39L47 44L32 52L17 44Z" fill="#fff"/><path d="M17 15C15 6 24 3 33 4C43 4 49 8 47 15Z" fill="var(--sash)"/><path d="M17 12.500H47V17H17Z" fill="#f2bd3d"/><path d="M42 9C46 1 54 0 58 4C56 9 50 11 43 11Z" fill="#fff"/></g></symbol>
-</svg>
 <div class="rotate-overlay">
   <div class="rotate-icon"><svg class="ico" aria-hidden="true"><use href="icons.svg#i-phone"/></svg></div>
   <p>Please rotate your device to portrait mode to play.</p>
@@ -372,19 +356,9 @@
 
 // ── Constants ──
 const SUITS = ['hearts','diamonds','clubs','spades'];
+const SUIT_SYMBOLS = { hearts:'\u2665\ufe0e', diamonds:'\u2666\ufe0e', clubs:'\u2663\ufe0e', spades:'\u2660\ufe0e' };
 const SUIT_COLORS = { hearts:'red', diamonds:'red', clubs:'black', spades:'black' };
 const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-// Traditional pip positions, as [x%, y%] of the card face
-const PIPS = (() => {
-  const L = 28, C = 50, R = 72, T = 11, B = 85, M = 48, U = 36, D = 60;
-  const four = [[L,T],[R,T],[L,B],[R,B]];
-  const eight = [...four, [L,U],[R,U],[L,D],[R,D]];
-  return {
-    2: [[C,T],[C,B]], 3: [[C,T],[C,M],[C,B]], 4: four, 5: [...four, [C,M]],
-    6: [...four, [L,M],[R,M]], 7: [...four, [L,M],[R,M],[C,29.5]], 8: [...four, [L,M],[R,M],[C,29.5],[C,66.5]],
-    9: [...eight, [C,M]], 10: [...eight, [C,23.5],[C,72.5]],
-  };
-})();
 
 // ── DOM Refs ──
 const $board = document.getElementById('board');
@@ -425,28 +399,11 @@ function shuffle(arr) {
 }
 
 // ── Card DOM ──
-const BIG_CARD = 76; // px; narrower cards get one large pip
-
-function suitSvg(suit, cls = '', style = '') {
-  return `<svg class="${cls}" style="${style}" viewBox="0 0 20 20" aria-hidden="true"><use href="#s-${suit}"/></svg>`;
-}
-function cardFace(c) {
-  let face;
-  if (c.value > 10) {
-    face = `<svg class="court" viewBox="0 0 64 60" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#c-${c.rank}" width="64" height="60"/></svg>`;
-  } else if (c.value === 1 || cardWidth < BIG_CARD) {
-    face = suitSvg(c.suit, 'big-pip');
-  } else {
-    face = PIPS[c.value].map(([x, y]) => suitSvg(c.suit, y > 50 ? 'pip inv' : 'pip', `left:${x}%;top:${y}%`)).join('');
-  }
-  return `<span class="idx">${c.rank}${suitSvg(c.suit)}</span><span class="face">${face}</span>`;
-}
-
 function renderCard(c) {
   const el = document.createElement('div');
   el.className = 'card ' + (c.faceUp ? 'face-up ' + SUIT_COLORS[c.suit] : 'face-down');
   if (c.faceUp) {
-    el.innerHTML = cardFace(c);
+    el.innerHTML = `<span class="rank-top">${c.rank}</span><span class="suit-top">${SUIT_SYMBOLS[c.suit]}</span><span class="center-suit">${SUIT_SYMBOLS[c.suit]}</span><span class="rank-bot">${c.rank}</span>`;
   }
   c.el = el;
   el._card = c;
@@ -457,7 +414,7 @@ function flipCard(c, faceUp) {
   c.faceUp = faceUp;
   c.el.className = 'card ' + (faceUp ? 'face-up ' + SUIT_COLORS[c.suit] : 'face-down');
   if (faceUp) {
-    c.el.innerHTML = cardFace(c);
+    c.el.innerHTML = `<span class="rank-top">${c.rank}</span><span class="suit-top">${SUIT_SYMBOLS[c.suit]}</span><span class="center-suit">${SUIT_SYMBOLS[c.suit]}</span><span class="rank-bot">${c.rank}</span>`;
   } else {
     c.el.innerHTML = '';
   }
@@ -476,14 +433,10 @@ function calcCardSize() {
   cardHeight = Math.round(cardWidth * 1.414);
   document.documentElement.style.setProperty('--cw', cardWidth + 'px');
   document.documentElement.style.setProperty('--ch', cardHeight + 'px');
-  $board.classList.toggle('big-cards', cardWidth >= BIG_CARD);
 }
 
-// How far each card in a column sits below the one above. Offsets show the whole
-// corner index; a long column closes up only as much as it must to stay on screen.
-function columnOffsets(col, tabTop) {
-  let up = cardWidth * (cardWidth >= BIG_CARD ? 0.32 : 0.44);
-  let down = cardWidth * 0.2;
+// Spacing for one column. A long column closes up only as much as it must to stay on screen.
+function columnOffsets(col, tabTop, up, down) {
   const ups = col.slice(0, -1).filter(c => c.faceUp).length;
   const downs = Math.max(0, col.length - 1 - ups);
   const boardTop = $board.getBoundingClientRect().top + window.scrollY;
@@ -798,7 +751,8 @@ function klondikeRender() {
 
   // Render tableau
   const tabTop = cardHeight + 12;
-  let bottom = tabTop + cardHeight;
+  const faceDownOff = Math.min(cardHeight * 0.18, 14);
+  const faceUpOff = Math.min(cardHeight * 0.28, 22);
   kl.tableau.forEach((col, ci) => {
     if (col.length === 0) {
       const ph = document.createElement('div');
@@ -807,19 +761,19 @@ function klondikeRender() {
       ph.style.top = tabTop + 'px';
       $board.appendChild(ph);
     }
-    const off = columnOffsets(col, tabTop);
+    const off = columnOffsets(col, tabTop, faceUpOff, faceDownOff);
     let y = tabTop;
     col.forEach((c, ri) => {
       renderCard(c);
       positionCard(c, startX + ci * colW, y, ri + 10);
       $board.appendChild(c.el);
-      bottom = Math.max(bottom, y + cardHeight);
       y += c.faceUp ? off.up : off.down;
     });
   });
 
   // Set board height
-  $board.style.height = (bottom + 20) + 'px';
+  const maxTabLen = Math.max(...kl.tableau.map(t => t.length), 1);
+  $board.style.height = (tabTop + maxTabLen * faceUpOff + cardHeight + 20) + 'px';
 }
 
 function klondikeDrawStock() {
@@ -1203,7 +1157,7 @@ function spiderRender() {
     el.className = 'card face-up black';
     el.style.width = cardWidth + 'px';
     el.style.height = cardHeight + 'px';
-    el.innerHTML = `<span class="face">${suitSvg('spades', 'big-pip')}</span>`;
+    el.innerHTML = `<span class="center-suit">${SUIT_SYMBOLS.spades}</span>`;
     el.style.left = (startX + i * (cardWidth * 0.3)) + 'px';
     el.style.top = '0px';
     el.style.zIndex = i;
@@ -1213,7 +1167,8 @@ function spiderRender() {
 
   // Tableau
   const tabTop = cardHeight + 12;
-  let bottom = tabTop + cardHeight;
+  const faceDownOff = Math.min(cardHeight * 0.14, 11);
+  const faceUpOff = Math.min(cardHeight * 0.24, 19);
   sp.tableau.forEach((col, ci) => {
     if (col.length === 0) {
       const ph = document.createElement('div');
@@ -1222,18 +1177,18 @@ function spiderRender() {
       ph.style.top = tabTop + 'px';
       $board.appendChild(ph);
     }
-    const off = columnOffsets(col, tabTop);
+    const off = columnOffsets(col, tabTop, faceUpOff, faceDownOff);
     let y = tabTop;
     col.forEach((c, ri) => {
       renderCard(c);
       positionCard(c, startX + ci * colW, y, ri + 10);
       $board.appendChild(c.el);
-      bottom = Math.max(bottom, y + cardHeight);
       y += c.faceUp ? off.up : off.down;
     });
   });
 
-  $board.style.height = (bottom + 20) + 'px';
+  const maxTabLen = Math.max(...sp.tableau.map(t => t.length), 1);
+  $board.style.height = (tabTop + maxTabLen * faceUpOff + cardHeight + 20) + 'px';
 }
 
 function spiderDealRow() {
@@ -1476,7 +1431,7 @@ function freecellRender() {
 
   // Tableau
   const tabTop = cardHeight + 12;
-  let bottom = tabTop + cardHeight;
+  const faceUpOff = Math.min(cardHeight * 0.28, 22);
   fc.tableau.forEach((col, ci) => {
     if (col.length === 0) {
       const ph = document.createElement('div');
@@ -1485,18 +1440,18 @@ function freecellRender() {
       ph.style.top = tabTop + 'px';
       $board.appendChild(ph);
     }
-    const off = columnOffsets(col, tabTop);
+    const off = columnOffsets(col, tabTop, faceUpOff, 0);
     let y = tabTop;
     col.forEach((c, ri) => {
       renderCard(c);
       positionCard(c, startX + ci * colW, y, ri + 10);
       $board.appendChild(c.el);
-      bottom = Math.max(bottom, y + cardHeight);
       y += off.up;
     });
   });
 
-  $board.style.height = (bottom + 20) + 'px';
+  const maxTabLen = Math.max(...fc.tableau.map(t => t.length), 1);
+  $board.style.height = (tabTop + maxTabLen * faceUpOff + cardHeight + 20) + 'px';
 }
 
 function freecellMaxMove(excludeCol) {
