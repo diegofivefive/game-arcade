@@ -100,30 +100,33 @@
   /* ── Shared Board ── */
   .board-area { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 8px; min-height: 400px; position: relative; touch-action: none; }
 
-  /* ── Cards ── */
+  /* ── Cards ──
+     The owner asked for this pre-redesign deck: keep its colors, system font and suit glyphs. */
   .card {
     width: var(--cw, 58px); height: var(--ch, 82px);
     border-radius: 5px; position: absolute; cursor: pointer;
-    transition: box-shadow 0.15s ease; font-family: inherit;
+    transition: box-shadow 0.15s ease; font-family: 'Segoe UI', system-ui, sans-serif;
     user-select: none; -webkit-user-select: none; box-sizing: border-box;
     display: flex; flex-direction: column; will-change: transform;
-    -webkit-tap-highlight-color: transparent;
+    -webkit-tap-highlight-color: transparent; box-shadow: 0 8px 32px rgba(0,0,0,0.5);
   }
+  [data-theme="light"] .card { box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
   .card.face-up {
     background: #fff; border: 1px solid #bbb;
     color: #222;
   }
   .card.face-down {
-    background: #3c7fb5;
-    border: 1px solid #1f4f78;
+    background: linear-gradient(135deg, #7b6fff 0%, #5a4fd4 100%);
+    border: 1px solid #7b6fff;
     cursor: default;
   }
+  [data-theme="light"] .card.face-down { background: linear-gradient(135deg, #5a4fd0 0%, #5a4fd4 100%); border-color: #5a4fd0; }
   .card.face-down::after {
     content: ''; position: absolute; inset: 3px; border-radius: 3px;
     border: 1.5px solid rgba(255,255,255,0.25);
     background: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255,255,255,0.06) 4px, rgba(255,255,255,0.06) 8px);
   }
-  .card.red { color: #c43a26; }
+  .card.red { color: #d42020; }
   .card.black { color: #222; }
   .card .rank-top { position: absolute; top: 3px; left: 5px; font-size: calc(var(--cw, 58px) * 0.24); font-weight: 700; line-height: 1; }
   .card .suit-top { position: absolute; top: calc(3px + var(--cw, 58px) * 0.24); left: 5px; font-size: calc(var(--cw, 58px) * 0.22); line-height: 1; }
@@ -356,7 +359,7 @@
 
 // ── Constants ──
 const SUITS = ['hearts','diamonds','clubs','spades'];
-const SUIT_SYMBOLS = { hearts:'\u2665\ufe0e', diamonds:'\u2666\ufe0e', clubs:'\u2663\ufe0e', spades:'\u2660\ufe0e' };
+const SUIT_SYMBOLS = { hearts:'\u2665', diamonds:'\u2666', clubs:'\u2663', spades:'\u2660' };
 const SUIT_COLORS = { hearts:'red', diamonds:'red', clubs:'black', spades:'black' };
 const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 
