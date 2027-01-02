@@ -184,7 +184,7 @@
   .stats-grid .sg-lbl { font-size: 11px; color: var(--text-dim); }
   .modal-btn {
     background: var(--accent); color: var(--on-accent); border: none; border-radius: var(--radius-sm);
-    padding: 10px 28px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px;
+    padding: 10px 28px; min-height: 40px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px;
     font-family: inherit; transition: opacity var(--transition);
   }
   .modal-btn:hover { opacity: 0.85; }
@@ -295,6 +295,16 @@
   <!-- Ad Slot 2: Bottom Banner (floats below cards) -->
   <div class="ad-slot ad-bottom"></div>
     </div>
+
+  <!-- Statistics Modal -->
+  <div class="modal-overlay" id="statsModal">
+    <div class="modal-box" role="dialog" aria-labelledby="statsTitle">
+      <h2 id="statsTitle">Statistics</h2>
+      <div class="stats-grid" id="statsGrid"></div>
+      <p>Best time: <b id="statsBest"></b></p>
+      <button class="modal-btn" id="btnCloseStats">Close</button>
+    </div>
+  </div>
 
   <!-- Win Modal -->
   <div class="modal-overlay" id="winModal">
@@ -631,14 +641,33 @@ function findHint() {
 function beginGame() {
   gameStarted = true;
   startTimer();
-  if (currentGame === 'freecell') {
-    // The streak ends if the last game played was never won, however it was left.
-    // Stats saved before this was tracked only have a known streak if every game was won.
-    const d = stats.data;
-    if (d.unfinished ?? d.played > d.won) d.streak = 0;
-    d.unfinished = true;
-  }
+  stats.data.unfinished = true;
   stats.addPlay();
+}
+
+// The streak ends if the last game played was never won, however it was left.
+// Stats saved before this was tracked only have a known streak if every game was won.
+function settleStreak() {
+  const d = stats.data;
+  if (d.unfinished ?? d.played > d.won) d.streak = 0;
+  d.unfinished = false;
+  stats.save();
+}
+
+// ── Statistics ──
+function statsGridHtml() {
+  return `
+    <div><div class="sg-val">${stats.played}</div><div class="sg-lbl">Played</div></div>
+    <div><div class="sg-val">${stats.won}</div><div class="sg-lbl">Won</div></div>
+    <div><div class="sg-val">${stats.winRate}%</div><div class="sg-lbl">Win %</div></div>
+    <div><div class="sg-val">${stats.streak}</div><div class="sg-lbl">Streak</div></div>`;
+}
+function showStats() {
+  const best = stats.getBestTime(currentGame);
+  document.getElementById('statsTitle').textContent = $headerTitle.textContent + ' statistics';
+  document.getElementById('statsGrid').innerHTML = statsGridHtml();
+  document.getElementById('statsBest').textContent = best === null ? 'None yet' : formatTime(best);
+  Modal.show('statsModal');
 }
 
 // ── Win ──
@@ -646,20 +675,15 @@ function showWin(gameName) {
   stopTimer();
   Confetti.launch(100);
   const isBest = stats.setBestTime(currentGame, timerSeconds);
-  if (currentGame === 'freecell') stats.data.unfinished = false;
-  stats.addWin();
+  // Undoing and repeating the winning move must not count as a second win
+  if (stats.data.unfinished) { stats.data.unfinished = false; stats.addWin(); }
   document.getElementById('winGame').textContent = gameName;
   document.getElementById('winTime').textContent = formatTime(timerSeconds);
   document.getElementById('winMoves').textContent = moves;
   const $best = document.getElementById('winBest');
   if (isBest) { $best.textContent = 'New Best Time!'; $best.style.display = ''; }
   else { $best.style.display = 'none'; }
-  const $sg = document.getElementById('winStats');
-  $sg.innerHTML = `
-    <div><div class="sg-val">${stats.played}</div><div class="sg-lbl">Played</div></div>
-    <div><div class="sg-val">${stats.won}</div><div class="sg-lbl">Won</div></div>
-    <div><div class="sg-val">${stats.winRate}%</div><div class="sg-lbl">Win %</div></div>
-    <div><div class="sg-val">${stats.streak}</div><div class="sg-lbl">Streak</div></div>`;
+  document.getElementById('winStats').innerHTML = statsGridHtml();
   Modal.show('winModal');
 }
 function formatTime(s) { return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
@@ -1887,6 +1911,7 @@ function newGame() {
   gameStarted = false;
   autoCompleting = false;
   stats = new GameStatsManager('solitaire-' + currentGame);
+  settleStreak();
 
   if (currentGame === 'klondike') klondikeInit();
   else if (currentGame === 'spider') spiderInit();
@@ -1903,6 +1928,8 @@ document.querySelectorAll('.game-card').forEach(el => {
 document.getElementById('btnNewGame').addEventListener('click', newGame);
 $btnUndo.addEventListener('click', performUndo);
 $btnHint.addEventListener('click', findHint);
+$statsBtn.addEventListener('click', showStats);
+document.getElementById('btnCloseStats').addEventListener('click', () => Modal.hide('statsModal'));
 document.getElementById('btnPlayAgain').addEventListener('click', () => { Modal.hide('winModal'); newGame(); });
 document.getElementById('btnBackToMenu').addEventListener('click', () => { Modal.hide('winModal'); showMenu(); });
 
