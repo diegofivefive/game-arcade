@@ -518,7 +518,7 @@ function onDragStart(e) {
   const draggable = getGameDraggable(card);
   if (!draggable || draggable.length === 0) return;
 
-  if (!gameStarted) { gameStarted = true; startTimer(); stats.addPlay(); }
+  if (!gameStarted) beginGame();
 
   e.preventDefault();
   $board.setPointerCapture(e.pointerId);
@@ -626,11 +626,27 @@ function findHint() {
   else if (currentGame === 'freecell') freecellHint();
 }
 
+// ── Play counting ──
+// Runs on the first card touched, which is when a game counts as played.
+function beginGame() {
+  gameStarted = true;
+  startTimer();
+  if (currentGame === 'freecell') {
+    // The streak ends if the last game played was never won, however it was left.
+    // Stats saved before this was tracked only have a known streak if every game was won.
+    const d = stats.data;
+    if (d.unfinished ?? d.played > d.won) d.streak = 0;
+    d.unfinished = true;
+  }
+  stats.addPlay();
+}
+
 // ── Win ──
 function showWin(gameName) {
   stopTimer();
   Confetti.launch(100);
   const isBest = stats.setBestTime(currentGame, timerSeconds);
+  if (currentGame === 'freecell') stats.data.unfinished = false;
   stats.addWin();
   document.getElementById('winGame').textContent = gameName;
   document.getElementById('winTime').textContent = formatTime(timerSeconds);
@@ -780,7 +796,7 @@ function klondikeRender() {
 }
 
 function klondikeDrawStock() {
-  if (!gameStarted) { gameStarted = true; startTimer(); stats.addPlay(); }
+  if (!gameStarted) beginGame();
   const undoState = { type: 'draw', count: 0, recycled: false };
   if (kl.stock.length === 0) {
     if (kl.waste.length === 0) return;
@@ -918,7 +934,7 @@ function klondikeTap(card) {
   const pileArr = getPileArray(pile);
   if (pileArr[pileArr.length - 1] !== card) return;
 
-  if (!gameStarted) { gameStarted = true; startTimer(); stats.addPlay(); }
+  if (!gameStarted) beginGame();
 
   for (let i = 0; i < 4; i++) {
     if (klondikeCanFoundation(card, kl.foundations[i])) {
@@ -1201,7 +1217,7 @@ function spiderDealRow() {
     // Flash empty columns
     return;
   }
-  if (!gameStarted) { gameStarted = true; startTimer(); stats.addPlay(); }
+  if (!gameStarted) beginGame();
   const dealt = [];
   for (let i = 0; i < 10; i++) {
     const c = sp.stock.pop();
@@ -1586,7 +1602,7 @@ function freecellTap(card) {
     if (fc.freeCells[pile.index] !== card) return;
   } else if (arr[arr.length - 1] !== card) return;
 
-  if (!gameStarted) { gameStarted = true; startTimer(); stats.addPlay(); }
+  if (!gameStarted) beginGame();
 
   // Try foundation
   for (let i = 0; i < 4; i++) {
